@@ -69,10 +69,22 @@ const ORALS=[
    {id:'s15',label:'Slide 15',head:'Ethics and CSR in the Supply Chain',img:'orals/bus2108-s15.png',
     text:"Managing people well also means treating them fairly, and not only our own staff. In a battery factory, ethics is not a bonus, it is a risk. Three places: working conditions at our suppliers, pollution, and responsible sourcing of nickel, now regulated by the EU Batteries Regulation. So we recommend one global standard, never the weakest local one. Why? Because 30% of GP's sales are in Europe, and one scandal would hit a brand built on trust. We now have the costs, the rules, the people and the ethics. Turning them into one decision is the job of my colleague."}
   ]},
- {id:'bus2105',course:'BUS2105',title:'Group debate',kind:'Debate (15%)',when:'2026-11-30T09:30',
-  deposit:'Topics A to H on Moodle',
-  part:'To be defined',mine:'Topic, side and arguments: not added yet.',note:'',
-  sections:[{id:'todo',label:'Text',head:'Not added yet',text:''}]}
+ {id:'bus2105',course:'BUS2105',title:'Group debate: vacancy tax',kind:'Debate (15%)',when:'2026-11-30T09:30',
+  deposit:'No slides: text only',
+  part:'Against, speaker 3',mine:'Tax incidence argument (Chapter 6): the tax is passed on to tenants and buyers because housing demand is inelastic. Text only, plus the answer to the opponent\'s question.',
+  note:'Figures: private vacancy rate 4.5% (end 2024), Kowloon City 10.5%, almost 5000 new flats completed there in 2025, Vancouver example.',
+  sections:[
+   {id:"s1",label:"Opening",head:"My argument",
+    text:"Alright, so my argument is simple: a vacancy tax would not hit the owners it targets. It would hit tenants and buyers. Why? Because housing demand is highly inelastic, so the tax gets passed on, and the housing problem gets worse, not better."},
+   {id:"s2",label:"Point 1",head:"Who would actually be taxed",
+    text:"First of all, let us look at who would actually be taxed. Every landlord has an empty flat between two tenants. Every developer has empty flats between completion and sale. At the end of 2024, the private vacancy rate was 4.5%. In Kowloon City, it was 10.5%, because almost 5000 new flats were completed there in 2025. So, this is not hoarding. This is a market absorbing new supply. And yet the tax would hit all of it. Therefore, it raises the cost for the ordinary owner, not only for the hoarder."},
+   {id:"s3",label:"Point 2",head:"Who pays that cost: tax incidence",
+    text:"Now, who pays that cost? This is tax incidence, from Chapter 6. The more inelastic the demand, the larger the share of the tax paid by buyers. Housing is a necessity, with no real substitute. So, owners pass the cost on, through higher rents and higher prices."},
+   {id:"s4",label:"Point 3",head:"Efficiency and equity, conclusion",
+    text:"Last, efficiency and equity. The tax creates a wedge between what buyers pay and what sellers receive. So, fewer transactions take place, and surplus is lost. And the burden falls on tenants and buyers, not on wealthy owners. Therefore a tax meant to punish owners would end up taxing the people who need a home."},
+   {id:"qa",label:"Q and A",head:"Answer to the opponent's question",
+    text:"Thank you for the question. You are right: one empty flat cannot suddenly charge more. But the tax does not only hit empty flats. It raises the cost of owning for every landlord, through months without a tenant, paperwork and the risk of a penalty. So, owners build that cost into their prices. And since people must live somewhere, demand barely falls. Therefore, tenants and buyers end up paying. Vancouver shows it: vacancies fell, but average rent was not affected."}
+  ]}
 ];
 
 /* ---- state (this device only) ---- */
