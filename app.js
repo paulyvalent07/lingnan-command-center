@@ -88,6 +88,7 @@ function load(){
  if(s.active&&s.active.mode==='block'&&!s.active.items){s.active.items=[s.active.planId];s.active.cur=s.active.planId;s.active.tab='lesson'}
  return s;
 }
+function tomb(id){S.del=S.del||{};S.del[id]=Date.now()} /* deletion record: synced so a deleted item never comes back from another device */
 function save(){S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof schedulePush==='function')schedulePush()}
 
 let view='today',param=null,hist=[],insR='d',insBy='course',lTab='lesson',wakeLock=null,sessOpen=false,P=null,hud=false;
@@ -677,6 +678,15 @@ function mergeState(r){
  if(typeof stMerge==='function')o.stage=stMerge(older.stage,newer.stage);
  if(typeof ieMerge==='function')o.ielts=ieMerge(older.ielts,newer.ielts);
  if(typeof hkMerge==='function')o.hk=hkMerge(older.hk,newer.hk);
+ o.gone=Object.assign({},older.gone,newer.gone);
+ /* deletions win everywhere: remove every item that has a deletion record */
+ o.del=Object.assign({},older.del,newer.del);
+ {const dead=x=>!(x&&o.del[x.id]);
+  o.sessions=(o.sessions||[]).filter(dead);o.xcards=(o.xcards||[]).filter(dead);
+  if(o.wri){o.wri.list=(o.wri.list||[]).filter(dead);o.wri.vocab=(o.wri.vocab||[]).filter(dead)}
+  if(o.deb&&o.deb.list)o.deb.list=o.deb.list.filter(dead);
+  if(o.crit&&o.crit.list)o.crit.list=o.crit.list.filter(dead);
+  Object.keys(o.vc||{}).forEach(k=>{if(k.startsWith('v:')&&o.del[k.slice(2)])delete o.vc[k]})}
  o.settings=newer.settings||older.settings;
  o.active=L.active;o.brk=L.brk;o.mod=Math.max(L.mod||0,r.mod||0);
  o.dedit=Object.assign({},older.dedit);Object.entries(newer.dedit||{}).forEach(([k,v])=>{const y=o.dedit[k];if(!y||(v.ts||0)>=(y.ts||0))o.dedit[k]=v});
@@ -748,6 +758,7 @@ function renderSession(top){
   <div class="sess-b"><div><div class="done-card"><div class="tick">${ic('check')}</div><h1 class="lt" style="margin:0;font-size:28px">${secs>=WORK?'Block complete':(mins<1?'Under 1 min':fmt(mins)+' logged')}</h1><p class="mute">Tell me how much you took in.</p>${a.endTs?'':`<p class="mute" style="margin-top:6px">Clock still running: <b id="ftimer"></b></p>`}</div>${recapHtml(a)}
   ${items.length?'<div class="sh">How much did you master?</div>':''}${items.map(p=>{const v=(a.mast||{})[p.id],ex=p.kind==='E';return `<div class="mq"><b>${esc(shortTitle(p.title))}</b><span>${ex?'How did the exercises go?':'Share of this lesson you really understood'}</span><div class="pcts">${[0,25,50,75,100].map(n=>`<button class="${v===n?'on':''}" data-act="mpct" data-id="${p.id}" data-p="${n}">${n}%</button>`).join('')}</div></div>`}).join('')}
   <div style="margin-top:16px"><button class="btn" data-act="rate">Validate and finish</button><button class="btn gray" style="margin-top:8px" data-act="keep">Keep working</button></div></div></div>`;
+  if(oldY){const nb=el.querySelector('.sess-b');if(nb)nb.scrollTop=oldY}  /* keep the scroll position when tapping a mastery % (it used to jump to the top) */
   return;
  }
  const p=curItem(),ls=p?lessonsFor(p):[];
@@ -882,7 +893,7 @@ const A={
  theme(el){setTheme(el.dataset.k);render()},
  manual(){sessionModal()},
  sedit(el){sessionModal(S.sessions.find(s=>s.id===el.dataset.id))},
- sdel(el){if(confirm('Delete this session?')){S.sessions=S.sessions.filter(s=>s.id!==el.dataset.id);save();render()}},
+ sdel(el){if(confirm('Delete this session?')){tomb(el.dataset.id);S.sessions=S.sessions.filter(s=>s.id!==el.dataset.id);save();render()}},
  msave(el){
   const v={course:$('m-course').value,kind:$('m-kind').value,start:new Date($('m-start').value).getTime(),minutes:+$('m-min').value||0,title:$('m-title').value.trim()};
   if(!v.minutes||isNaN(v.start))return;
@@ -1082,7 +1093,7 @@ Object.assign(A,{
  addfc(el){const p=PENDFC[el.dataset.q];if(!p||p.done)return;missed(el.dataset.q,p.q,p.ctx,p.cards);p.done=true;save();el.textContent='Added to flashcards ✓';el.disabled=true},
  addtfc(el){const t=TP;if(!t||!t.pend)return;t.pend.forEach(c=>{if(!(S.xcards||[]).some(x=>x.id===c.id))S.xcards.push(c);delete S.cards[c.id]});const n=t.pend.length;t.pend=[];save();el.textContent=n+' added ✓';el.disabled=true},
  cdel(){if(!STUDY||!STUDY.queue.length)return;
-  if(STUDY.vocab){if(!confirm('Delete this word for good?'))return;const id=STUDY.queue.shift(),T=wriT();T.vocab=T.vocab.filter(v=>'v:'+v.id!==id);if(S.vc)delete S.vc[id];STUDY.flipped=false;save();render();return}
+  if(STUDY.vocab){if(!confirm('Delete this word for good?'))return;const id=STUDY.queue.shift(),T=wriT();tomb(id.slice(2));T.vocab=T.vocab.filter(v=>'v:'+v.id!==id);if(S.vc)delete S.vc[id];STUDY.flipped=false;save();render();return}
   const id=STUDY.queue.shift();sHist(id,'d');S.gone=S.gone||{};S.gone[id]=Date.now();delete S.cards[id];STUDY.flipped=false;save();render()},
  cflag(){if(!STUDY||!STUDY.queue.length)return;const id=STUDY.queue.shift();sHist(id,'f');S.flags[id]={on:true,ts:Date.now()};STUDY.flipped=false;save();render()},
  cunflag(el){S.flags[el.dataset.id]={on:false,ts:Date.now()};save();A.cflagged()},

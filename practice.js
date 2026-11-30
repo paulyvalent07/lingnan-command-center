@@ -122,7 +122,7 @@ function wriParseVocab(txt,lang){
 }
 const WINT=[1,3,7,14,30];
 function wriAddVocab(x){const T=wriT(),items=wriParseVocab(x.fb||'',x.lang);let n=0;
- items.forEach((v,i)=>{const id='x'+x.id+'_'+i;if(T.vocab.some(o=>o.id===id||(o.lang===x.lang&&o.term.toLowerCase()===v.term.toLowerCase())))return;T.vocab.push({id,lang:x.lang,term:v.term,tr:v.tr,note:v.note,box:0,due:today(),ts:Date.now()});n++});return n}
+ items.forEach((v,i)=>{const id='x'+x.id+'_'+i;if(S.del&&S.del[id])return;if(T.vocab.some(o=>o.id===id||(o.lang===x.lang&&o.term.toLowerCase()===v.term.toLowerCase())))return;T.vocab.push({id,lang:x.lang,term:v.term,tr:v.tr,note:v.note,box:0,due:today(),ts:Date.now()});n++});return n}
 /* words extracted by an older version only on the Extract button: recover them from saved exercises of the last week */
 function wriRecover(){const T=wriT(),lim=Date.now()-7*864e5;let ch=0;T.list.forEach(x=>{if(x.fb&&x.ts>=lim&&/VOCAB/i.test(x.fb)&&(!x.vx||!T.vocab.some(v=>String(v.id).startsWith('x'+x.id+'_')))){if(wriAddVocab(x)||!x.vx){x.vx=1;x.mod=Date.now();ch++}}});if(ch)save()}
 /* vocabulary uses the same cards, swipe screen and spaced repetition as the course flashcards (state in S.vc) */
@@ -209,7 +209,7 @@ Object.assign(A,{
  debsave(){const d=dDraft();if(!(d.topic||'').trim()&&!(d.pos||'').trim()){alert('Add a topic or your position first.');return}
   const ef=Math.max(d.eff||0,pcTimed('deb'));effAdd('deb',ef);
   debT().list.push(Object.assign({},d,{id:pcId(),ts:Date.now(),day:today(),mins:PCMIN.deb,eff:Math.round(ef)}));save();pcLS('lu-deb-draft',null);DEBTAB='log';render();window.scrollTo(0,0)},
- debdel(el){if(!confirm('Delete this debate?'))return;const T=debT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()},
+ debdel(el){if(!confirm('Delete this debate?'))return;tomb(el.dataset.id);const T=debT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()},
  pctoggle(el){const k=el.dataset.k,t=pcLS('lu-pc-timer');if(t&&t.k===k&&t.end>Date.now())pcLS('lu-pc-timer',null);else pcLS('lu-pc-timer',{k,end:Date.now()+PCMIN[k]*60000});render()},
  pcmin(el){PCMIN[el.dataset.k]=+el.dataset.m;pcLS('lu-pc-timer',null);render()},
  writab(el){WRITAB=el.dataset.k;render()},
@@ -248,10 +248,10 @@ Object.assign(A,{
  wstudyvoc(){startVocStudy()},
  wdone(){A.back();WRITAB='prog';render()},
  wriopen(el){WRIOPEN=WRIOPEN===el.dataset.id?null:el.dataset.id;render()},
- wridel(el){if(!confirm('Delete this exercise?'))return;const T=wriT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()},
+ wridel(el){if(!confirm('Delete this exercise?'))return;tomb(el.dataset.id);const T=wriT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()},
  vocdir(el){VDIR=el.dataset.k;try{localStorage.setItem('lu-voc-dir',VDIR)}catch(e){}render()},
  vocstudy(){startVocStudy()},
- vocdel(el){if(!confirm('Delete this word?'))return;const T=wriT();T.vocab=T.vocab.filter(v=>v.id!==el.dataset.id);if(S.vc)delete S.vc['v:'+el.dataset.id];save();render()},
+ vocdel(el){if(!confirm('Delete this word?'))return;tomb(el.dataset.id);const T=wriT();T.vocab=T.vocab.filter(v=>v.id!==el.dataset.id);if(S.vc)delete S.vc['v:'+el.dataset.id];save();render()},
  wriscore(el){const x=wriT().list.find(y=>y.id===el.dataset.id),inp=document.querySelector('.wsedit[data-wsid="'+el.dataset.id+'"]');if(!x||!inp)return;const v=inp.value.trim().replace(',','.');if(v&&(isNaN(parseFloat(v))||parseFloat(v)>20||parseFloat(v)<0)){alert('Enter a number between 0 and 20.');return}x.score=v;x.mod=Date.now();save();render()},
  vocadd(){const el=document.getElementById('vnew'),p=(el&&el.value||'').split('|').map(s=>s.trim());if(p.length<2||!p[0]||!p[1]){alert('Type: term | meaning');return}
   wriT().vocab.push({id:pcId(),lang:wDraft().lang,term:p[0],tr:p[1],note:p[2]||'',box:0,due:today(),ts:Date.now()});save();render()}

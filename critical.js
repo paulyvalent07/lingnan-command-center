@@ -150,6 +150,6 @@ Object.assign(A,{
  ctsave(){const d=ctDraft();if(!d.claim||!CT_CHECK.some((q,i)=>(d['a'+i]||'').trim())){alert('Write at least one answer first.');return}
   ctT().list.push(Object.assign({id:pcId(),kind:'ws',ts:Date.now()},d));save();pcLS('lu-ct-draft',null);render();window.scrollTo(0,0)},
  ctlogopen(el){CT.logopen=CT.logopen===el.dataset.id?null:el.dataset.id;render()},
- ctlogdel(el){if(!confirm('Delete this analysis?'))return;const T=ctT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()}
+ ctlogdel(el){if(!confirm('Delete this analysis?'))return;tomb(el.dataset.id);const T=ctT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()}
 });
 VMAP.crit=vCrit;
