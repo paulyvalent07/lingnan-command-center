@@ -659,3 +659,10 @@ body:has(.wfbv) #main{max-width:920px}
 a.cell,a.cell:visited{color:var(--label);text-decoration:none}
 a.cell .t b,a.cell .t span{text-decoration:none}
 .cell.off{opacity:.5}
+/* Daily spellchecker overlay */
+.spm{position:absolute;pointer-events:none;overflow:hidden;color:transparent;white-space:pre-wrap;background:transparent;z-index:2;margin:0}
+.spm>div{will-change:transform}
+.spm u{color:transparent;text-decoration:underline wavy var(--red);-webkit-text-decoration:underline wavy var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.spbar{position:fixed;z-index:9999;display:none;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 16px);padding:6px;border-radius:14px;background:var(--mat);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 4px 20px rgba(0,0,0,.25);border:.5px solid var(--sep)}
+.spbar button{border:0;border-radius:10px;padding:7px 12px;font:600 15px/1 inherit;background:var(--accent);color:#fff;cursor:pointer}
+.spbar button.add{background:var(--fill2);color:var(--label);font-weight:500}

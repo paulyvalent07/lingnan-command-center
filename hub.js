@@ -75,12 +75,12 @@ Object.assign(A,{
 VMAP.hub=function(){const s=vHub2();setTimeout(hubVer,50);return s};
 
 /* English spellcheck: every text field is checked as English (red underline only for English mistakes); can be switched off in Settings */
-function spellMode(){try{return localStorage.getItem('lu-spell')==='off'?'off':'on'}catch(e){return 'on'}}
+function spellMode(){try{const v=localStorage.getItem('lu-spell');return v==='off'||v==='browser'?v:'daily'}catch(e){return 'daily'}}
 (function(){
  function fix(e){const t=e.target;if(!t||!t.tagName)return;const n=t.tagName;
   if(n==='TEXTAREA'||(n==='INPUT'&&(!t.type||/^(text|search)$/.test(t.type)))||t.isContentEditable){
-   t.setAttribute('lang','en');t.setAttribute('spellcheck',spellMode()==='off'?'false':'true');t.setAttribute('autocorrect',spellMode()==='off'?'off':'on');t.setAttribute('autocapitalize','sentences');}}
+   t.setAttribute('lang','en');t.setAttribute('spellcheck',spellMode()==='browser'?'true':'false');t.setAttribute('autocorrect',spellMode()==='browser'?'on':'off');t.setAttribute('autocapitalize','sentences');}}
  document.addEventListener('focusin',fix,true);
  Object.assign(A,{spell(el){try{localStorage.setItem('lu-spell',el.dataset.k)}catch(e){}
-  document.querySelectorAll('textarea,input[type=text]').forEach(t=>{t.setAttribute('spellcheck',el.dataset.k==='off'?'false':'true')});render()}});
+  document.querySelectorAll('textarea,input[type=text]').forEach(t=>{t.setAttribute('spellcheck',el.dataset.k==='browser'?'true':'false')});if(window.dailySpell)dailySpell.refresh();render()}});
 })();
