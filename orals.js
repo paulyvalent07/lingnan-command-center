@@ -85,7 +85,7 @@ const ORALS=[
    {id:"s5",label:"Conclusion",head:"Closing",
     text:"So, to finish: a tax meant to punish owners would end up taxing the people who need a home. Therefore, we say no to this tax."},
    {id:"qa",label:"Q and A",head:"Answer to the opponent's question",
-    text:"Thank you for the question. You are right: one empty flat cannot suddenly charge more. But the tax does not only hit empty flats. It raises the cost of owning for every landlord, through months without a tenant, paperwork and the risk of a penalty. So, owners build that cost into their prices. And since people must live somewhere, demand barely falls. Therefore, tenants and buyers end up paying. Vancouver shows it: vacancies fell, but average rent was not affected."}
+    text:"Thank you for the question. You are right: one empty flat cannot suddenly charge more. But the tax does not only hit empty flats. It changes the cost of owning for every landlord. Think about it: every owner knows there will be months without a tenant, and the private vacancy rate was 4.5% at the end of 2024. Add the paperwork to prove the flat was occupied, and the risk of a penalty if the authorities disagree. All of this becomes a cost, and a cost that is certain gets priced in. So, owners build it into their rents and their prices. And can tenants and buyers say no? Not really. Housing is a necessity, so demand barely falls, and owners can pass the cost on. That is exactly what tax incidence predicts: the more inelastic the demand, the more the buyer pays. Vancouver shows it: about 21% fewer vacant homes, but no effect on rents. Therefore, tenants and buyers end up paying, not the owner."}
   ]}
 ];
 
