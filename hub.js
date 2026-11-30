@@ -73,3 +73,11 @@ Object.assign(A,{
  hubcal(){HUBCAL=!HUBCAL;try{localStorage.setItem('lu-hub-cal',HUBCAL?'1':'0')}catch(e){}render()}
 });
 VMAP.hub=function(){const s=vHub2();setTimeout(hubVer,50);return s};
+
+/* English spellcheck: every text field is checked as English (red underline only for English mistakes) */
+(function(){
+ function fix(e){const t=e.target;if(!t||!t.tagName)return;const n=t.tagName;
+  if(n==='TEXTAREA'||(n==='INPUT'&&(!t.type||/^(text|search)$/.test(t.type)))||t.isContentEditable){
+   t.setAttribute('lang','en');t.setAttribute('spellcheck','true');t.setAttribute('autocorrect','on');t.setAttribute('autocapitalize','sentences');}}
+ document.addEventListener('focusin',fix,true);
+})();
