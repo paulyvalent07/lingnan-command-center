@@ -281,7 +281,7 @@ function vToday(){
 
 function vCourses(){
  const rows=COURSES.map(c=>{const s=courseStat(c.id);
-  return `<button class="cell has-ico" data-act="open" data-v="course" data-p="${c.id}" style="--c:${c.color}"><span class="sq big" style="--c:${c.color}">${ic(c.ic)}</span><span class="t"><b>${c.name}</b><span>${s.done}/${s.total} blocks${s.nd?' · '+esc(s.nd.title)+' in '+countdown(s.nd.when):''}</span></span>${s.over?`<span class="badge red">${s.over} blocks behind</span>`:''}${ic('chev','chev')}</button>`}).join('');
+  return `<button class="cell has-ico" data-act="open" data-v="course" data-p="${c.id}" style="--c:${c.color}"><span class="sq big" style="--c:${c.color}">${ic(c.ic)}</span><span class="t"><b>${c.name}</b><span>${s.done}/${s.total} blocks${s.nd?' · '+esc(s.nd.title)+' in '+countdown(s.nd.when):''}</span></span>${s.over?`<span class="badge red">${s.over} behind</span>`:''}${ic('chev','chev')}</button>`}).join('');
  const synced=typeof CONTENT!=='undefined'&&CONTENT.synced;
  return `<div class="view">${title('Courses','Lingnan · 5 courses')}<div class="grp">${rows}</div>
  <div class="sf">${synced?'Lessons synced from your Word files on '+esc(CONTENT.synced)+'.':'Linked to your 5 Word synthesis files. Lessons appear here after the next sync.'}</div></div>`;
@@ -292,7 +292,7 @@ function vCourse(){
  const lrow=l=>{if(l.unplanned)return `<div class="cell has-ico"><button class="t" style="text-align:left;flex:1;min-width:0" data-act="open" data-v="lesson" data-p="${l.id}"><b>${esc(lessonName(l))}</b><span>New from your Word file · not planned yet</span></button><button class="btn sm tint" data-act="plannew" data-id="${l.id}">Add to plan</button></div>`;const g=lessonProg(l);const full=g.Lt&&g.Ld===g.Lt&&(!g.Et||g.Ed===g.Et);
   return `<button class="cell has-ico" data-act="open" data-v="lesson" data-p="${l.id}"><span class="chk green ${full?'on':''}" style="pointer-events:none">${ic('check')}</span><span class="t"><b>${esc(lessonName(l))}</b><span>${g.Lt?`Lesson ${g.Ld}/${g.Lt}`:''}${g.Et?` · Exercises ${g.Ed}/${g.Et}`:''}</span></span>${ic('chev','chev')}</button>`};
  return `<div class="view">${navbar('Courses')}${title(c.name,c.id)}
- <div class="stats" style="margin:10px 0 14px"><div class="stat"><b>${s.done}/${s.total}</b><span>blocks done</span></div><div class="stat"><b style="${s.over?'color:var(--red)':''}">${s.over}</b><span>blocks behind</span></div><div class="stat"><b>${s.nd?countdown(s.nd.when).split(' ').slice(0,2).join(' '):'–'}</b><span>${s.nd?'to '+esc(s.nd.title.split(' (')[0].slice(0,16)):'no deadline'}</span></div></div>
+ <div class="stats" style="margin:10px 0 14px"><div class="stat"><b>${s.done}/${s.total}</b><span>blocks done</span></div><div class="stat"><b style="${s.over?'color:var(--red)':''}">${s.over}</b><span>behind</span></div><div class="stat"><b>${s.nd?countdown(s.nd.when).split(' ').slice(0,2).join(' '):'–'}</b><span>${s.nd?'to '+esc(s.nd.title.split(' (')[0].slice(0,16)):'no deadline'}</span></div></div>
  <button class="btn" data-act="pstart" data-course="${c.id}">${ic('play')} Work on ${c.short}</button>
  <div class="sh">Lessons</div><div class="grp">${ls.map(lrow).join('')||'<div class="cell"><span class="t mute">No lesson planned.</span></div>'}</div>
  ${other.length?`<div class="sh">Reviews and assignments</div><div class="grp">${other.map(planRow).join('')}</div>`:''}
