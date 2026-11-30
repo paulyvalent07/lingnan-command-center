@@ -6,11 +6,12 @@
  const EXTRA=new Set('lingnan kowloon shatin mekong hofstede fifo lifo lcnrv ppp fdi ipo ielts pwa cupge essec escp deadweight tradeoff tradeoffs ok okay vs eg ie etc covid pdf app apps email emails online offline login website startup startups cashflow spillover spillovers outsourcing offshoring microeconomics macroeconomics wechat tiktok instagram linkedin whatsapp youtube google amazon apple tesla'.split(' '));
  const userDict=()=>{try{return new Set(JSON.parse(localStorage.getItem('lu-spell-dict')||'[]'))}catch(e){return new Set()}};
  const addWord=w=>{try{const s=userDict();s.add(w.toLowerCase());localStorage.setItem('lu-spell-dict',JSON.stringify([...s]))}catch(e){}};
- let W=null,seq=0;const waits={};
- function worker(){if(W)return W;try{W=new Worker('spell/worker.js')}catch(e){W=false;return W}
-  W.onmessage=e=>{const m=e.data,f=waits[m.id];if(m.op==='error'){console.warn('spell',m.err);return}
-   if(f){delete waits[m.id];f(m)}};W.onerror=()=>{};return W}
- const ask=(msg,cb)=>{const w=worker();if(!w)return;const id=++seq;waits[id]=cb;w.postMessage(Object.assign({id},msg))};
+ let W=null,W2=null,seq=0;const waits={};
+ function mk(){let w;try{w=new Worker('spell/worker.js')}catch(e){return false}
+  w.onmessage=e=>{const m=e.data,f=waits[m.id];if(m.op==='error'){console.warn('spell',m.err);return}if(f){delete waits[m.id];f(m)}};w.onerror=()=>{};return w}
+ function worker(){if(W===null||W===undefined)W=mk();return W}
+ function worker2(){if(W2===null||W2===undefined)W2=mk();return W2}   // suggestions run in their own worker: a slow suggestion never delays underlining
+ const ask=(msg,cb)=>{const w=msg.op==='suggest'?worker2():worker();if(!w)return;const id=++seq;waits[id]=cb;w.postMessage(Object.assign({id},msg))};
  const cache=new Map(); // token -> true (misspelled) / false
  const pending=new Set();let flushT=0;
  const TOK=/[\p{L}]+(?:['’][\p{L}]+)*/gu;
@@ -18,7 +19,7 @@
   const skip=[];for(const m of text.matchAll(/(?:https?:\/\/|www\.)\S+|\S+@\S+\.\S+/g))skip.push([m.index,m.index+m[0].length]);
   const out=[];
   for(const m of text.matchAll(TOK)){const w=m[0],s=m.index,e=s+w.length;
-   if(w.length<2||/[^\x00-\x7F’]/.test(w))continue;
+   if(w.length<2)continue;
    if(skip.some(r=>s>=r[0]&&s<r[1]))continue;
    const pc=text[s-1]||'',nc=text[e]||'';
    if(/[\d@#_]/.test(pc)||/[\d_]/.test(nc))continue;
@@ -67,7 +68,10 @@
   const x=tokens(t.value).find(k=>isBad(k.w)&&pos>=k.s&&pos<=k.e&&!(pos===k.e&&k.e===t.value.length));
   if(!x)return hideChips();
   cur={st,x};
-  ask({op:'suggest',word:x.w},m=>{if(!cur||cur.x!==x)return;show(st,x,m.res)})}
+  ask({op:'suggest',word:x.w,fr:isFr(t.value,x)},m=>{if(!cur||cur.x!==x)return;show(st,x,m.res)})}
+ const FRW=new Set('le la les des une un est et pour dans que qui ne pas avec sur au aux du ce cette ces sont nous vous il elle ils elles je tu on mais ou donc car par plus comme aussi très être avoir fait peut entre sans sous chez leur leurs son sa ses mon ma mes ton ta tes notre votre'.split(' '));
+ const ENW=new Set('the of and to in is that for with on are this was as it by be an at from or have has not but they their we you he she his her its our which will would can could there been were than then them these those into more also very'.split(' '));
+ function isFr(v,x){if(/[àâçéèêëîïôûùüÿœ]/i.test(x.w))return true;const a=Math.max(0,x.s-120),ctx=v.slice(a,x.e+120).toLowerCase().match(/[\p{L}]+/gu)||[];let f=0,e=0;ctx.forEach(w=>{if(FRW.has(w))f++;if(ENW.has(w))e++});return f>e}
  function fit(w,s){return /^[A-Z]/.test(w)?s[0].toUpperCase()+s.slice(1):s}
  function show(st,x,sugs){
   if(!bar){bar=document.createElement('div');bar.className='spbar';document.body.appendChild(bar);
