@@ -72,7 +72,7 @@ const ORALS=[
  {id:'bus2105',course:'BUS2105',title:'Group debate: vacancy tax',kind:'Debate (15%)',when:'2026-11-30T09:30',
   deposit:'No slides: text only',
   part:'Against, speaker 3',mine:'Tax incidence argument (Chapter 6): the tax is passed on to tenants and buyers because housing demand is inelastic. Text only, plus the answer to the opponent\'s question.',
-  note:'Figures: private vacancy rate 4.5% (end 2024), Kowloon City 10.5%, 5,224 new flats completed there in 2025, Vancouver example. The intro assumes the previous speakers covered supply (new homes); if not, adapt the first sentence.',
+  note:'Figures: private vacancy rate 4.5% (end 2024), Kowloon City 10.5%, 5,224 new flats completed there in 2025. The intro assumes the previous speakers covered supply (new homes); if not, adapt the first sentence.',
   sections:[
    {id:"s1",label:"Intro",head:"Introduction and thesis",
     text:"Thank you. So, my teammates have just shown that this tax would not create a single new home, and could even discourage building. Now, let us look at the other side of the market: who would actually pay it? My argument is simple. A vacancy tax would not hit the owners it targets. It would hit tenants and buyers, because housing demand is highly inelastic. Let me explain why."},
