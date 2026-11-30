@@ -1,3 +1,4 @@
+const orCn=c=>{const x=typeof COURSES!=='undefined'&&COURSES.find(k=>k.id===c);return x?c+' '+x.name:c};
 /* ---------- Orals: texts to learn for each oral presentation / debate ----------
    One entry per oral. Each entry has sections (usually one per slide): text = what Mayeul says, img = screenshot of the slide.
    Slide screenshots go in the orals/ folder (png). A section without a text is shown as "missing" until the text is added.
@@ -104,7 +105,7 @@ function orTileSub(){const all=ORALS.map(orStats);const t=all.reduce((a,x)=>a+x.
 function vOrals(){
  const rows=ORALS.map(o=>{const s=orStats(o),col=orCol(o.course),ready=s.total>0;
   const sub=ready?`${s.done}/${s.total} learned · ${s.words} words · about ${Math.max(1,Math.round(s.words/130))} min`:(o.sections.some(x=>x.outline)?'Outline only, no spoken text yet':'Text missing');
-  return `<button class="cell has-ico" data-act="open" data-v="oral" data-p="${o.id}"><span class="sq" style="--c:${col}">${ic('people')}</span><span class="t"><b>${esc(o.course)} · ${esc(o.kind)}</b><span style="white-space:normal">${esc(o.title)}</span><span style="color:${col};font-weight:600">Your part: ${esc(o.part||'')}</span><span>${esc(sub)}</span></span>${ready?'':'<span class="badge red">to add</span>'}${typeof countdown==='function'?`<span class="badge ${typeof urgent==='function'&&urgent(o.when)?'red':''}">${countdown(o.when)}</span>`:''}${ic('chev','chev')}</button>`}).join('');
+  return `<button class="cell has-ico" data-act="open" data-v="oral" data-p="${o.id}"><span class="sq" style="--c:${col}">${ic('people')}</span><span class="t"><b>${esc(orCn(o.course))} · ${esc(o.kind)}</b><span style="white-space:normal">${esc(o.title)}</span><span style="color:${col};font-weight:600">Your part: ${esc(o.part||'')}</span><span>${esc(sub)}</span></span>${ready?'':'<span class="badge red">to add</span>'}${typeof countdown==='function'?`<span class="badge ${typeof urgent==='function'&&urgent(o.when)?'red':''}">${countdown(o.when)}</span>`:''}${ic('chev','chev')}</button>`}).join('');
  return `<div class="view">${navbar('Hub')}${title('Orals','Texts to learn')}<div class="grp" style="margin-top:12px">${rows}</div>
  <div class="sf">Open an oral to learn your part (not the whole oral). Slide screenshots appear above each part once the images are added to the orals folder.</div></div>`;
 }
@@ -129,7 +130,7 @@ function vOral(){
  const restList=o.sections.filter(x=>!isMine(x));
  const restSecs=restList.length?`<details class="orrest"><summary>Rest of the oral · for context, not your part</summary>${restList.map(x=>card(x,true)).join('')}</details>`:'';
  const secs=mineSecs+restSecs;
- return `<div class="view">${navbar('Orals')}${title(esc(o.title),esc(o.course)+' · '+esc(o.kind))}
+ return `<div class="view">${navbar('Orals')}${title(esc(o.title),esc(orCn(o.course))+' · '+esc(o.kind))}
  <div class="grp" style="margin-top:12px"><div class="cell"><span class="t"><b>${typeof fmtD==='function'?fmtD({when:o.when}):esc(o.when)}${o.tentative?' (tentative)':''}</b><span style="white-space:normal">${esc(o.deposit)}</span></span>${typeof countdown==='function'?`<span class="badge ${typeof urgent==='function'&&urgent(o.when)?'red':''}">${countdown(o.when)}</span>`:''}</div>
  </div>
  <div class="card ormine" style="margin-top:12px;--mc:${col}"><div class="card-h"><h3>YOUR PART · ${esc(o.part||'')}</h3>${s.total?`<span class="badge">${s.done}/${s.total} learned</span>`:''}</div><p class="small" style="margin:4px 0 2px;white-space:normal">${esc(o.mine)}</p></div>
