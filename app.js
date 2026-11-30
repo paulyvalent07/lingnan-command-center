@@ -396,11 +396,11 @@ function hourData(){
 }
 function hourChart(){
  const {m,f,n}=hourData(),max=Math.max(30,...m),H=110;
- const cols=m.map((v,h)=>{const tip=`${String(h).padStart(2,'0')}:00 · ${fmt(v)}${n[h]?` · focus ${(f[h]/n[h]).toFixed(1)}/3 ${FOCUS[Math.round(f[h]/n[h])]}`:''}`;
+ const cols=m.map((v,h)=>{const tip=`${String(h).padStart(2,'0')}:00 · ${fmt(v)}`;
   return `<div class="bcol" data-act="tip2" data-tip="${esc(tip)}" title="${esc(tip)}"><div class="stk">${v?`<div class="seg" style="height:${Math.max(2,v/max*H)}px;background:var(--s1)"></div>`:''}</div></div>`}).join('');
  const labs=m.map((_,h)=>`<span>${h%6===0?h:''}</span>`).join('');
  let best=-1,bv=0;n.forEach((c,h)=>{if(c>=2&&f[h]/c>bv){bv=f[h]/c;best=h}});
- const msg=best>=0?`Best focus around ${String(best).padStart(2,'0')}:00 (${bv.toFixed(1)}/3 ${FOCUS[Math.round(bv)]})`:'Rate a few blocks (😕 🙂 🔥) to see when you focus best.';
+ const msg='Tap a bar to see the time worked in that hour.';
  return ywrap(max,H,`<div class="chart" style="height:${H}px"><div class="cols">${cols}</div></div><div class="axis">${labs}</div>`)+`<div class="tipline mute small" id="tipline2">${msg}</div>`;
 }
 function weekdayChart(){
@@ -578,7 +578,7 @@ function lessonModal(cid){openSheet('Add a lesson',`<div class="sf" style="margi
  <div class="grp fgrp">${fld('Course',courseSel(cid||S.course))}${fld('Lesson','<input type="text" id="m-title" placeholder="e.g. Ch.10 · Perfect competition" style="text-align:right">')}${fld('Lesson blocks','<select id="m-n"><option>1</option><option selected>2</option><option>3</option></select>')}${fld('Exercises block after','<select id="m-ex"><option value="1" selected>Yes</option><option value="0">No</option></select>')}</div>`,`<button class="btn" data-act="lessongo">Add to plan</button>`)}
 function sessionModal(s){
  const e=!!s;s=s||{course:S.course,kind:'F',start:Date.now()-3600e3,minutes:50,title:'',focus:0};
- openSheet(e?'Edit session':'Add a finished session',`<div class="grp fgrp">${fld('Course',courseSel(s.course))}${fld('Type',`<select id="m-kind">${Object.keys(KINDS).map(k=>`<option value="${k}" ${(s.kind||'F')===k?'selected':''}>${KINDS[k].n}</option>`).join('')}</select>`)}${fld('Start',`<input type="datetime-local" id="m-start" value="${localDT(s.start)}">`)}${fld('Minutes',`<input type="number" id="m-min" value="${Math.round(s.minutes)}" min="1" style="width:80px">`)}${fld('Focus',`<select id="m-focus"><option value="0">Not rated</option>${[1,2,3].map(n=>`<option value="${n}" ${s.focus===n?'selected':''}>${FOCUS[n]}</option>`).join('')}</select>`)}</div>
+ openSheet(e?'Edit session':'Add a finished session',`<div class="grp fgrp">${fld('Course',courseSel(s.course))}${fld('Type',`<select id="m-kind">${Object.keys(KINDS).map(k=>`<option value="${k}" ${(s.kind||'F')===k?'selected':''}>${KINDS[k].n}</option>`).join('')}</select>`)}${fld('Start',`<input type="datetime-local" id="m-start" value="${localDT(s.start)}">`)}${fld('Minutes',`<input type="number" id="m-min" value="${Math.round(s.minutes)}" min="1" style="width:80px">`)}</div>
  <div class="grp fgrp" style="margin-top:12px">${fld('What',`<input type="text" id="m-title" value="${esc(s.title||'')}" placeholder="Optional" style="text-align:right">`)}</div>`,`<button class="btn" data-act="msave" data-id="${e?s.id:''}">Save</button>`);
 }
 function redoModal(){openSheet('New exercise to redo',`<div class="grp fgrp">${fld('Course',courseSel(S.course))}${fld('Exercise','<input type="text" id="m-title" placeholder="e.g. E6-3 sales returns" style="text-align:right">')}</div>`,`<button class="btn" data-act="rsave">Add</button>`)}
@@ -747,9 +747,7 @@ function renderSession(top){
   el.innerHTML=`<div class="sess-h"><div class="sess-top"><span style="width:30px"></span><span class="eyebrow">${x.short} · Deep Work</span><span style="width:30px"></span></div></div>
   <div class="sess-b"><div><div class="done-card"><div class="tick">${ic('check')}</div><h1 class="lt" style="margin:0;font-size:28px">${secs>=WORK?'Block complete':(mins<1?'Under 1 min':fmt(mins)+' logged')}</h1><p class="mute">Tell me how much you took in.</p>${a.endTs?'':`<p class="mute" style="margin-top:6px">Clock still running: <b id="ftimer"></b></p>`}</div>${recapHtml(a)}
   ${items.length?'<div class="sh">How much did you master?</div>':''}${items.map(p=>{const v=(a.mast||{})[p.id],ex=p.kind==='E';return `<div class="mq"><b>${esc(shortTitle(p.title))}</b><span>${ex?'How did the exercises go?':'Share of this lesson you really understood'}</span><div class="pcts">${[0,25,50,75,100].map(n=>`<button class="${v===n?'on':''}" data-act="mpct" data-id="${p.id}" data-p="${n}">${n}%</button>`).join('')}</div></div>`}).join('')}
-  <div class="sh" style="text-align:center">How was your focus?</div>
-  <div class="rate">${[[1,'😕','Low'],[2,'🙂','OK'],[3,'🔥','Deep']].map(([f,e,l])=>`<button class="${a.focus===f?'on':''}" data-act="sfocus" data-f="${f}">${e}<span>${l}</span></button>`).join('')}</div>
-  <div style="margin-top:16px"><button class="btn" data-act="rate" ${a.focus?'':'disabled'}>Validate and finish</button><button class="btn gray" style="margin-top:8px" data-act="keep">Keep working</button></div></div></div>`;
+  <div style="margin-top:16px"><button class="btn" data-act="rate">Validate and finish</button><button class="btn gray" style="margin-top:8px" data-act="keep">Keep working</button></div></div></div>`;
   return;
  }
  const p=curItem(),ls=p?lessonsFor(p):[];
@@ -854,7 +852,7 @@ const A={
  fitem(el){const a=S.active,id=el.dataset.id,i=a.fin.indexOf(id);if(i>=0)a.fin.splice(i,1);else a.fin.push(id);save();renderSession()},
  sfocus(el){const a=S.active;a.focus=+el.dataset.f;save();renderSession()},
  keep(){const a=S.active;if(!a)return;if(a.endTs){a.pms=(a.pms||0)+Date.now()-a.endTs;a.endTs=null}a.cont=true;a.alerted=true;save();renderSession(true);renderMini()},
- rate(el){const a=S.active;if(!a.focus)return;const secs=(a.endTs||a.cont)?activeSecs():Math.min(activeSecs(),WORK),m=a.mast||{},ids=[];
+ rate(el){const a=S.active;const secs=(a.endTs||a.cont)?activeSecs():Math.min(activeSecs(),WORK),m=a.mast||{},ids=[];
   Object.keys(m).forEach(id=>{S.mast[id]={p:m[id],ts:Date.now()};const p=planAll().find(q=>q.id===id);if(m[id]>=100)ids.push(id);else delete S.planDone[id];
    if(p&&p.kind==='E'&&m[id]<=50){const t=C(p.course).short+' · '+shortTitle(p.title);if(!S.redo.some(r=>r.title===t)){const d=new Date();d.setDate(d.getDate()+1);S.redo.push({id:uid(),course:p.course,title:t,stage:0,due:dkey(d)})}}});
   finishSession(Math.min(180,secs/60),a.focus,ids);if(a.mode!=='free')S.brk={until:Date.now()+BREAK*1000};keepAwake(false);save();syncUI()},
@@ -886,7 +884,7 @@ const A={
  sedit(el){sessionModal(S.sessions.find(s=>s.id===el.dataset.id))},
  sdel(el){if(confirm('Delete this session?')){S.sessions=S.sessions.filter(s=>s.id!==el.dataset.id);save();render()}},
  msave(el){
-  const v={course:$('m-course').value,kind:$('m-kind').value,start:new Date($('m-start').value).getTime(),minutes:+$('m-min').value||0,title:$('m-title').value.trim(),focus:+$('m-focus').value};
+  const v={course:$('m-course').value,kind:$('m-kind').value,start:new Date($('m-start').value).getTime(),minutes:+$('m-min').value||0,title:$('m-title').value.trim()};
   if(!v.minutes||isNaN(v.start))return;
   if(el.dataset.id)Object.assign(S.sessions.find(s=>s.id===el.dataset.id),v);else S.sessions.push(Object.assign({id:uid(),mode:'manual'},v));
   save();closeSheet();render()},
