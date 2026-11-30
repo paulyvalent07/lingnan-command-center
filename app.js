@@ -644,11 +644,11 @@ function autoPlan(){
 
 /* ---------- cloud sync: one private GitHub gist shared by phone and laptop ---------- */
 const CKEY='lu-cc-cloud',GDESC='Lingnan Command Center sync';
-let CL=(()=>{try{return JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){return{}}})(),pushT=null,syncing=false;
+let CL=(()=>{try{return JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){return{}}})(),pushT=null,syncing=false,pulledOK=false;
 const saveCL=()=>{try{localStorage.setItem(CKEY,JSON.stringify(CL))}catch(e){}};
 const snap=()=>{const x=Object.assign({},S);delete x.active;delete x.brk;return x};
 async function gh(path,opt){
- const r=await fetch('https://api.github.com'+path,Object.assign({},opt,{headers:{'Authorization':'Bearer '+CL.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'}}));
+ const r=await fetch('https://api.github.com'+path,Object.assign({cache:'no-store'},opt,{headers:{'Authorization':'Bearer '+CL.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'}}));
  if(!r.ok){let m='';try{m=((await r.json()).message||'').slice(0,140)}catch(e){}const rl=r.headers.get('x-ratelimit-remaining');throw new Error('HTTP '+r.status+(m?' - '+m:'')+(rl!==null?' [rate left '+rl+']':''))}return r.json();
 }
 function mergeState(r){
@@ -688,22 +688,25 @@ async function cloudPull(){
  if(!CL.token||!CL.gid||syncing||typeof fetch==='undefined')return;
  syncing=true;
  try{
+  CL.status='';CL.ok=true;
   const g=await gh('/gists/'+CL.gid),f=g.files&&g.files['state.json'];
   let txt=f&&f.content;if(f&&f.truncated&&f.raw_url)txt=await (await fetch(f.raw_url)).text();
   const remote=txt?JSON.parse(txt):null;
   if(remote){
    const before=JSON.stringify(snap());
-   S=mergeState(remote);autoPlan();
+   S=mergeState(remote);autoPlan();pulledOK=true;
    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
    if(JSON.stringify(snap())!==before&&!S.active&&!sessOpen)render();
    if(JSON.stringify(snap())!==JSON.stringify(remote))await cloudPush(true);
-  }else await cloudPush(true);
+  }else{pulledOK=true;await cloudPush(true)}
+  if(CL.ok===false&&/^Not synced/.test(CL.status||''))throw new Error(CL.status);
   setCS('Synced '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
  }catch(e){setCS('Offline or token problem ('+e.message+')',false)}
  syncing=false;
 }
 async function cloudPush(now){
  if(!CL.token||!CL.gid||typeof fetch==='undefined')return;
+ if(!pulledOK&&!now){await cloudPull();return}  /* never overwrite the cloud copy before this device has read it */
  try{await gh('/gists/'+CL.gid,{method:'PATCH',body:JSON.stringify({files:{'state.json':{content:JSON.stringify(snap())}}})});if(!now)setCS('Synced '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))}
  catch(e){setCS('Not synced yet ('+e.message+')',false)}
 }
