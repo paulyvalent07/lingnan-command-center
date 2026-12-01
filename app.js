@@ -411,10 +411,10 @@ function weekdayChart(){
  <div class="axis">${names.map(x=>`<span>${x}</span>`).join('')}</div>`);
 }
 /* ----- effective time in the other modules ----- */
-const EFFM=[['tage','Tage Mage','#af52de'],['wri','Writing','#84cc16'],['deb','Debate','#30b0c7'],['crit','Critical thinking','#34c759'],['news','News','#0f766e'],['orals','Orals','#c2410c'],['stage','Internship prep','#0e7490'],['ielts','IELTS','#e11d48'],['hk','Hong Kong','#2563eb']];
+const EFFM=[['tage','Tage Mage','#af52de'],['wri','Writing','#a1795a'],['deb','Debate','#30b0c7'],['crit','Critical thinking','#34c759'],['news','News','#0f766e'],['orals','Orals','#c2410c'],['stage','Internship prep','#0e7490'],['ielts','IELTS','#e11d48'],['hk','Hong Kong','#2563eb']];
 function effDev(){try{let d=localStorage.getItem('lu-dev');if(!d){d=Math.random().toString(36).slice(2,6);localStorage.setItem('lu-dev',d)}return d}catch(e){return 'x'}}
 function effAdd(m,sec){if(!(sec>0))return;S.eff=S.eff||{};const day=today(),k=m+':'+day+':'+effDev(),e=S.eff[k]||{m,day,sec:0};e.sec=Math.round((e.sec+sec)*10)/10;e.ts=Date.now();S.eff[k]=e}
-const INSMOD=[['tage','Tage Mage','#af52de'],['wri','Writing','#84cc16'],['orals','Orals','#c2410c']];
+const INSMOD=[['tage','Tage Mage','#af52de'],['wri','Writing','#a1795a'],['orals','Orals','#c2410c']];
 function modEvents(){return effEvents().filter(e=>INSMOD.some(m=>m[0]===e.m)).map(e=>({m:e.m,ts:e.ts,min:e.sec/60}))}
 const modMinOn=day=>modEvents().filter(e=>dkey(e.ts)===day).reduce((s,e)=>s+e.min,0);
 function effEvents(){
