@@ -143,6 +143,8 @@ function vocQueue(){
  const nw=fr.filter(rec).sort((a,b)=>0),old=fr.filter(c=>!rec(c));
  return {due:due.map(x=>x[1]),fresh:nw.concat(old.slice(0,Math.max(0,VNEW-intro)))};
 }
+function vocEdit(id){const v=wriT().vocab.find(x=>x.id===id);if(!v)return;
+ openSheet('Edit word',`<div class="fgrp"><label class="sh" for="ve-t">Term (${esc(wLangName(v.lang))})</label><textarea id="ve-t" class="edta" rows="2">${esc(v.term)}</textarea><label class="sh" for="ve-r">Meaning</label><textarea id="ve-r" class="edta" rows="2">${esc(v.tr)}</textarea><label class="sh" for="ve-n">Note or example (optional)</label><textarea id="ve-n" class="edta" rows="4">${esc(v.note||'')}</textarea></div>`,`<button class="btn" data-act="vocsave" data-id="${esc(v.id)}">Save</button>`)}
 const vocDue=()=>{const q=vocQueue();return q.due.concat(q.fresh)};
 function startVocStudy(){const q=vocQueue(),ids=q.due.concat(q.fresh).map(c=>c.id);if(!ids.length)return;
  STUDY={course:null,vocab:true,queue:ids,flipped:false,done:0,again:0,t:Date.now()};hist.push([view,param]);view='study';param=null;render();window.scrollTo(0,0)}
@@ -189,7 +191,7 @@ function vWri(){
   (n?'':`<div class="empty" style="margin-top:12px">Nothing due. New words arrive when you extract vocabulary from Claude's feedback.</div>`)+
   `<div class="sf">Same cards as the course flashcards: tap to flip, swipe right if you knew it, left if not, or use Again / Hard / Good / Easy. ${['en','it','es'].map(l=>wLangName(l)+' '+V.filter(v=>v.lang===l).length).join(' · ')}.</div>`+
   `<div class="grp fgrp" style="margin-top:16px"><div class="cell"><input type="text" id="vnew" placeholder="Add a word: term | meaning" style="flex:1;width:100%;max-width:none;text-align:left;font-size:17px;border:0;outline:0;background:transparent"></div><button class="cell has-ico" data-act="vocadd"><span class="sq" style="--c:var(--green)">${ic('plus')}</span><span class="t"><b>Add to ${wLangName(w.lang)}</b></span></button></div>`+
-  (V.length?`<details style="margin-top:14px"><summary class="mute small" style="padding:4px 4px">All words (${V.length})</summary><div class="grp" style="margin-top:8px">${[...V].reverse().map(v=>`<div class="cell"><span class="t"><b style="font-size:15px;white-space:normal">${esc(v.term)}</b><span>${esc(v.tr)} · ${wLangName(v.lang)}</span></span><button class="btn red sm" data-act="vocdel" data-id="${v.id}">Delete</button></div>`).join('')}</div></details>`:'');
+  (V.length?`<details style="margin-top:14px"><summary class="mute small" style="padding:4px 4px">All words (${V.length})</summary><div class="grp" style="margin-top:8px">${[...V].reverse().map(v=>`<div class="cell"><span class="t"><b style="font-size:15px;white-space:normal">${esc(v.term)}</b><span>${esc(v.tr)} · ${wLangName(v.lang)}</span></span><button class="btn sm gray" data-act="vocedit" data-id="${v.id}">Edit</button> <button class="btn red sm" data-act="vocdel" data-id="${v.id}">Delete</button></div>`).join('')}</div></details>`:'');
  }else{
   body=wriProg();
  }
@@ -251,6 +253,8 @@ Object.assign(A,{
  wridel(el){if(!confirm('Delete this exercise?'))return;tomb(el.dataset.id);const T=wriT();T.list=T.list.filter(x=>x.id!==el.dataset.id);save();render()},
  vocdir(el){VDIR=el.dataset.k;try{localStorage.setItem('lu-voc-dir',VDIR)}catch(e){}render()},
  vocstudy(){startVocStudy()},
+ vocedit(el){vocEdit(el.dataset.id)},
+ vocsave(el){const v=wriT().vocab.find(x=>x.id===el.dataset.id);if(!v)return;const t=(document.getElementById('ve-t')||{}).value||'',r=(document.getElementById('ve-r')||{}).value||'',n=(document.getElementById('ve-n')||{}).value||'';if(!t.trim()||!r.trim()){alert('Term and meaning are both needed.');return}v.term=t.trim();v.tr=r.trim();v.note=n.trim();v.mod=Date.now();save();closeSheet();render()},
  vocdel(el){if(!confirm('Delete this word?'))return;tomb(el.dataset.id);const T=wriT();T.vocab=T.vocab.filter(v=>v.id!==el.dataset.id);if(S.vc)delete S.vc['v:'+el.dataset.id];save();render()},
  wriscore(el){const x=wriT().list.find(y=>y.id===el.dataset.id),inp=document.querySelector('.wsedit[data-wsid="'+el.dataset.id+'"]');if(!x||!inp)return;const v=inp.value.trim().replace(',','.');if(v&&(isNaN(parseFloat(v))||parseFloat(v)>20||parseFloat(v)<0)){alert('Enter a number between 0 and 20.');return}x.score=v;x.mod=Date.now();save();render()},
  vocadd(){const el=document.getElementById('vnew'),p=(el&&el.value||'').split('|').map(s=>s.trim());if(p.length<2||!p[0]||!p[1]){alert('Type: term | meaning');return}
