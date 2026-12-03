@@ -1,6 +1,6 @@
 /* ---------- Review sheets (one ultra-short card per chapter) + Blank page (recall the points from a keyword) ----------
    Data: FLASH['BUS2105:4']={t:'short title',k:[[keyword,[point,...]],...]}  (see flashdata*.js) */
-const FL={tab:'sheets',course:'BUS2105',all:false,open:{},bpc:'BUS2105',bpch:'all',run:null};
+const FLS={tab:'sheets',course:'BUS2105',all:false,open:{},bpc:'BUS2105',bpch:'all',run:null};
 const flT=()=>{if(!S.fl)S.fl={bp:{}};S.fl.bp=S.fl.bp||{};return S.fl};
 const flMerge=(a,b)=>{const bp=Object.assign({},a&&a.bp);Object.entries((b&&b.bp)||{}).forEach(([k,v])=>{const y=bp[k];if(!y||(v.ts||0)>=(y.ts||0))bp[k]=v});return {bp}};
 const flShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -13,17 +13,25 @@ function flCount(){let n=0;COURSES.forEach(c=>n+=flChapters(c.id).length);return
 function flTileSub(){const n=flCount();return n?n+' sheets · blank page':'Sheets and blank page'}
 const flPts=d=>d.k.reduce((s,x)=>s+x[1].length,0);
 /* ----- sheets ----- */
+const FLTONE=[['#EEEDFE','#26215C','#534AB7'],['#E1F5EE','#04342C','#0F6E56'],['#FAEEDA','#412402','#854F0B'],['#E6F1FB','#042C53','#185FA5'],['#FBEAF0','#4B1528','#993556'],['#FCEBEB','#501313','#A32D2D']];
+function flPoint(p){const i=p.indexOf(' => ');if(i<0)return `<li>${esc(p)}</li>`;return `<li class="flpr"><span class="flg">${esc(p.slice(0,i))}</span><span>${esc(p.slice(i+4))}</span></li>`}
+function flSheet(ch){
+ const d=ch.d,col=C(ch.c).color;
+ let h='';
+ if(d.f)h+=`<div class="flf"><div class="fle">Core formula</div><div class="flfx">${esc(d.f[0])}</div>${d.f[1]?`<div class="flfn">${esc(d.f[1])}</div>`:''}</div>`;
+ h+='<div class="flgr">'+d.k.map(([w,p,t],i)=>{const T=FLTONE[(t===undefined?i:t)%FLTONE.length];return `<div class="flk" style="background:${T[0]};color:${T[1]}"><b style="color:${T[2]}">${esc(w)}</b><ul>${p.map(flPoint).join('')}</ul></div>`}).join('')+'</div>';
+ if(d.ex)h+=`<div class="flex"><b>Exam example</b>${esc(d.ex)}</div>`;
+ return h}
 function flCard(ch,open){
  const col=C(ch.c).color,id=ch.key;
  const head=`<button class="flh" data-act="flopen" data-k="${id}"><span class="flb" style="background:${col}">${ch.n}</span><span class="flt"><b>${esc(ch.d.t||flTitle(ch.c,ch.n))}</b><span>${ch.d.k.length} keywords</span></span>${ic(open?'chevd':'chev','chev')}</button>`;
  if(!open)return `<div class="card flc">${head}</div>`;
- const body=ch.d.k.map(([w,p])=>`<div class="flk"><b>${esc(w)}</b><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
- return `<div class="card flc open">${head}<div class="flbd">${body}</div></div>`}
+ return `<div class="card flc open">${head}<div class="flbd">${flSheet(ch)}</div></div>`}
 function flSheets(){
- const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${COURSES.map(c=>`<button class="chip ${FL.course===c.id?'on':''}" style="--c:${c.color}" data-act="flcourse" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}</div>`;
- const chs=flChapters(FL.course),tot=flTotal(FL.course);
- const bar=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px"><span class="mute small">${chs.length} of ${tot} chapters${chs.length?' · '+chs.reduce((s,c)=>s+flPts(c.d),0)+' points':''}</span>${chs.length?`<button class="btn sm gray" data-act="flall">${FL.all?'Collapse all':'Read whole course'}</button>`:''}</div>`;
- const list=chs.length?chs.map(ch=>flCard(ch,FL.all||FL.open[ch.key])).join(''):`<div class="empty"><b>No sheet yet</b><span class="mute small">This course is being written.</span></div>`;
+ const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${COURSES.map(c=>`<button class="chip ${FLS.course===c.id?'on':''}" style="--c:${c.color}" data-act="flcourse" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}</div>`;
+ const chs=flChapters(FLS.course),tot=flTotal(FLS.course);
+ const bar=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px"><span class="mute small">${chs.length} of ${tot} chapters${chs.length?' · '+chs.reduce((s,c)=>s+flPts(c.d),0)+' points':''}</span>${chs.length?`<button class="btn sm gray" data-act="flall">${FLS.all?'Collapse all':'Read whole course'}</button>`:''}</div>`;
+ const list=chs.length?chs.map(ch=>flCard(ch,FLS.all||FLS.open[ch.key])).join(''):`<div class="empty"><b>No sheet yet</b><span class="mute small">This course is being written.</span></div>`;
  return chips+bar+list}
 /* ----- blank page ----- */
 function flPool(course,chn){
@@ -41,13 +49,13 @@ function flPick(items,n){
  return items.map(it=>({it,s:sc(it)})).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>Object.assign({},x.it,{got:{},open:false,txt:''}));
 }
 function flBp(){
- const R=FL.run;
+ const R=FLS.run;
  if(R&&R.done)return flEnd(R);
  if(R)return flRun(R);
- const pool=flPool(FL.bpc,FL.bpch),B=flT().bp,seen=pool.filter(x=>B[x.id]).length;
- const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${COURSES.map(c=>`<button class="chip ${FL.bpc===c.id?'on':''}" style="--c:${c.color}" data-act="flbpc" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}<button class="chip ${FL.bpc==='all'?'on':''}" style="--c:var(--accent)" data-act="flbpc" data-k="all"><i></i>All</button></div>`;
- const chs=FL.bpc==='all'?[]:flChapters(FL.bpc);
- const sel=FL.bpc==='all'?'':`<select data-flsel="1" style="width:100%;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:0;background:var(--card);color:var(--label);font-size:16px"><option value="all">All chapters</option>${chs.map(c=>`<option value="${c.n}" ${String(FL.bpch)===String(c.n)?'selected':''}>Ch ${c.n} · ${esc(c.d.t||flTitle(c.c,c.n))}</option>`).join('')}</select>`;
+ const pool=flPool(FLS.bpc,FLS.bpch),B=flT().bp,seen=pool.filter(x=>B[x.id]).length;
+ const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${COURSES.map(c=>`<button class="chip ${FLS.bpc===c.id?'on':''}" style="--c:${c.color}" data-act="flbpc" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}<button class="chip ${FLS.bpc==='all'?'on':''}" style="--c:var(--accent)" data-act="flbpc" data-k="all"><i></i>All</button></div>`;
+ const chs=FLS.bpc==='all'?[]:flChapters(FLS.bpc);
+ const sel=FLS.bpc==='all'?'':`<select data-flsel="1" style="width:100%;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:0;background:var(--card);color:var(--label);font-size:16px"><option value="all">All chapters</option>${chs.map(c=>`<option value="${c.n}" ${String(FLS.bpch)===String(c.n)?'selected':''}>Ch ${c.n} · ${esc(c.d.t||flTitle(c.c,c.n))}</option>`).join('')}</select>`;
  const wk=pool.filter(x=>B[x.id]&&B[x.id].s<.6).length;
  return `<p class="mute" style="margin:0 2px 12px">We give you a title or a theory. You write everything you would put on the exam page, then check yourself against the sheet.</p>${chips}${sel}
  <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${pool.length}</b><span>prompts</span></div><div class="stat"><b>${seen}</b><span>tried</span></div><div class="stat"><b>${wk}</b><span>to redo</span></div></div>
@@ -69,24 +77,24 @@ function flEnd(R){
  return `<div class="view">${navbar('Blank page')}<div class="done-card" style="padding:22px 16px"><div class="tick">${ic('check')}</div><h1 class="lt" style="margin:0;font-size:26px">${Math.round(avg*100)} % recalled</h1><p class="mute" style="margin:6px 0 0">${rs.length} prompts · the weak ones come back first</p></div>
  <div class="grp" style="margin-top:14px">${rows}</div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn" data-act="flagain" style="flex:1">Another round</button><button class="btn gray" data-act="flend" style="flex:1">Done</button></div></div>`}
 function vFl(){
- const tabs=`<div class="segc" style="margin:8px 0 14px">${[['sheets','Sheets'],['bp','Blank page']].map(([k,l])=>`<button class="${FL.tab===k?'on':''}" data-act="fltab" data-k="${k}">${l}</button>`).join('')}</div>`;
- if(FL.run)return FL.tab==='bp'?flBp():'';
- return `<div class="view">${navbar('Hub')}${title('Review sheets','One card per chapter, then test yourself')}${tabs}${FL.tab==='sheets'?flSheets():flBp()}</div>`}
+ const tabs=`<div class="segc" style="margin:8px 0 14px">${[['sheets','Sheets'],['bp','Blank page']].map(([k,l])=>`<button class="${FLS.tab===k?'on':''}" data-act="fltab" data-k="${k}">${l}</button>`).join('')}</div>`;
+ if(FLS.run)return FLS.tab==='bp'?flBp():'';
+ return `<div class="view">${navbar('Hub')}${title('Review sheets','One card per chapter, then test yourself')}${tabs}${FLS.tab==='sheets'?flSheets():flBp()}</div>`}
 function flSave(R){const it=R.items[R.i];if(!it.open)return;const g=it.pts.filter((_,i)=>it.got[i]).length,B=flT().bp;B[it.id]={n:((B[it.id]&&B[it.id].n)||0)+1,s:g/it.pts.length,ts:Date.now()};save()}
-document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;if(el.dataset.flta&&FL.run)FL.run.items[FL.run.i].txt=el.value});
-document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.flsel){FL.bpch=el.value;render()}});
+document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;if(el.dataset.flta&&FLS.run)FLS.run.items[FLS.run.i].txt=el.value});
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.flsel){FLS.bpch=el.value;render()}});
 Object.assign(A,{
- fltab(el){FL.tab=el.dataset.k;render()},
- flcourse(el){FL.course=el.dataset.k;FL.all=false;render()},
- flopen(el){const k=el.dataset.k;FL.open[k]=!FL.open[k];render()},
- flall(){FL.all=!FL.all;if(!FL.all)FL.open={};render()},
- flbpc(el){FL.bpc=el.dataset.k;FL.bpch='all';render()},
- flstart(){const it=flPick(flPool(FL.bpc,FL.bpch),8);if(!it.length)return;FL.run={items:it,i:0,done:false,t0:Date.now()};render();window.scrollTo(0,0)},
- flreveal(){const R=FL.run;R.items[R.i].open=true;render();window.scrollTo(0,0)},
- flgot(el){const it=FL.run.items[FL.run.i],i=+el.dataset.i;it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
- flnext(){const R=FL.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
- flquit(){const R=FL.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FL.run=null;render();window.scrollTo(0,0)},
- flagain(){FL.run=null;A.flstart()},
- flend(){FL.run=null;render();window.scrollTo(0,0)}
+ fltab(el){FLS.tab=el.dataset.k;render()},
+ flcourse(el){FLS.course=el.dataset.k;FLS.all=false;render()},
+ flopen(el){const k=el.dataset.k;FLS.open[k]=!FLS.open[k];render()},
+ flall(){FLS.all=!FLS.all;if(!FLS.all)FLS.open={};render()},
+ flbpc(el){FLS.bpc=el.dataset.k;FLS.bpch='all';render()},
+ flstart(){const it=flPick(flPool(FLS.bpc,FLS.bpch),8);if(!it.length)return;FLS.run={items:it,i:0,done:false,t0:Date.now()};render();window.scrollTo(0,0)},
+ flreveal(){const R=FLS.run;R.items[R.i].open=true;render();window.scrollTo(0,0)},
+ flgot(el){const it=FLS.run.items[FLS.run.i],i=+el.dataset.i;it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
+ flnext(){const R=FLS.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
+ flquit(){const R=FLS.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FLS.run=null;render();window.scrollTo(0,0)},
+ flagain(){FLS.run=null;A.flstart()},
+ flend(){FLS.run=null;render();window.scrollTo(0,0)}
 });
 VMAP.fl=vFl;

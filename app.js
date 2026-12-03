@@ -94,7 +94,7 @@ function save(){S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))
 let view='today',param=null,hist=[],insR='d',insBy='course',lTab='lesson',wakeLock=null,sessOpen=false,P=null,hud=false;
 const TABS=[['today','Today','timer'],['courses','Courses','book'],['insights','Insights','chart'],['hub','Hub','grid'],['more','More','more']];
 const SUB=['redo','plan','sessions','targets','data'];
-function tabOn(k){return view===k||(k==='hub'&&['cards','study','timetable','tage','tmrun','deb','wri','wex','wfb','crit','news','nstory','orals','oral','stage','ielts','hk'].includes(view))||(k==='courses'&&(view==='course'||view==='lesson'))||(k==='more'&&SUB.includes(view))}
+function tabOn(k){return view===k||(k==='hub'&&['cards','study','timetable','tage','tmrun','deb','wri','wex','wfb','crit','news','nstory','orals','oral','stage','ielts','hk','fl'].includes(view))||(k==='courses'&&(view==='course'||view==='lesson'))||(k==='more'&&SUB.includes(view))}
 function setTheme(t){S.settings.theme=t;document.documentElement.dataset.theme=t;save()}
 function tabbar(){$('tabbar').innerHTML=TABS.map(([k,l,i])=>`<button data-tab="${k}" class="${tabOn(k)?'on':''}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')}
 
@@ -674,6 +674,7 @@ function mergeState(r){
  o.tage=typeof tmMerge==='function'?tmMerge(older.tage,newer.tage):(newer.tage||older.tage);
  if(typeof pcMerge==='function'){o.deb=pcMerge(older.deb,newer.deb);o.wri=pcMerge(older.wri,newer.wri)}
  if(typeof ctMerge==='function')o.crit=ctMerge(older.crit,newer.crit);
+ if(typeof flMerge==='function')o.fl=flMerge(older.fl,newer.fl);
  if(typeof nwMerge==='function')o.news=nwMerge(older.news,newer.news);
  if(typeof stMerge==='function')o.stage=stMerge(older.stage,newer.stage);
  if(typeof ieMerge==='function')o.ielts=ieMerge(older.ielts,newer.ielts);
