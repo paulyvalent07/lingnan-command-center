@@ -957,4 +957,60 @@
    [['Cumulative (last year’s dividend in arrears)',10000,10000],['Noncumulative (last year’s dividend lost)',5000,15000]],0.01,
    'Annual entitlement = $100 × 5% × 1,000 = $5,000. Cumulative: $5,000 arrears + $5,000 current = $10,000 to preferred, $10,000 to common. Noncumulative: the missed year is lost, so preferred gets only $5,000 and common $15,000.',4)
  ];
+
+ /* ================= BUS1103 · Chapter 12: statement of cash flows ================= */
+ BUILD['BUS1103:12']=[
+  C('b12-a','Classify by section of the statement of cash flows','Decide which section of the statement of cash flows each event belongs in — or whether it has no cash effect at all.',
+   [['Section',['Operating','Investing','Financing','No cash effect']]],[
+   ['Collected cash from a customer, reducing accounts receivable.','Operating'],
+   ['Paid cash to purchase new equipment.','Investing'],
+   ['Paid a cash dividend to stockholders.','Financing','Dividends paid are a financing outflow, even though the dividend itself reduces retained earnings.'],
+   ['Recorded depreciation expense for the year.','Operating','Depreciation is a noncash expense; under the indirect method it is added back within the operating section.'],
+   ['Repaid a short-term bank loan in cash.','Financing'],
+   ['Sold used equipment for cash.','Investing'],
+   ['Accrued (unpaid) salaries expense at year-end, not yet paid in cash.','No cash effect','No cash moved yet; only when the salaries are actually paid does a cash effect occur.'],
+   ['Purchased inventory on account (no cash paid yet).','No cash effect'],
+   ['Issued new shares of common stock for cash.','Financing']],7),
+  C('b12-b','Indirect method — add or subtract from net income?','Starting from net income, decide whether each item is added back or subtracted to reconcile to net cash provided by operating activities.',
+   [['Effect on reported operating cash flow',['Add to net income','Subtract from net income']]],[
+   ['Depreciation and amortization expense','Add to net income','A noncash expense already deducted in net income; add it back since no cash left the business.'],
+   ['A decrease in accounts receivable','Add to net income','More cash was collected from customers than was recorded as sales revenue.'],
+   ['An increase in accounts receivable','Subtract from net income','Some revenue recorded was not yet collected in cash.'],
+   ['An increase in inventory','Subtract from net income','Cash was spent building up inventory beyond what was expensed as cost of goods sold.'],
+   ['A decrease in inventory','Add to net income'],
+   ['A decrease in accounts payable','Subtract from net income','The company paid down more in cash than it recorded as new purchases/expenses.'],
+   ['An increase in accounts payable','Add to net income','Expenses were recorded but not yet paid in cash.'],
+   ['An increase in taxes payable','Add to net income'],
+   ['A loss on the sale of equipment','Add to net income','A noncash loss that reduced net income without using any operating cash; the real cash effect of the sale belongs in investing.'],
+   ['A gain on the sale of equipment','Subtract from net income','A noncash gain that increased net income without providing any operating cash; the real cash effect of the sale belongs in investing.']],8),
+  K('b12-c','Net cash from operating activities (indirect method)','A company reports: net income $14,000; depreciation expense $8,500; loss on sale of equipment $2,500; accounts receivable decrease $10,000; salaries payable increase $11,000; other accrued liabilities decrease $2,000.',[
+   {l:'Net income ($)',n:14000,pre:'$'},
+   {l:'Add: depreciation expense ($)',n:8500,pre:'$'},
+   {l:'Add: loss on sale of equipment ($)',n:2500,pre:'$'},
+   {l:'Add: decrease in accounts receivable ($)',n:10000,pre:'$'},
+   {l:'Add: increase in salaries payable ($)',n:11000,pre:'$'},
+   {l:'Subtract: decrease in other accrued liabilities ($)',n:2000,pre:'$'},
+   {l:'Net cash provided by operating activities ($)',n:44000,pre:'$'}],
+   'Start from net income and add back noncash items and favorable working-capital changes, then subtract unfavorable ones: 14,000 + 8,500 + 2,500 + 10,000 + 11,000 − 2,000 = 44,000.',7),
+  {id:'b12-d',t:'fs',min:7,sec:'Active drills',title:'Audio House, Inc. — build the operating activities section (indirect method)',cap:'Cash flows from operating activities',head:['Statement of cash flows (extract)','For the year ended December 31'],
+   labels:['Net income','Depreciation expense','Decrease in accounts receivable','Increase in inventory','Decrease in accounts payable','Increase in taxes payable','Net cash provided by operating activities','Cash payments to purchase fixed assets','Cash dividends paid'],
+   stem:['Audio House, Inc. reports net income of $40,000 for the year. Balance-sheet changes: accounts receivable decreased $5,000; inventory increased $2,000; accounts payable decreased $11,000; taxes payable increased $1,000. Depreciation expense for the year was $15,000.','Required: build the operating activities section using the indirect method. (Two of the available labels belong in other sections of the statement — leave them out here.)'],
+   rows:[FR('Net income',40000),FR('Depreciation expense',15000),FR('Decrease in accounts receivable',5000),FR('Increase in inventory',-2000),FR('Decrease in accounts payable',-11000),FR('Increase in taxes payable',1000),FR('Net cash provided by operating activities',48000,{tot:1})],
+   note:'Start from net income and adjust for noncash items and working-capital changes: 40,000 + 15,000 + 5,000 − 2,000 − 11,000 + 1,000 = 48,000.'},
+  {id:'b12-e',t:'fs',min:10,sec:'Active drills',title:'Audio House, Inc. — build the investing and financing sections, and reconcile cash',cap:'Cash flows from investing and financing activities',head:['Statement of cash flows (extract)','For the year ended December 31'],
+   labels:['Cash payments to purchase fixed assets','Net cash used in investing activities','Cash receipts from borrowing on long-term note','Cash receipts from issuing stock','Cash dividends paid','Net cash provided by financing activities','Net cash provided by operating activities','Net decrease in cash during the year','Cash balance, January 1','Cash balance, December 31'],
+   stem:['Continuing Audio House, Inc.: cash paid to purchase fixed assets $60,000; cash received from a new long-term note $11,000; cash received from issuing stock $5,000; cash dividends paid $5,000. Net cash provided by operating activities (from the previous exercise) was $48,000. The cash balance on January 1 was $65,000.','Required: build the investing and financing sections, then reconcile the net change in cash and the ending cash balance.'],
+   rows:[FR('Cash payments to purchase fixed assets',-60000),FR('Net cash used in investing activities',-60000,{tot:1}),FR('Cash receipts from borrowing on long-term note',11000),FR('Cash receipts from issuing stock',5000),FR('Cash dividends paid',-5000),FR('Net cash provided by financing activities',11000,{tot:1}),FR('Net cash provided by operating activities',48000),FR('Net decrease in cash during the year',-1000,{tot:1}),FR('Cash balance, January 1',65000),FR('Cash balance, December 31',64000,{tot:1})],
+   note:'Investing: −60,000 (no other investing items). Financing: 11,000 + 5,000 − 5,000 = 11,000. Net change in cash = 48,000 − 60,000 + 11,000 = −1,000. Ending cash = 65,000 − 1,000 = 64,000.'},
+  K('b12-f','Investing and financing sections — Oering’s Furniture','Oering’s Furniture reports: purchase of property, plant & equipment $(2,071); sale of marketable securities $219; proceeds from sale of property, plant & equipment $6,894; borrowings under line of credit $1,117; proceeds from issuance of stock $11; payments on long-term debt $(46); payment of dividends $(277); purchase of treasury stock $(2,583). (Figures in thousands.)',[
+   {l:'Net cash flows from investing activities',n:5042,pre:'$'},
+   {l:'Net cash flows from financing activities',n:-1778,pre:'$'}],
+   'Investing: −2,071 + 219 + 6,894 = 5,042. Financing: 1,117 + 11 − 46 − 277 − 2,583 = −1,778.',2)
+ ];
+}
+
+/* ================= BUS2108 · Chapter 13: entering developed and emerging markets (market entry modes) ================= */
+{
+ const C=(id,title,stem,cols,items,min)=>({id,t:'cls',min:min||3,sec:'Active drills',title,stem:[stem],cols:cols.map(([h,opts])=>({h,opts})),items:items.map(([t,a,why])=>({t,a:Array.isArray(a)?a:[a],why}))});
+ const MODES=['Exporting','Turnkey project','Licensing','Franchising','Joint venture','Wholly owned subsidiary','Acquisition','Strategic alliance'];
 }
