@@ -84,6 +84,7 @@ function flSave(R){const it=R.items[R.i];if(!it.open)return;const g=it.pts.filte
 document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;if(el.dataset.flta&&FLS.run)FLS.run.items[FLS.run.i].txt=el.value});
 document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.flsel){FLS.bpch=el.value;render()}});
 Object.assign(A,{
+ flgo(el){FLS.tab='sheets';FLS.course=el.dataset.c;FLS.all=false;FLS.open=el.dataset.k?{[el.dataset.k]:true}:{};FLS.run=null;hist.push([view,param]);view='fl';render();window.scrollTo(0,0)},
  fltab(el){FLS.tab=el.dataset.k;render()},
  flcourse(el){FLS.course=el.dataset.k;FLS.all=false;render()},
  flopen(el){const k=el.dataset.k;FLS.open[k]=!FLS.open[k];render()},

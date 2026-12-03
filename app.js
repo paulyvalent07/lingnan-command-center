@@ -294,6 +294,7 @@ function vCourse(){
  return `<div class="view">${navbar('Courses')}${title(c.name,c.id)}
  <div class="stats" style="margin:10px 0 14px"><div class="stat"><b>${s.done}/${s.total}</b><span>blocks done</span></div><div class="stat"><b style="${s.over?'color:var(--red)':''}">${s.over}</b><span>behind</span></div><div class="stat"><b>${s.nd?countdown(s.nd.when).split(' ').slice(0,2).join(' '):'–'}</b><span>${s.nd?'to '+esc(s.nd.title.split(' (')[0].slice(0,16)):'no deadline'}</span></div></div>
  <button class="btn" data-act="pstart" data-course="${c.id}">${ic('play')} Work on ${c.short}</button>
+ ${typeof flChapters==='function'&&flChapters(c.id).length?`<button class="cell has-ico" data-act="flgo" data-c="${c.id}"><span class="sq" style="--c:${c.color}">${ic('doc')}</span><span class="t"><b>Review sheets</b><span>${flChapters(c.id).length} one-page chapter cards · blank page</span></span>${ic('chev','chev')}</button>`:''}
  <div class="sh">Lessons</div><div class="grp">${ls.map(lrow).join('')||'<div class="cell"><span class="t mute">No lesson planned.</span></div>'}</div>
  ${other.length?`<div class="sh">Reviews and assignments</div><div class="grp">${other.map(planRow).join('')}</div>`:''}
  <div class="sh">Word synthesis</div><div class="grp"><div class="cell has-ico"><span class="sq" style="--c:var(--accent)">${ic('doc')}</span><span class="t"><b>${esc(syncLine(c.id))}</b></span></div></div>
@@ -313,6 +314,7 @@ function vLesson(){
  return `<div class="view">${navbar(c.short)}${title(esc(l.title),(/^\d+$/.test(l.num)?'Chapter '+l.num+' · ':'')+c.name)}
  <div class="segc tabs-s" style="margin-top:10px"><button class="${lTab==='lesson'?'on':''}" data-act="ltab" data-k="lesson">Lesson ${g.Lt?g.Ld+'/'+g.Lt:''}</button><button class="${lTab==='ex'?'on':''}" data-act="ltab" data-k="ex">Exercises ${g.Et?g.Ed+'/'+g.Et:''}</button></div>
  ${readChip(l)}
+ ${typeof FLASH!=='undefined'&&FLASH[l.id]?`<button class="btn tint" style="margin:10px 0 0;width:100%" data-act="flgo" data-c="${cid}" data-k="${l.id}">${ic('doc')} Review sheet · one page</button>`:''}
  ${lTab==='lesson'?lessonBody(l):exBody(l)}
  <div style="margin-top:18px"><button class="btn tint" data-act="pstart" data-course="${c.id}" data-ids="${[...l.L,...l.E].filter(p=>!S.planDone[p.id]).map(p=>p.id).slice(0,1).join(',')}">${ic('play')} Study this now</button></div></div>`;
 }
