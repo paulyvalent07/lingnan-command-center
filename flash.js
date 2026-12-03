@@ -21,6 +21,7 @@ function flSheet(ch){
  if(d.f)h+=`<div class="flf"><div class="fle">Core formula</div><div class="flfx">${esc(d.f[0])}</div>${d.f[1]?`<div class="flfn">${esc(d.f[1])}</div>`:''}</div>`;
  h+='<div class="flgr">'+d.k.map(([w,p,t],i)=>{const T=FLTONE[(t===undefined?i:t)%FLTONE.length];return `<div class="flk" style="background:${T[0]};color:${T[1]}"><b style="color:${T[2]}">${esc(w)}</b><ul>${p.map(flPoint).join('')}</ul></div>`}).join('')+'</div>';
  if(d.ex)h+=`<div class="flex"><b>Exam example</b>${esc(d.ex)}</div>`;
+ h+=`<button class="btn tint fllnk" data-act="open" data-v="lesson" data-p="${ch.key}">${ic('book')} Go deeper: open the full lesson</button><div class="flnt">Time spent reading it counts as review time.</div>`;
  return h}
 function flCard(ch,open){
  const col=C(ch.c).color,id=ch.key;

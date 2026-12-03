@@ -692,3 +692,4 @@ a.cell .t b,a.cell .t span{text-decoration:none}
 .flp{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:0;background:var(--fill);margin-bottom:6px;font-size:15px;line-height:1.4;cursor:pointer}
 .flp.ok{background:rgba(52,199,89,.22)}
 .flx{flex:none;width:22px;height:22px;border-radius:11px;border:2px solid var(--l3);display:grid;place-items:center}.flp.ok .flx{background:var(--green);border-color:var(--green);color:#fff}.flx svg{width:14px;height:14px}
+.fllnk{width:100%;margin-top:2px}.flnt{font-size:13px;color:var(--l2);text-align:center;margin-top:-4px}
