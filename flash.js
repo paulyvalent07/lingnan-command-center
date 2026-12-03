@@ -1,0 +1,92 @@
+/* ---------- Review sheets (one ultra-short card per chapter) + Blank page (recall the points from a keyword) ----------
+   Data: FLASH['BUS2105:4']={t:'short title',k:[[keyword,[point,...]],...]}  (see flashdata*.js) */
+const FL={tab:'sheets',course:'BUS2105',all:false,open:{},bpc:'BUS2105',bpch:'all',run:null};
+const flT=()=>{if(!S.fl)S.fl={bp:{}};S.fl.bp=S.fl.bp||{};return S.fl};
+const flMerge=(a,b)=>{const bp=Object.assign({},a&&a.bp);Object.entries((b&&b.bp)||{}).forEach(([k,v])=>{const y=bp[k];if(!y||(v.ts||0)>=(y.ts||0))bp[k]=v});return {bp}};
+const flShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function flChapters(course){
+ const out=[];Object.keys(typeof FLASH==='undefined'?{}:FLASH).forEach(k=>{const [c,n]=k.split(':');if(c!==course)return;out.push({key:k,c,n:+n,d:FLASH[k]})});
+ return out.sort((x,y)=>x.n-y.n)}
+function flTitle(c,n){const L=(typeof CONTENT!=='undefined'&&CONTENT.courses[c]&&CONTENT.courses[c].lessons[n]);return L?L.title:'Chapter '+n}
+function flTotal(c){return (typeof CONTENT!=='undefined'&&CONTENT.courses[c])?Object.keys(CONTENT.courses[c].lessons).length:0}
+function flCount(){let n=0;COURSES.forEach(c=>n+=flChapters(c.id).length);return n}
+function flTileSub(){const n=flCount();return n?n+' sheets · blank page':'Sheets and blank page'}
+const flPts=d=>d.k.reduce((s,x)=>s+x[1].length,0);
+/* ----- sheets ----- */
+function flCard(ch,open){
+ const col=C(ch.c).color,id=ch.key;
+ const head=`<button class="flh" data-act="flopen" data-k="${id}"><span class="flb" style="background:${col}">${ch.n}</span><span class="flt"><b>${esc(ch.d.t||flTitle(ch.c,ch.n))}</b><span>${ch.d.k.length} keywords</span></span>${ic(open?'chevd':'chev','chev')}</button>`;
+ if(!open)return `<div class="card flc">${head}</div>`;
+ const body=ch.d.k.map(([w,p])=>`<div class="flk"><b>${esc(w)}</b><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ return `<div class="card flc open">${head}<div class="flbd">${body}</div></div>`}
+function flSheets(){
+ const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${COURSES.map(c=>`<button class="chip ${FL.course===c.id?'on':''}" style="--c:${c.color}" data-act="flcourse" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}</div>`;
+ const chs=flChapters(FL.course),tot=flTotal(FL.course);
+ const bar=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px"><span class="mute small">${chs.length} of ${tot} chapters${chs.length?' · '+chs.reduce((s,c)=>s+flPts(c.d),0)+' points':''}</span>${chs.length?`<button class="btn sm gray" data-act="flall">${FL.all?'Collapse all':'Read whole course'}</button>`:''}</div>`;
+ const list=chs.length?chs.map(ch=>flCard(ch,FL.all||FL.open[ch.key])).join(''):`<div class="empty"><b>No sheet yet</b><span class="mute small">This course is being written.</span></div>`;
+ return chips+bar+list}
+/* ----- blank page ----- */
+function flPool(course,chn){
+ const items=[];
+ (course==='all'?COURSES.map(c=>c.id):[course]).forEach(c=>{
+  flChapters(c).forEach(ch=>{
+   if(chn!=='all'&&String(ch.n)!==String(chn))return;
+   const t=ch.d.t||flTitle(c,ch.n);
+   items.push({id:ch.key+':*',c,n:ch.n,kind:'ch',w:t,pts:ch.d.k.map(x=>x[0])});
+   ch.d.k.forEach((x,i)=>items.push({id:ch.key+':'+i,c,n:ch.n,kind:'th',w:x[0],pts:x[1],ctx:t}))})});
+ return items}
+function flPick(items,n){
+ const B=flT().bp,day=today();
+ const sc=it=>{const r=B[it.id];if(!r)return -1+Math.random()*.5;const age=(Date.now()-(r.ts||0))/864e5;return r.s*100+Math.min(age,30)*-1+Math.random()*8-(day===dkey(r.ts)?60:0)};
+ return items.map(it=>({it,s:sc(it)})).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>Object.assign({},x.it,{got:{},open:false,txt:''}));
+}
+function flBp(){
+ const R=FL.run;
+ if(R&&R.done)return flEnd(R);
+ if(R)return flRun(R);
+ const pool=flPool(FL.bpc,FL.bpch),B=flT().bp,seen=pool.filter(x=>B[x.id]).length;
+ const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${COURSES.map(c=>`<button class="chip ${FL.bpc===c.id?'on':''}" style="--c:${c.color}" data-act="flbpc" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}<button class="chip ${FL.bpc==='all'?'on':''}" style="--c:var(--accent)" data-act="flbpc" data-k="all"><i></i>All</button></div>`;
+ const chs=FL.bpc==='all'?[]:flChapters(FL.bpc);
+ const sel=FL.bpc==='all'?'':`<select data-flsel="1" style="width:100%;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:0;background:var(--card);color:var(--label);font-size:16px"><option value="all">All chapters</option>${chs.map(c=>`<option value="${c.n}" ${String(FL.bpch)===String(c.n)?'selected':''}>Ch ${c.n} · ${esc(c.d.t||flTitle(c.c,c.n))}</option>`).join('')}</select>`;
+ const wk=pool.filter(x=>B[x.id]&&B[x.id].s<.6).length;
+ return `<p class="mute" style="margin:0 2px 12px">We give you a title or a theory. You write everything you would put on the exam page, then check yourself against the sheet.</p>${chips}${sel}
+ <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${pool.length}</b><span>prompts</span></div><div class="stat"><b>${seen}</b><span>tried</span></div><div class="stat"><b>${wk}</b><span>to redo</span></div></div>
+ <button class="btn" data-act="flstart" ${pool.length?'':'disabled'} style="width:100%">${pool.length?'Start · 8 prompts (weakest first)':'No sheet yet for this choice'}</button></div>`}
+function flRun(R){
+ const it=R.items[R.i],col=C(it.c).color,tot=it.pts.length,got=it.pts.filter((_,i)=>it.got[i]).length;
+ const ph=it.kind==='ch'?'Write every keyword, theory and formula you would think of for this chapter…':'Write every point you must remember for this keyword…';
+ const head=`<div class="wexh" style="margin-bottom:10px"><div><b>${R.i+1} / ${R.items.length}</b><span class="mute small"> · ${C(it.c).short} · Ch ${it.n}</span></div><button class="btn sm gray" data-act="flquit">Stop</button></div>`;
+ const prompt=`<div class="card" style="border-left:5px solid ${col};margin-bottom:12px"><div class="eyebrow">${it.kind==='ch'?'Chapter':'Keyword'}${it.ctx?' · '+esc(it.ctx):''}</div><h1 class="lt" style="margin:4px 0 0;font-size:26px">${esc(it.w)}</h1></div>`;
+ const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" placeholder="${ph}" ${it.open?'readonly':''}>${esc(it.txt)}</textarea>`;
+ if(!it.open)return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}<div style="margin-top:12px;display:flex;gap:8px"><button class="btn" data-act="flreveal" style="flex:1">Reveal the sheet</button></div></div>`;
+ const rows=it.pts.map((p,i)=>`<button class="flp ${it.got[i]?'ok':''}" data-act="flgot" data-i="${i}"><span class="flx">${it.got[i]?ic('check'):''}</span><span>${esc(p)}</span></button>`).join('');
+ return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}
+ <div class="card" style="margin-top:12px"><div class="card-h"><h3>The sheet</h3><span class="mute small">${got} of ${tot} had</span></div><p class="mute small" style="margin:0 0 8px">Tap what you wrote down. Anything left grey counts as missed.</p>${rows}</div>
+ <div style="margin-top:12px"><button class="btn" data-act="flnext" style="width:100%">${R.i<R.items.length-1?'Next':'Finish'}</button></div></div>`}
+function flEnd(R){
+ const rs=R.items.filter(x=>x.open),avg=rs.length?rs.reduce((s,x)=>s+x.pts.filter((_,i)=>x.got[i]).length/x.pts.length,0)/rs.length:0;
+ const rows=rs.map(x=>{const g=x.pts.filter((_,i)=>x.got[i]).length;return `<div class="cell"><span class="t"><b>${esc(x.w)}</b><span>${C(x.c).short} · Ch ${x.n} · ${g} of ${x.pts.length}</span></span><span class="badge ${g/x.pts.length<.6?'red':''}">${Math.round(g/x.pts.length*100)} %</span></div>`}).join('');
+ return `<div class="view">${navbar('Blank page')}<div class="done-card" style="padding:22px 16px"><div class="tick">${ic('check')}</div><h1 class="lt" style="margin:0;font-size:26px">${Math.round(avg*100)} % recalled</h1><p class="mute" style="margin:6px 0 0">${rs.length} prompts · the weak ones come back first</p></div>
+ <div class="grp" style="margin-top:14px">${rows}</div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn" data-act="flagain" style="flex:1">Another round</button><button class="btn gray" data-act="flend" style="flex:1">Done</button></div></div>`}
+function vFl(){
+ const tabs=`<div class="segc" style="margin:8px 0 14px">${[['sheets','Sheets'],['bp','Blank page']].map(([k,l])=>`<button class="${FL.tab===k?'on':''}" data-act="fltab" data-k="${k}">${l}</button>`).join('')}</div>`;
+ if(FL.run)return FL.tab==='bp'?flBp():'';
+ return `<div class="view">${navbar('Hub')}${title('Review sheets','One card per chapter, then test yourself')}${tabs}${FL.tab==='sheets'?flSheets():flBp()}</div>`}
+function flSave(R){const it=R.items[R.i];if(!it.open)return;const g=it.pts.filter((_,i)=>it.got[i]).length,B=flT().bp;B[it.id]={n:((B[it.id]&&B[it.id].n)||0)+1,s:g/it.pts.length,ts:Date.now()};save()}
+document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;if(el.dataset.flta&&FL.run)FL.run.items[FL.run.i].txt=el.value});
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.flsel){FL.bpch=el.value;render()}});
+Object.assign(A,{
+ fltab(el){FL.tab=el.dataset.k;render()},
+ flcourse(el){FL.course=el.dataset.k;FL.all=false;render()},
+ flopen(el){const k=el.dataset.k;FL.open[k]=!FL.open[k];render()},
+ flall(){FL.all=!FL.all;if(!FL.all)FL.open={};render()},
+ flbpc(el){FL.bpc=el.dataset.k;FL.bpch='all';render()},
+ flstart(){const it=flPick(flPool(FL.bpc,FL.bpch),8);if(!it.length)return;FL.run={items:it,i:0,done:false,t0:Date.now()};render();window.scrollTo(0,0)},
+ flreveal(){const R=FL.run;R.items[R.i].open=true;render();window.scrollTo(0,0)},
+ flgot(el){const it=FL.run.items[FL.run.i],i=+el.dataset.i;it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
+ flnext(){const R=FL.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
+ flquit(){const R=FL.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FL.run=null;render();window.scrollTo(0,0)},
+ flagain(){FL.run=null;A.flstart()},
+ flend(){FL.run=null;render();window.scrollTo(0,0)}
+});
+VMAP.fl=vFl;
