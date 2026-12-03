@@ -298,7 +298,23 @@ function vWfb(){
 document.addEventListener('input',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.wfb){pcLS('lu-wfb-'+el.dataset.wfb,el.value);const h=document.getElementById('wfbhint');if(h)h.textContent=wriHint(el.value)}});
 setInterval(()=>{const el=document.getElementById('wexel');if(el&&view==='wex'){const d=wDraft();el.textContent=fmtMS((Date.now()-(d.t0||Date.now()))/1000)}},1000);
 /* big writing boxes grow with their text, so the page scrolls instead of the box */
-const wGrow=el=>{el.style.height='auto';el.style.height=Math.max(el.scrollHeight+4,0)+'px'};
+const wGrow=el=>{const y=window.scrollY;el.style.height='auto';el.style.height=Math.max(el.scrollHeight+4,0)+'px';if(Math.abs(window.scrollY-y)>1)window.scrollTo(window.scrollX,y)};
+/* keep the caret above the phone keyboard: measure the caret with a mirror, then scroll the page just enough */
+function wCaretY(t){const c=getComputedStyle(t),m=document.createElement('div'),pos=t.selectionEnd==null?t.value.length:t.selectionEnd;
+ ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','wordSpacing','textIndent','tabSize','wordBreak','overflowWrap','paddingTop','paddingRight','paddingBottom','paddingLeft','borderLeftWidth','borderRightWidth','borderTopWidth','boxSizing'].forEach(k=>m.style[k]=c[k]);
+ m.style.cssText+=';position:absolute;visibility:hidden;top:0;left:-9999px;white-space:pre-wrap;width:'+t.clientWidth+'px';
+ m.textContent=t.value.slice(0,pos);const mk=document.createElement('span');mk.textContent='\u200b';m.appendChild(mk);document.body.appendChild(m);
+ const lh=parseFloat(c.lineHeight)||26,y=mk.offsetTop+lh;m.remove();return {y,lh}}
+function wKeepCaret(){const t=document.activeElement;if(!t||!t.matches||!t.matches('.wta,.wfbta'))return;
+ const vv=window.visualViewport,top0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight,r=t.getBoundingClientRect(),{y,lh}=wCaretY(t),
+  caretBottom=r.top+y,margin=lh*1.6,limit=top0+vh-margin;
+ if(caretBottom>limit)window.scrollBy(0,caretBottom-limit);
+ else if(r.top+y-lh<top0+60)window.scrollBy(0,(r.top+y-lh)-(top0+60))}
+const wKeepSoon=()=>{requestAnimationFrame(wKeepCaret);setTimeout(wKeepCaret,120);setTimeout(wKeepCaret,320)};
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.wta,.wfbta'))wKeepSoon()});
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.wta,.wfbta'))wKeepSoon()});
+document.addEventListener('selectionchange',()=>{const t=document.activeElement;if(t&&t.matches&&t.matches('.wta,.wfbta'))wKeepSoon()});
+if(window.visualViewport){visualViewport.addEventListener('resize',wKeepSoon);visualViewport.addEventListener('scroll',()=>{const t=document.activeElement;if(t&&t.matches&&t.matches('.wta,.wfbta'))setTimeout(wKeepCaret,60)})}
 const wGrowAll=()=>document.querySelectorAll('.wta:not(.wq),.wfbta').forEach(wGrow);
 document.addEventListener('input',e=>{const el=e.target;if(el&&el.matches&&el.matches('.wta:not(.wq),.wfbta'))wGrow(el)});
 window.addEventListener('resize',wGrowAll);

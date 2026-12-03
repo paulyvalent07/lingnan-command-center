@@ -666,3 +666,5 @@ a.cell .t b,a.cell .t span{text-decoration:none}
 .spbar{position:fixed;z-index:9999;display:none;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 16px);padding:6px;border-radius:14px;background:var(--mat);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 4px 20px rgba(0,0,0,.25);border:.5px solid var(--sep)}
 .spbar button{border:0;border-radius:10px;padding:7px 12px;font:600 15px/1 inherit;background:var(--accent);color:#fff;cursor:pointer}
 .spbar button.add{background:var(--fill2);color:var(--label);font-weight:500}
+/* writing: always leave room under the text so the last line can sit above the phone keyboard */
+@media(max-width:699px){.wexv,.wfbv{padding-bottom:45dvh}}
