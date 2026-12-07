@@ -13,6 +13,7 @@ function hubItems(){
  const ext=(g,i,t,txt,web,sc,img)=>({g,i,t,img,ext:1,sub:IOS?'Opens the app':web?'Opens '+txt:'iPhone app only',href:IOS?'shortcuts://run-shortcut?name='+sc:web,off:!IOS&&!web});
  return [
   o('study','cards','cards','Cards',n?q.due.length+' due · '+q.fresh.length+' new':'Nothing due',q.due.length),
+  o('study','lm','flame','Final exam rush',fn(lmTileSub)?lmTileSub():'Core chapters only'),
   o('study','fl','doc','Review sheets',fn(flTileSub)?flTileSub():'Sheets'),
   o('study','timetable','cal','Week',dn+' of '+all.length+' blocks done'),
   {g:'study',i:'grid',t:'Anki',ext:1,sub:'AnkiWeb decks',href:'https://ankiweb.net/decks/'},

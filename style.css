@@ -693,3 +693,15 @@ a.cell .t b,a.cell .t span{text-decoration:none}
 .flp.ok{background:rgba(52,199,89,.22)}
 .flx{flex:none;width:22px;height:22px;border-radius:11px;border:2px solid var(--l3);display:grid;place-items:center}.flp.ok .flx{background:var(--green);border-color:var(--green);color:#fff}.flx svg{width:14px;height:14px}
 .fllnk{width:100%;margin-top:2px}.flnt{font-size:13px;color:var(--l2);text-align:center;margin-top:-4px}
+/* last-minute revision */
+.lmin{padding:0 14px 12px;display:flex;flex-direction:column;gap:10px}
+.lmask{border-radius:12px;background:var(--fill);padding:10px 12px;font-size:14px;line-height:1.45;color:var(--label)}
+.lmask b{display:block;font-size:12px;font-weight:700;color:var(--l2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.lmrow{display:flex;gap:8px;flex-wrap:wrap}.lmrow .btn{flex:1;min-width:96px}
+.lmgo{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.lmo{font-size:16px;line-height:1.4;font-weight:500}.lmo.ok{background:rgba(52,199,89,.28)}.lmo.bad{background:rgba(255,59,48,.22)}
+.lmx{font-size:12px;font-weight:700;color:var(--l2)}
+.flrel{border-radius:12px;background:var(--fill);margin-bottom:8px;overflow:hidden}
+.flrel>summary{padding:11px 14px;font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.flrel>summary::-webkit-details-marker{display:none}
+.flrel .doc{padding:0 14px 12px}

@@ -34,6 +34,24 @@ function flSheets(){
  const bar=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px"><span class="mute small">${chs.length} of ${tot} chapters${chs.length?' · '+chs.reduce((s,c)=>s+flPts(c.d),0)+' points':''}</span>${chs.length?`<button class="btn sm gray" data-act="flall">${FLS.all?'Collapse all':'Read whole course'}</button>`:''}</div>`;
  const list=chs.length?chs.map(ch=>flCard(ch,FLS.all||FLS.open[ch.key])).join(''):`<div class="empty"><b>No sheet yet</b><span class="mute small">This course is being written.</span></div>`;
  return chips+bar+list}
+/* ----- the matching part of the full lesson, shown under a revealed blank page ----- */
+const FLSTOP=new Set(['the','and','for','with','theory','model','vs','how','what','are','its','not','your','that','this','from','into','one','two','all','use','using','about']);
+function flTok(t){return String(t||'').toLowerCase().replace(/[^a-z0-9→ ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!FLSTOP.has(w))}
+function flSections(c,n){
+ const d=typeof courseDoc==='function'?courseDoc(c):null,L=d&&d.lessons&&d.lessons[n];if(!L||!L.notes)return [];
+ const out=[];let cur=null;
+ L.notes.forEach(b=>{if(b.t==='h'&&b.l<=2){cur={h:b.x,b:[b]};out.push(cur)}else{if(!cur){cur={h:'',b:[]};out.push(cur)}cur.b.push(b)}});
+ return out.filter(x=>x.b.length>1||x.h)}
+function flCourseText(it){
+ const secs=flSections(it.c,it.n);if(!secs.length)return '';
+ const body=x=>`<div class="doc flcrs">${blocksHtml(x.b,{})}</div>`;
+ const tk=flTok(it.kw||it.w);let best=[];
+ if(it.kind!=='ch'&&tk.length){
+  best=secs.map((x,i)=>{const h=flTok(x.h),t=flTok(x.b.map(b=>b.x||'').join(' '));let s=0;tk.forEach(w=>{if(h.includes(w))s+=6;s+=Math.min(t.filter(y=>y===w).length,6)});return {x,i,s}}).filter(y=>y.s>0).sort((a,b)=>b.s-a.s).slice(0,2).sort((a,b)=>a.i-b.i)}
+ const L=flTitle(it.c,it.n);
+ const rel=best.map((y,k)=>`<details class="flrel" ${k===0?'open':''}><summary>${esc(y.x.h?String(y.x.h).replace(/\*\*/g,''):'Related part')}</summary>${body(y.x)}</details>`).join('');
+ const whole=`<details class="flrel"><summary>${best.length?'Whole chapter':'The full chapter'} · ${esc(L)}</summary>${secs.map(body).join('')}</details>`;
+ return `<div class="card" style="margin-top:12px"><div class="card-h"><h3>From the course</h3><span class="mute small">to understand what you missed</span></div>${rel}${whole}</div>`}
 /* ----- blank page ----- */
 function flPool(course,chn){
  const items=[];
@@ -63,14 +81,15 @@ function flBp(){
  <button class="btn" data-act="flstart" ${pool.length?'':'disabled'} style="width:100%">${pool.length?'Start · 8 prompts (weakest first)':'No sheet yet for this choice'}</button></div>`}
 function flRun(R){
  const it=R.items[R.i],col=C(it.c).color,tot=it.pts.length,got=it.pts.filter((_,i)=>it.got[i]).length;
- const ph=it.kind==='ch'?'Write every keyword, theory and formula you would think of for this chapter…':'Write every point you must remember for this keyword…';
+ const ph=it.kind==='ch'?'Write every keyword, theory and formula you would think of for this chapter…':it.kind==='ask'?'Write the answer plan you would put on the exam page: theory, steps, links to the case…':'Write every point you must remember for this keyword…';
  const head=`<div class="wexh" style="margin-bottom:10px"><div><b>${R.i+1} / ${R.items.length}</b><span class="mute small"> · ${C(it.c).short} · Ch ${it.n}</span></div><button class="btn sm gray" data-act="flquit">Stop</button></div>`;
- const prompt=`<div class="card" style="border-left:5px solid ${col};margin-bottom:12px"><div class="eyebrow">${it.kind==='ch'?'Chapter':'Keyword'}${it.ctx?' · '+esc(it.ctx):''}</div><h1 class="lt" style="margin:4px 0 0;font-size:26px">${esc(it.w)}</h1></div>`;
+ const prompt=`<div class="card" style="border-left:5px solid ${col};margin-bottom:12px"><div class="eyebrow">${it.kind==='ch'?'Chapter':it.kind==='ask'?'Exam question':'Keyword'}${it.ctx?' · '+esc(it.ctx):''}</div><h1 class="lt" style="margin:4px 0 0;font-size:${it.kind==='ask'?'19':'26'}px">${esc(it.w)}</h1></div>`;
  const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" placeholder="${ph}" ${it.open?'readonly':''}>${esc(it.txt)}</textarea>`;
  if(!it.open)return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}<div style="margin-top:12px;display:flex;gap:8px"><button class="btn" data-act="flreveal" style="flex:1">Reveal the sheet</button></div></div>`;
  const rows=it.pts.map((p,i)=>`<button class="flp ${it.got[i]?'ok':''}" data-act="flgot" data-i="${i}"><span class="flx">${it.got[i]?ic('check'):''}</span><span>${esc(p)}</span></button>`).join('');
  return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}
  <div class="card" style="margin-top:12px"><div class="card-h"><h3>The sheet</h3><span class="mute small">${got} of ${tot} had</span></div><p class="mute small" style="margin:0 0 8px">Tap what you wrote down. Anything left grey counts as missed.</p>${rows}</div>
+ ${flCourseText(it)}
  <div style="margin-top:12px"><button class="btn" data-act="flnext" style="width:100%">${R.i<R.items.length-1?'Next':'Finish'}</button></div></div>`}
 function flEnd(R){
  const rs=R.items.filter(x=>x.open),avg=rs.length?rs.reduce((s,x)=>s+x.pts.filter((_,i)=>x.got[i]).length/x.pts.length,0)/rs.length:0;
@@ -96,7 +115,7 @@ Object.assign(A,{
  flgot(el){const it=FLS.run.items[FLS.run.i],i=+el.dataset.i;it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
  flnext(){const R=FLS.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
  flquit(){const R=FLS.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FLS.run=null;render();window.scrollTo(0,0)},
- flagain(){FLS.run=null;A.flstart()},
+ flagain(){const L=FLS.run&&FLS.run.lm;if(L){A.lmbp({dataset:{c:L.c,k:L.k||''}});return}FLS.run=null;A.flstart()},
  flend(){FLS.run=null;render();window.scrollTo(0,0)}
 });
 VMAP.fl=vFl;
