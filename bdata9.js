@@ -1013,4 +1013,50 @@
 {
  const C=(id,title,stem,cols,items,min)=>({id,t:'cls',min:min||3,sec:'Active drills',title,stem:[stem],cols:cols.map(([h,opts])=>({h,opts})),items:items.map(([t,a,why])=>({t,a:Array.isArray(a)?a:[a],why}))});
  const MODES=['Exporting','Turnkey project','Licensing','Franchising','Joint venture','Wholly owned subsidiary','Acquisition','Strategic alliance'];
+ BUILD['BUS2108:13']=[
+  C('b13-a','Which entry mode is this?','Identify the entry mode each short scenario describes.',
+   [['Entry mode',MODES]],[
+   ['A contractor builds a power plant abroad and hands over the finished, ready-to-operate facility to the client at completion.','Turnkey project'],
+   ['A fast-food chain requires its foreign operators to follow strict standardised operating procedures in exchange for using its brand.','Franchising'],
+   ['A firm grants a foreign company the right to use its patented formula for a royalty fee, with no say over the foreign firm’s day-to-day production.','Licensing'],
+   ['Two ride-hailing firms combine their regional operations into a single jointly owned company.','Joint venture'],
+   ['A company builds a brand-new, fully owned factory from scratch in a foreign country (a greenfield venture).','Wholly owned subsidiary'],
+   ['A firm sells its products abroad through independent local agents, with no foreign production of its own.','Exporting'],
+   ['One firm buys more than 50% of another company’s shares; both firms continue to exist afterward.','Acquisition'],
+   ['A firm makes a minority equity investment in another company without creating any new jointly owned entity.','Strategic alliance'],
+   ['Two firms agree to pool resources on a specific project with no shares exchanged between them.','Strategic alliance']],7),
+  C('b13-b','Entry mode advantages — which mode is this the main advantage of?','Match each advantage to the entry mode it principally describes.',
+   [['Entry mode',MODES]],[
+   ['Lowest-cost mode, and can exploit existing experience-curve and location economies without any foreign production investment.','Exporting'],
+   ['Lets the firm earn a return on valuable process know-how in a country too politically or economically risky for a long-term investment.','Turnkey project'],
+   ['The firm avoids the costs and risks of opening up a foreign market itself, since the licensee supplies the capital.','Licensing'],
+   ['Avoids the costs and risks of developing a foreign market from scratch, since the local operator invests the capital.','Franchising'],
+   ['Gains a local partner’s knowledge of the host country’s competitive conditions, culture, language and institutions.','Joint venture'],
+   ['Lets the firm realise location and experience-curve economies and keep the tight control needed for global strategic coordination.','Wholly owned subsidiary'],
+   ['An already-established brand, customer base and workforce let the firm enter a new market quickly.','Acquisition'],
+   ['Can win customers in unfamiliar markets and spread risk by pooling resources, without the cost of a full ownership stake.','Strategic alliance']],6),
+  C('b13-c','Entry mode risks and disadvantages — which mode is this the main drawback of?','Match each risk or disadvantage to the entry mode it principally describes.',
+   [['Entry mode',MODES]],[
+   ['Transport costs can make the mode uneconomical for bulky products, and tariffs can raise costs further.','Exporting'],
+   ['May help create an efficient future competitor, since the contractor hands over its process technology to the client at completion.','Turnkey project'],
+   ['Does not give the firm the tight control over manufacturing, marketing or strategy needed to realise experience-curve or location economies.','Licensing'],
+   ['Geographic distance from headquarters can make poor quality difficult for the parent to detect and correct.','Franchising'],
+   ['Risk of losing proprietary technology to the partner, and potential conflict if the two parents’ goals diverge over time.','Joint venture'],
+   ['The firm bears the full cost and risk of setting up the overseas operation entirely on its own.','Wholly owned subsidiary'],
+   ['Integration risk: clashing corporate cultures and overlapping roles can hurt morale and productivity after the deal closes.','Acquisition'],
+   ['One partner may end up getting a better deal than the other, and coordination overhead is high.','Strategic alliance']],6),
+  C('b13-d','Acquisition or greenfield venture?','A wholly owned subsidiary can be set up either by acquiring an existing firm or by building a brand-new greenfield operation. Classify each statement.',
+   [['Entry route',['Acquisition','Greenfield venture']]],[
+   ['Quicker to execute, and comes with an existing customer base, brand and workforce already in place.','Acquisition'],
+   ['Avoids inheriting another firm’s culture, legacy staff or legacy problems.','Greenfield venture'],
+   ['Can help the firm gain market share rapidly by lowering entry barriers through an already-known reputation.','Acquisition'],
+   ['Slower and more costly to build, but lets the firm design the operation exactly as it wants.','Greenfield venture'],
+   ['Risk of clashing corporate cultures between the acquirer’s and the acquired firm’s employees and management.','Acquisition'],
+   ['Risk of redundancy, restructuring and layoffs from overlapping roles after the deal closes.','Acquisition']],5),
+  C('b13-e','Self-study — cultural distance, governance quality and JV vs. WOS','Based on Chang, Kao, Kuo & Chiu (2012): when cultural distance between home and host country is high, the host country’s governance quality decides whether firms prefer a joint venture (JV) or a wholly owned subsidiary (WOS).',
+   [['Preferred entry mode',['Joint venture','Wholly owned subsidiary']]],[
+   ['Cultural distance is high and the host country’s governance quality is poor (weak legal system, high corruption).','Wholly owned subsidiary','The risk of an opportunistic local partner is too high to tolerate when local courts offer weak protection.'],
+   ['Cultural distance is high but the host country’s governance quality is good (a strong legal system restrains partner opportunism).','Joint venture','With opportunism restrained by the legal system, firms shift back to capturing the collaboration benefits of a local partner.'],
+   ['A multinational worries primarily that a potential local partner could behave opportunistically, because local courts offer weak protection.','Wholly owned subsidiary']],2)
+ ];
 }
