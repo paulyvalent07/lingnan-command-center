@@ -15,7 +15,7 @@ function lmQs(key){return (typeof LMQ!=='undefined'&&LMQ[key])||[]}
 function lmCard(item,rank,open){
  const ch=lmCh(item.k),col=C(ch.c).color,T=ch.d?(ch.d.t||flTitle(ch.c,ch.n)):flTitle(ch.c,ch.n),nq=lmQs(item.k).length,st=lmT().q[item.k];
  const head=`<button class="flh" data-act="lmopen" data-k="${item.k}"><span class="flb" style="background:${col}">${rank}</span><span class="flt"><b>${esc(T)}</b><span>${esc(item.why)}</span></span>${ic(open?'chevd':'chev','chev')}</button>`;
- const ask=item.ask?`<div class="lmask"><b>How the exam asks it</b>${esc(item.ask.w)}</div>`:'';
+ const ask=item.ask?`<div class="lmask"><b>How the exam asks it</b>${esc(item.ask.w)}</div><details class="flrel lmans" open><summary>Model answer · what to write</summary><ol class="lmpts">${item.ask.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:'';
  const row=`<div class="lmrow">${nq?`<button class="btn sm tint" data-act="lmq1" data-k="${item.k}">Quiz · ${nq}${st?' · '+Math.round(st.s*100)+' %':''}</button>`:''}<button class="btn sm tint" data-act="lmbp" data-c="${ch.c}" data-k="${item.k}">Blank page</button><button class="btn sm gray" data-act="open" data-v="lesson" data-p="${item.k}">Full lesson</button></div>`;
  return `<div class="card flc ${open?'open':''}">${head}<div class="lmin">${ask}${row}</div>${open&&ch.d?`<div class="flbd">${flSheet(ch)}</div>`:''}</div>`}
 function lmMain(){
