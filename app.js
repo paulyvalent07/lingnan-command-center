@@ -949,10 +949,10 @@ let rd={act:Date.now(),carry:0};
 ['scroll','click','touchstart','keydown','mousemove'].forEach(ev=>document.addEventListener(ev,()=>{rd.act=Date.now()},{passive:true}));
 function readTick(){
  if(S.active||document.hidden)return;
- const st=view==='study'&&STUDY&&STUDY.queue.length?cardById(STUDY.queue[0]):null;
- if(!st&&(view!=='lesson'||!param))return;
+ const st=view==='study'&&STUDY&&STUDY.queue.length?cardById(STUDY.queue[0]):null,rl=rdRush();
+ if(!st&&!rl&&(view!=='lesson'||!param))return;
  if(Date.now()-rd.act>120000)return;
- rd.carry++;rd.lid=st?st.c+':cards':String(param);
+ rd.carry++;rd.lid=st?st.c+':cards':rl||String(param);
  if(rd.carry>=30){addRead(rd.lid,rd.carry);rd.carry=0}
 }
 function addRead(lid,sec){
@@ -960,7 +960,9 @@ function addRead(lid,sec){
  if(!r){r={id,course:lid.split(':')[0],lid,day:today(),sec:0};S.reads.push(r)}
  r.sec+=sec;save();
 }
-function flushRead(){if(rd.carry>=5&&rd.lid&&(view==='lesson'||view==='study'))addRead(rd.lid,rd.carry);rd.carry=0}
+/* the rush (Final exam rush, English and franglais) and the review sheets / blank pages count as review time for their course */
+function rdRush(){try{if(view==='lm'||view==='lmfr')return LMS.course+':rush';if(view==='fl')return (FLS.tab==='bp'?FLS.bpc:FLS.course)+':sheets'}catch(e){}return null}
+function flushRead(){if(rd.carry>=5&&rd.lid&&(view==='lesson'||view==='study'||rdRush()))addRead(rd.lid,rd.carry);rd.carry=0}
 
 /* ---------- ticking ---------- */
 function tick(){
