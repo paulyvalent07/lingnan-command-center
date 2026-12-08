@@ -417,3 +417,39 @@ L("Je sais nommer les sept content types."),
 L("Je sais dire le meilleur et le pire jour pour poster.")
 ];
 })();
+
+/* ===== Order by where the marks fall (real 2024-26 papers: Section A = 4Ps with differentiation, 30 marks, every paper) ===== */
+(function(){
+ const ORDER=['2','14','9','19','15','18','8','13','20'].map(n=>'BUS2205:'+n);
+ const WHY={
+  en:{'BUS2205:2':"Biggest block of marks: Section A Q1 is the 4Ps with differentiation (30 marks) in every real paper. This card is your answer template; the next chapters give the content of each P. SWOT, BCG and Ansoff come free with it. Dashboards, metrics and organization structure are excluded.",
+   'BUS2205:14':"Price P of the 30-mark 4Ps case, and a pricing question in 3 of 4 past papers.",
+   'BUS2205:9':"Product P of the 4Ps case (value proposition, positioning), plus Section B: positioning and perceptual map in 4 of 4 past papers, segmentation in 3 of 4. Steps 1 and 2 only.",
+   'BUS2205:19':"Promotion P of the 30-mark 4Ps case: ads, media, consumer promotions, PR.",
+   'BUS2205:15':"Place P of the 30-mark 4Ps case. Channel conflict, logistics and supply chains are excluded.",
+   'BUS2205:18':"Promotion P of the 4Ps case, and the IMC question of Section B.",
+   'BUS2205:8':"Section B research question in 4 of 4 past papers: focus group versus online survey, and secondary data."},
+  fr:{'BUS2205:2':"Le plus gros bloc de points : la Section A Q1 est les 4Ps avec differentiation (30 points) dans chaque vrai paper. Cette carte est ton modèle de réponse ; les chapitres suivants donnent le contenu de chaque P. SWOT, BCG et Ansoff viennent avec. Dashboards, metrics et organization structure hors examen.",
+   'BUS2205:14':"Le Price P du case 4Ps de 30 points, et une question de pricing dans 3 annales sur 4.",
+   'BUS2205:9':"Le Product P du case 4Ps (value proposition, positioning), plus Section B : positioning et perceptual map dans 4 annales sur 4, segmentation dans 3 sur 4. Steps 1 et 2 seulement.",
+   'BUS2205:19':"Le Promotion P du case 4Ps de 30 points : ads, media, consumer promotions, PR.",
+   'BUS2205:15':"Le Place P du case 4Ps de 30 points. Channel conflict, logistics et supply chains hors examen.",
+   'BUS2205:18':"Le Promotion P du case 4Ps, et la question IMC de la Section B.",
+   'BUS2205:8':"Question research de la Section B dans 4 annales sur 4 : focus group vs online survey, et secondary data."}};
+ const ASK={
+  en:{w:"With reference to the case, identify and explain the marketing strategy (4Ps) of the company and how each P differentiates the brand from its competitors. (Section A, compulsory, 30 marks in the real 2024-26 papers)",kw:"marketing program",
+   pts:["Method: read the case first and underline one fact per P. One short paragraph per P, each in three beats: what the firm does (quote the case), why it fits the target customers, how it differs from competitors","Product: what is sold (quality, features, brand, packaging, service) and the customer value proposition with its points of difference (Ch2, Ch9 positioning)","Price: the price level versus competitors and the pricing approach, such as skimming, penetration, prestige or bundle, tied to demand and costs (Ch14, Ch13)","Place: the channels and intermediaries, direct or indirect, distribution intensity, online channels (Ch15)","Promotion: the promotional mix (advertising, PR, sales promotion, personal selling, direct, social media), media and message (Ch18, 19, 20)","Conclude: the four Ps are consistent with each other and with the target segment and positioning"]},
+  fr:{w:"En te référant au case, identifie et explique la marketing strategy (4Ps) de l'entreprise et comment chaque P différencie la marque de ses concurrents. (Section A, obligatoire, 30 points dans les vrais papers 2024-26)",
+   pts:["Méthode : lis d'abord le case et souligne un fait par P. Un court paragraphe par P, en trois temps : ce que fait l'entreprise (cite le case), pourquoi cela convient aux target customers, en quoi cela diffère des concurrents","Product : ce qui est vendu (quality, features, brand, packaging, service) et la customer value proposition avec ses points of difference (Ch2, Ch9 positioning)","Price : le niveau de prix face aux concurrents et l'approche (skimming, penetration, prestige, bundle), reliée à la demand et aux costs (Ch14, Ch13)","Place : les channels et intermediaries, direct ou indirect, distribution intensity, online channels (Ch15)","Promotion : le promotional mix (advertising, PR, sales promotion, personal selling, direct, social media), media et message (Ch18, 19, 20)","Conclus : les quatre Ps sont cohérents entre eux et avec le target segment et le positioning"]}};
+ const TIP={en:"Where the marks fall (real 2024-26 papers): Section A is compulsory, 50 marks. Q1 is the 4Ps with differentiation (30 marks, in every paper). Q2 was the five-stage purchase decision (20 marks), which is Ch5 and is now excluded, so put that time into the 4Ps. Section B is any 2 of 4 questions (25 marks each): segmentation and pricing, positioning and a perceptual map, marketing research, IMC. Hence this order: the 4Ps first (Ch2 template, then Price Ch14, Product via Ch9, Promotion Ch19, Place Ch15), then the Section B topics (Ch9, 18, 8). Questions are balanced across sections, so touch every chapter once.",
+  fr:"Où tombent les points (vrais papers 2024-26) : la Section A est obligatoire, 50 points. La Q1 porte sur les 4Ps avec differentiation (30 points, dans chaque paper). La Q2 était le five-stage purchase decision (20 points), qui est le Ch5 et qui est maintenant hors examen : mets ce temps sur les 4Ps. La Section B est 2 questions sur 4 (25 points chacune) : segmentation et pricing, positioning et perceptual map, marketing research, IMC. D'où cet ordre : les 4Ps d'abord (template Ch2, puis Price Ch14, Product via Ch9, Promotion Ch19, Place Ch15), puis les sujets de la Section B (Ch9, 18, 8). Les questions sont équilibrées entre sections : touche chaque chapitre au moins une fois."};
+ for(const [L,lang] of [[LM.BUS2205,'en'],[LMFR.BUS2205,'fr']]){
+  const by={};L.core.forEach(x=>by[x.k]=x);
+  ORDER.forEach(k=>{if(WHY[lang][k])by[k].why=WHY[lang][k]});
+  Object.assign(by['BUS2205:2'].ask,ASK[lang]);
+  L.core=ORDER.map(k=>by[k]);L.tip=TIP[lang];
+ }
+ const X=LMEXC['BUS2205:2'];X.t='The 4Ps case: answer template and strategy';X.tfr='Le case 4Ps : modèle de réponse et strategy';
+ X.add.push(["4Ps case template",["Product => what is sold, value proposition, points of difference (Ch2, 9)","Price => level vs competitors, approach (Ch14), demand and costs (Ch13)","Place => channels, intermediaries, intensity (Ch15)","Promotion => promotional mix, media, message (Ch18, 19, 20)","For each P: what the firm does, why it fits the target, how it differs from rivals"],0]);
+ X.addfr.push(["4Ps case template",["Product => ce qui est vendu, value proposition, points of difference (Ch2, 9)","Price => niveau vs concurrents, approche (Ch14), demand et costs (Ch13)","Place => channels, intermediaries, intensity (Ch15)","Promotion => promotional mix, media, message (Ch18, 19, 20)","Pour chaque P : ce que fait la firme, pourquoi ça convient à la cible, en quoi ça diffère des rivaux"],0]);
+})();
