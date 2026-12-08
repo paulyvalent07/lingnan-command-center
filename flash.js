@@ -84,7 +84,7 @@ function flRun(R){
  const ph=it.kind==='ch'?'Write every keyword, theory and formula you would think of for this chapter…':it.kind==='ask'?'Write the answer plan you would put on the exam page: theory, steps, links to the case…':'Write every point you must remember for this keyword…';
  const head=`<div class="wexh" style="margin-bottom:10px"><div><b>${R.i+1} / ${R.items.length}</b><span class="mute small"> · ${C(it.c).short} · Ch ${it.n}</span></div><button class="btn sm gray" data-act="flquit">Stop</button></div>`;
  const prompt=`<div class="card" style="border-left:5px solid ${col};margin-bottom:12px"><div class="eyebrow">${it.kind==='ch'?'Chapter':it.kind==='ask'?'Exam question':'Keyword'}${it.ctx?' · '+esc(it.ctx):''}</div><h1 class="lt" style="margin:4px 0 0;font-size:${it.kind==='ask'?'19':'26'}px">${esc(it.w)}</h1></div>`;
- const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" placeholder="${ph}" ${it.open?'readonly':''}>${esc(it.txt)}</textarea>`;
+ const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" placeholder="${ph}">${esc(it.txt)}</textarea>`;
  if(!it.open)return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}<div style="margin-top:12px;display:flex;gap:8px"><button class="btn" data-act="flreveal" style="flex:1">Reveal the sheet</button></div></div>`;
  const rows=it.pts.map((p,i)=>`<button class="flp ${it.got[i]?'ok':''}" data-act="flgot" data-i="${i}"><span class="flx">${it.got[i]?ic('check'):''}</span><span>${esc(p)}</span></button>`).join('');
  return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}
