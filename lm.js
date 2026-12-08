@@ -7,20 +7,33 @@ const lmHas=()=>typeof LM!=='undefined';
 const lt=(en,fr)=>LMS.fr?fr:en;
 function lmD(cid){const L=LM[cid];if(!LMS.fr||typeof LMFR==='undefined'||!LMFR[cid])return L;const F=LMFR[cid];
  return Object.assign({},L,{when:F.when||L.when,fmt:F.fmt||L.fmt,tip:F.tip||L.tip,skip:F.skip||L.skip,core:L.core.map(it=>{const f=(F.core||[]).find(x=>x.k===it.k);return f?Object.assign({},it,{why:f.why,ask:Object.assign({},it.ask,f.ask)}):it})})}
-const lmSheetD=ch=>(LMS.fr&&typeof FLASHFR!=='undefined'&&FLASHFR[ch.key])||ch.d;
+/* Exam-scope trim: LMEXC[key]={h:[heading regexes to drop],b:[block regexes to drop],r:[table row regexes],s:[[regex,repl]],k:[sheet keyword regexes to drop],p:[sheet point regexes],f:[formula lines],ffr:[..],add:[..],addfr:[..]} */
+const lmX=k=>typeof LMEXC!=='undefined'&&LMEXC[k];
+function lmTrim(key,bl){const X=lmX(key);if(!X||!bl)return bl;const out=[];let skip=0;
+ bl.forEach(b=>{if(b.t==='h'){const lv=b.l||2;if(skip&&lv<=skip)skip=0;if(!skip&&(X.h||[]).some(r=>r.test(String(b.x).replace(/\*\*/g,''))))skip=lv}
+  if(skip)return;const tx=b.t==='table'?JSON.stringify(b.rows):String(b.x||'');if((X.b||[]).some(r=>r.test(tx)))return;
+  if(b.t==='table'&&X.r){const rows=b.rows.filter((r,i)=>i===0||!X.r.some(q=>q.test(String(r[0]))));if(rows.length!==b.rows.length)b=Object.assign({},b,{rows})}
+  if(b.x&&X.s){let x=b.x;X.s.forEach(q=>{x=x.replace(q[0],q[1])});if(x!==b.x)b=Object.assign({},b,{x})}
+  out.push(b)});return out}
+function lmSheet(key){const d=(LMS.fr&&typeof FLASHFR!=='undefined'&&FLASHFR[key])||(typeof FLASH!=='undefined'&&FLASH[key])||null,X=lmX(key);if(!d||!X)return d;
+ const k=(d.k||[]).filter(e=>!(X.k||[]).some(r=>r.test(e[0]))).map(e=>X.p?[e[0],e[1].filter(q=>!X.p.some(r=>r.test(q)))].concat(e.slice(2)):e);
+ const o=Object.assign({},d,{k:k.concat((LMS.fr?X.addfr:X.add)||[])});const f=LMS.fr&&X.ffr?X.ffr:X.f;if(f)o.f=f;return o}
+function lmLesson(k){if(LMS.fr)return(typeof LESSFR!=='undefined'&&LESSFR[k])?lmTrim(k,LESSFR[k]):null;
+ if(!lmX(k))return null;const [c,n]=k.split(':'),d=typeof courseDoc==='function'?courseDoc(c):null,L=d&&d.lessons&&d.lessons[n];return L&&L.notes?lmTrim(k,L.notes):null}
+const lmSheetD=ch=>lmSheet(ch.key);
 function lmCourses(){if(!lmHas())return [];const now=Date.now();
  return COURSES.filter(c=>LM[c.id]).sort((a,b)=>{const x=new Date(LM[a.id].date)-now,y=new Date(LM[b.id].date)-now;return (x<0)-(y<0)||x-y})}
 function lmCur(){const cs=lmCourses();if(!cs.length)return null;if(!LMS.course||!LM[LMS.course])LMS.course=cs[0].id;return LMS.course}
 function lmTileSub(){const cs=lmCourses();if(!cs.length)return 'Core chapters only';const now=Date.now(),n=cs.find(c=>new Date(LM[c.id].date)>now);return n?n.short+' exam in '+countdown(LM[n.id].date):'Final exams done'}
-const lmCh=(key)=>{const [c,n]=key.split(':');return {key,c,n:+n,d:(typeof FLASH!=='undefined'&&FLASH[key])||null}};
+const lmCh=(key)=>{const [c,n]=key.split(':');return {key,c,n:+n,d:lmSheet(key)}};
 const lmShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function lmQs(key){if(LMS.fr&&typeof LMQFR!=='undefined'&&LMQFR[key])return LMQFR[key];return (typeof LMQ!=='undefined'&&LMQ[key])||[]}
 /* ----- main screen ----- */
 function lmCard(item,rank,open){
- const ch=lmCh(item.k),col=C(ch.c).color,T=ch.d?(ch.d.t||flTitle(ch.c,ch.n)):flTitle(ch.c,ch.n),nq=lmQs(item.k).length,st=lmT().q[item.k];if(ch.d)ch.d=lmSheetD(ch);
+ const LB=lmLesson(item.k),ch=lmCh(item.k),col=C(ch.c).color,T=ch.d?(ch.d.t||flTitle(ch.c,ch.n)):flTitle(ch.c,ch.n),nq=lmQs(item.k).length,st=lmT().q[item.k];if(ch.d)ch.d=lmSheetD(ch);
  const head=`<button class="flh" data-act="lmopen" data-k="${item.k}"><span class="flb" style="background:${col}">${rank}</span><span class="flt"><b>${esc(T)}</b><span>${esc(item.why)}</span></span>${ic(open?'chevd':'chev','chev')}</button>`;
  const ask=item.ask?`<div class="lmask"><b>${lt('How the exam asks it','Comment l\'examen le demande')}</b>${esc(item.ask.w)}</div><details class="flrel lmans" open><summary>${lt('Model answer · what to write','Réponse modèle · quoi écrire')}</summary><ol class="lmpts">${item.ask.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:'';
- const row=`<div class="lmrow">${nq?`<button class="btn sm tint" data-act="lmq1" data-k="${item.k}">${lt('Quiz','Quiz')} · ${nq}${st?' · '+Math.round(st.s*100)+' %':''}</button>`:''}<button class="btn sm tint" data-act="lmbp" data-c="${ch.c}" data-k="${item.k}">${lt('Blank page','Page blanche')}</button>${LMS.fr&&typeof LESSFR!=='undefined'&&LESSFR[item.k]?`<button class="btn sm gray" data-act="lmfull" data-k="${item.k}">${LMS.lf&&LMS.lf[item.k]?'Masquer le cours':'Cours complet'}</button>`:`<button class="btn sm gray" data-act="open" data-v="lesson" data-p="${item.k}">${lt('Full lesson','Cours complet')}</button>`}</div>${LMS.fr&&LMS.lf&&LMS.lf[item.k]&&LESSFR[item.k]?`<div class="doc flcrs" style="margin-top:10px">${blocksHtml(LESSFR[item.k],{})}</div>`:''}`;
+ const row=`<div class="lmrow">${nq?`<button class="btn sm tint" data-act="lmq1" data-k="${item.k}">${lt('Quiz','Quiz')} · ${nq}${st?' · '+Math.round(st.s*100)+' %':''}</button>`:''}<button class="btn sm tint" data-act="lmbp" data-c="${ch.c}" data-k="${item.k}">${lt('Blank page','Page blanche')}</button>${LB?`<button class="btn sm gray" data-act="lmfull" data-k="${item.k}">${LMS.lf&&LMS.lf[item.k]?lt('Hide lesson','Masquer le cours'):lt('Lesson (exam scope)','Cours complet')}</button>`:`<button class="btn sm gray" data-act="open" data-v="lesson" data-p="${item.k}">${lt('Full lesson','Cours complet')}</button>`}</div>${LB&&LMS.lf&&LMS.lf[item.k]?`<div class="doc flcrs" style="margin-top:10px">${blocksHtml(LB,{})}</div>`:''}`;
  return `<div class="card flc ${open?'open':''}">${head}<div class="lmin">${ask}${row}</div>${open&&ch.d?`<div class="flbd">${flSheet(ch)}</div>`:''}</div>`}
 function lmMain(){
  const cid=lmCur();if(!cid)return `<div class="empty"><b>Nothing here yet</b></div>`;
@@ -60,7 +73,7 @@ function lmQSave(Q){const by={};Q.items.forEach(x=>{const b=by[x.key]||(by[x.key
 function lmPool(cid,key){
  const L=lmD(cid),keys=key?[key]:L.core.map(x=>x.k),items=[];
  keys.forEach(k=>{const [c,n]=k.split(':');
-  const orig=FLASH[k];if(LMS.fr&&typeof FLASHFR!=='undefined'&&FLASHFR[k])FLASH[k]=FLASHFR[k];
+  const orig=FLASH[k],sh=lmSheet(k);if(sh)FLASH[k]=sh;
   try{flPool(c,n).forEach(x=>items.push(x))}finally{FLASH[k]=orig}
   const it=L.core.find(x=>x.k===k);if(it&&it.ask)items.push({id:k+':ask',c,n:+n,kind:'ask',w:it.ask.w,kw:it.ask.kw,pts:it.ask.pts,ctx:'Past exam question'})});
  return items}

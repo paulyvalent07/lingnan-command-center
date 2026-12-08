@@ -41,7 +41,8 @@ function flSections(c,n){
  const d=typeof courseDoc==='function'?courseDoc(c):null,L=d&&d.lessons&&d.lessons[n];if(!L||!L.notes)return [];
  const FR=typeof LMS!=='undefined'&&LMS.fr&&typeof LESSFR!=='undefined'&&LESSFR[c+':'+n];
  const out=[];let cur=null;
- (FR||L.notes).forEach(b=>{if(b.t==='h'&&b.l<=2){cur={h:b.x,b:[b]};out.push(cur)}else{if(!cur){cur={h:'',b:[]};out.push(cur)}cur.b.push(b)}});
+ const TR=typeof FLS!=='undefined'&&FLS.run&&FLS.run.lm&&typeof lmTrim==='function',SRC=FR||L.notes;
+ (TR?lmTrim(c+':'+n,SRC):SRC).forEach(b=>{if(b.t==='h'&&b.l<=2){cur={h:b.x,b:[b]};out.push(cur)}else{if(!cur){cur={h:'',b:[]};out.push(cur)}cur.b.push(b)}});
  return out.filter(x=>x.b.length>1||x.h)}
 function flCourseText(it){
  const secs=flSections(it.c,it.n);if(!secs.length)return '';const FRM=typeof LMS!=='undefined'&&LMS.fr;
