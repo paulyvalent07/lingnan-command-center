@@ -453,3 +453,101 @@ L("Je sais dire le meilleur et le pire jour pour poster.")
  X.add.push(["4Ps case template",["Product => what is sold, value proposition, points of difference (Ch2, 9)","Price => level vs competitors, approach (Ch14), demand and costs (Ch13)","Place => channels, intermediaries, intensity (Ch15)","Promotion => promotional mix, media, message (Ch18, 19, 20)","For each P: what the firm does, why it fits the target, how it differs from rivals"],0]);
  X.addfr.push(["4Ps case template",["Product => ce qui est vendu, value proposition, points of difference (Ch2, 9)","Price => niveau vs concurrents, approche (Ch14), demand et costs (Ch13)","Place => channels, intermediaries, intensity (Ch15)","Promotion => promotional mix, media, message (Ch18, 19, 20)","Pour chaque P : ce que fait la firme, pourquoi ça convient à la cible, en quoi ça diffère des rivaux"],0]);
 })();
+
+/* ===== Priority = frequency x marks, from the 4 real papers (24-25 T1/T2, 25-26 T1/T2). Never-asked content is hidden. ===== */
+(function(){
+ const DROP=(X,h,k,b)=>{X.h=(X.h||[]).concat(h||[]);X.k=(X.k||[]).concat(k||[]);X.b=(X.b||[]).concat(b||[])};
+ /* Ch2: keep the 4Ps template, SWOT, planning and value proposition */
+ let X=LMEXC['BUS2205:2'];
+ DROP(X,[/Kinds of Organizations/i,/Strategy in Visionary/i,/Setting Strategic Direction/i,/^Phase [23]\b/],[/^3 levels/i,/^Visionary/i,/^BCG/i,/^Growth matrix/i,/^Implementation$/i,/^Evaluation$/i]);
+ X.add=X.add.filter(e=>e[0]!=='4Ps case template');X.addfr=X.addfr.filter(e=>e[0]!=='4Ps case template');
+ X.top=[["4Ps case template",["Product => what is sold, value proposition, points of difference (Ch2, 9)","Price => level vs competitors, approach (Ch14)","Place => channels, intermediaries, intensity (Ch15)","Promotion => promotional mix, media, message (Ch18, 19)","For each P: what the firm does, why it fits the target, how it differs from rivals"],0]];
+ X.topfr=[["4Ps case template",["Product => ce qui est vendu, value proposition, points of difference (Ch2, 9)","Price => niveau vs concurrents, approche (Ch14)","Place => channels, intermediaries, intensity (Ch15)","Promotion => promotional mix, media, message (Ch18, 19)","Pour chaque P : ce que fait la firme, pourquoi ça convient à la cible, en quoi ça diffère des rivaux"],0]];
+ X.add.push(["SWOT",["Strengths and weaknesses => internal (brand, resources, skills, product)","Opportunities and threats => external (trends, competitors, regulation, economy)","Format: 2 to 3 items per quadrant taken from the case, then a conclusion: build on strengths, fix weaknesses, exploit opportunities, avoid threats"],3]);
+ X.addfr.push(["SWOT",["Strengths et weaknesses => internes (brand, ressources, compétences, produit)","Opportunities et threats => externes (tendances, concurrents, réglementation, économie)","Format : 2 à 3 éléments par quadrant tirés du case, puis une conclusion : s'appuyer sur les strengths, corriger les weaknesses, exploiter les opportunities, éviter les threats"],3]);
+ /* Ch8: keep primary vs secondary and the pros and cons that are asked every year */
+ X=LMEXC['BUS2205:8'];DROP(X,[/^Step [1245]\b/,/^Question formats/i],[/^Step 1/i,/^Step 2/i,/^Question formats/i,/^Big data/i,/^Steps 4-5/i]);
+ X.top=[["Pros and cons (asked every year)",["Focus group, pros => rich insights, you can probe, ideas build on each other","Focus group, cons => small unrepresentative sample, dominant voices, moderator bias, costly per person","Online survey, pros => cheap, fast, wide reach, easy to analyse","Online survey, cons => low response rate, self-selection, no probing","Secondary data, pros => cheap and quick; cons => may be outdated or not tailored to your question"],0],["Primary or secondary?",["Primary => collected new for this project (interviews, feedback sessions, surveys)","Secondary => already recorded by someone else (government projections, published studies)","Trap: a study run by a research centre is secondary for you"],1]];
+ X.topfr=[["Pros and cons (asked every year)",["Focus group, pros => insights riches, on peut creuser, les idées se nourrissent","Focus group, cons => petit échantillon non représentatif, voix dominantes, moderator bias, coût élevé par personne","Online survey, pros => peu cher, rapide, large reach, analyse facile","Online survey, cons => faible response rate, self-selection, pas de probing","Secondary data, pros => peu cher et rapide ; cons => parfois périmé ou pas adapté à ta question"],0],["Primary or secondary?",["Primary => collecté neuf pour ce projet (interviews, feedback sessions, surveys)","Secondary => déjà enregistré par quelqu'un d'autre (projections gouvernementales, études publiées)","Piège : une étude d'un research centre est secondary pour toi"],1]];
+ /* Ch9: drop CLV and steps 2 to 5 */
+ X=LMEXC['BUS2205:9'];DROP(X,[/Customer lifetime value|CLV/i],[/^CLV$/i,/^Steps 1 and 2 only$/i]);
+ /* Ch14: keep the four approaches; drop profit/cost approaches and legal */
+ X=LMEXC['BUS2205:14'];X.s=[];DROP(X,[/Special Adjustments and Legal/i],[/^Profit-oriented$/i,/^Cost-oriented$/i,/^Legal and ethical$/i],[/price fixing/i,/price discrimination/i]);
+ /* Ch15: keep intermediaries, structure, density; add the three channel-choice questions */
+ X=LMEXC['BUS2205:15'];DROP(X,[/^Vertical marketing systems/i],[/^Vertical marketing systems$/i],[/vertical marketing/i]);
+ X.add=[["Channel choice: 3 questions (asked)",["Target market coverage => intensive (convenience goods), selective (shopping goods), exclusive (specialty goods)","Buyer requirements => information, convenience, variety, service before and after the sale","Profitability => margin of each channel member"],4]];
+ X.addfr=[["Channel choice: 3 questions (asked)",["Target market coverage => intensive (convenience goods), selective (shopping goods), exclusive (specialty goods)","Buyer requirements => information, convenience, variety, service avant et après la vente","Profitability => marge de chaque membre du channel"],4]];
+ /* Ch18, 19 */
+ LMEXC['BUS2205:18']={h:[/^Direct marketing$/i],k:[/^Direct marketing$/i]};
+ LMEXC['BUS2205:19']={k:[/^Creativity$/i]};
+ /* quizzes: drop never-asked, add asked */
+ const drop=(Q,k,ix)=>{Q[k]=Q[k].filter((_,i)=>!ix.includes(i))};
+ [LMQ,LMQFR].forEach(Q=>{drop(Q,'BUS2205:14',[3]);drop(Q,'BUS2205:2',[1,2,3]);drop(Q,'BUS2205:15',[2,4,5]);drop(Q,'BUS2205:18',[5])});
+ LMQ['BUS2205:2'].push(
+  ["Which item belongs in the 'threats' box of a SWOT analysis?","A new rival opening 200 metres away",["A strong brand reputation built over years","A highly trained and loyal sales team","A weak online ordering system"],"Threats and opportunities are external. Strengths and weaknesses are internal."],
+  ["In a SWOT analysis, strengths and weaknesses are...","Internal factors, opportunities and threats external",["External factors, opportunities and threats internal","Both internal, as are opportunities and threats","Both external, as are opportunities and threats"],"Strengths and weaknesses come from inside the firm. Opportunities and threats come from its environment."]);
+ LMQFR['BUS2205:2'].push(
+  ["Quel élément va dans la case « threats » d'une SWOT analysis ?","Un nouveau rival qui ouvre à 200 mètres",["Une forte réputation de marque bâtie sur des années","Une équipe de vente très formée et fidèle","Un système de commande en ligne faible"],"Threats et opportunities sont externes. Strengths et weaknesses sont internes."],
+  ["Dans une SWOT analysis, les strengths et weaknesses sont...","Internes, les opportunities et threats externes",["Externes, les opportunities et threats internes","Toutes internes, comme les opportunities et threats","Toutes externes, comme les opportunities et threats"],"Strengths et weaknesses viennent de l'intérieur de la firme. Opportunities et threats viennent de son environnement."]);
+ LMQ['BUS2205:15'].push(
+  ["Which is a 'buyer requirement' when choosing a channel?","Convenience and after-sale service",["The margin earned by each intermediary","The number of outlets covering the market","The cost of running a warehouse"],"Buyer requirements are what customers want from the channel: information, convenience, variety, service."],
+  ["Which three questions guide the choice of a channel?","Target market coverage, buyer requirements, profitability",["Market coverage, brand awareness, price level and packaging","Buyer requirements, product life cycle, media mix and cost","Profitability, supplier power, legal limits and storage"],"Coverage of the target market, buyer requirements and profitability are the three questions."]);
+ LMQFR['BUS2205:15'].push(
+  ["Laquelle est une « buyer requirement » dans le choix d'un channel ?","Convenience et service après-vente",["La marge de chaque intermediary","Le nombre de points de vente qui couvrent le marché","Le coût d'exploitation d'un entrepôt"],"Les buyer requirements sont ce que les clients attendent du channel : information, convenience, variety, service."],
+  ["Quelles sont les trois questions pour choisir un channel ?","Target market coverage, buyer requirements, profitability",["Market coverage, brand awareness, price level et packaging","Buyer requirements, product life cycle, media mix et coût","Profitability, supplier power, limites légales et stockage"],"Couverture du target market, buyer requirements et profitability sont les trois questions."]);
+ LMQ['BUS2205:8'].push(
+  ["Which is a disadvantage of secondary research?","It may be outdated for your question",["It requires recruiting respondents one by one","It is always costlier than an online survey","It cannot be used next to primary data"],"Secondary data is cheap and quick, but it was not collected for your question and may be outdated."],
+  ["In a focus group, what often distorts the results?","A few dominant voices",["A very large sample of respondents","Questions with fixed answer options only","Respondents who never meet each other"],"Dominant voices and moderator bias are classic focus-group weaknesses, alongside a small, unrepresentative sample."]);
+ LMQFR['BUS2205:8'].push(
+  ["Quel est un inconvénient de la secondary research ?","Elle peut être périmée pour ta question",["Elle demande de recruter les répondants un par un","Elle coûte toujours plus qu'un online survey","Elle ne peut pas être utilisée avec la primary data"],"La secondary data est peu chère et rapide, mais elle n'a pas été collectée pour ta question et peut être périmée."],
+  ["Dans un focus group, qu'est-ce qui fausse souvent les résultats ?","Quelques voix dominantes",["Un très grand échantillon de répondants","Des questions à options fixes uniquement","Des répondants qui ne se rencontrent jamais"],"Voix dominantes et moderator bias sont des faiblesses classiques du focus group, avec un petit échantillon non représentatif."]);
+ LMQ['BUS2205:9'].push(
+  ["Which is NOT a way to segment a consumer market?","By the firm's production capacity",["By lifestyle, values and personality","By age, income and household size","By how often and how much people buy"],"Consumer segmentation variables are geographic, demographic, psychographic and behavioural."]);
+ LMQFR['BUS2205:9'].push(
+  ["Laquelle n'est PAS une façon de segmenter un marché de consommateurs ?","Par la capacité de production de la firme",["Par lifestyle, valeurs et personnalité","Par âge, revenu et taille du foyer","Par fréquence et volume d'achat"],"Les variables de segmentation sont geographic, demographic, psychographic et behavioral."]);
+ /* order, tier labels and tip */
+ const ORDER=['2','9','8','14','19','18','15'].map(n=>'BUS2205:'+n);
+ const WHY={
+  en:{'BUS2205:2':"Tier 1 · 156 marks over 4 papers. The 4Ps with differentiation is Section A Q1, 30 marks, in 4 of 4 papers. A SWOT came in 2 of 4 (20 and 16 marks).",
+   'BUS2205:9':"Tier 1 · 141 marks. Positioning and perceptual map in 4 of 4 papers (20, 10, 25, 25 marks), segmentation in 3 of 4 (25, 16, 20). Also your Product P.",
+   'BUS2205:8':"Tier 1 · 87 marks. Research in 4 of 4 papers: a full 25-mark question in 3 of them (focus group, online survey, secondary data), primary versus secondary examples in the fourth (12 marks).",
+   'BUS2205:14':"Tier 2 · 38 marks. A launch pricing question in 4 of 4 papers (10, 10, 9, 9 marks), the quickest marks to learn. Also your Price P.",
+   'BUS2205:19':"Tier 2 · 50 marks together with Ch18. Promotional tactics in 4 of 4 papers (15, 15, 10, 10 marks). Also your Promotion P.",
+   'BUS2205:18':"Tier 2 · goes with Ch19. Which promotional elements to use and the IMC plan (24-25 T1 Q3a, T2 Q6a).",
+   'BUS2205:15':"Tier 2 · 30 marks. Channel choice in 2 of 4 papers (15 marks each): target market coverage and buyer requirements. Also your Place P."},
+  fr:{'BUS2205:2':"Tier 1 · 156 points sur 4 papers. Les 4Ps avec differentiation sont la Section A Q1, 30 points, dans 4 papers sur 4. Une SWOT est tombée 2 fois sur 4 (20 et 16 points).",
+   'BUS2205:9':"Tier 1 · 141 points. Positioning et perceptual map dans 4 papers sur 4 (20, 10, 25, 25 points), segmentation dans 3 sur 4 (25, 16, 20). C'est aussi ton Product P.",
+   'BUS2205:8':"Tier 1 · 87 points. Research dans 4 papers sur 4 : une question complète de 25 points dans 3 d'entre eux (focus group, online survey, secondary data), des exemples primary vs secondary dans le quatrième (12 points).",
+   'BUS2205:14':"Tier 2 · 38 points. Une question de pricing de lancement dans 4 papers sur 4 (10, 10, 9, 9 points), les points les plus rapides à apprendre. C'est aussi ton Price P.",
+   'BUS2205:19':"Tier 2 · 50 points avec le Ch18. Promotional tactics dans 4 papers sur 4 (15, 15, 10, 10 points). C'est aussi ton Promotion P.",
+   'BUS2205:18':"Tier 2 · va avec le Ch19. Quels promotional elements utiliser et le plan IMC (24-25 T1 Q3a, T2 Q6a).",
+   'BUS2205:15':"Tier 2 · 30 points. Channel choice dans 2 papers sur 4 (15 points chacun) : target market coverage et buyer requirements. C'est aussi ton Place P."}};
+ const TIP={en:"Priority = how often a topic came × how many marks, counted in the 4 real papers (24-25 and 25-26, T1 and T2). The list below follows that order. Tier 1: the 4Ps case (30 marks, 4 of 4 papers), positioning and perceptual map (4 of 4), segmentation (3 of 4), research (4 of 4, up to 25 marks). Tier 2: launch pricing, promotional tactics, channels. You must answer all of Section A but only 2 of 4 in Section B, so master research and positioning first: they are formulaic and worth 25 marks each. Skip everything that never came.",
+  fr:"Priorité = fréquence du sujet × nombre de points, comptés dans les 4 vrais papers (24-25 et 25-26, T1 et T2). La liste suit cet ordre. Tier 1 : le case 4Ps (30 points, 4 papers sur 4), positioning et perceptual map (4 sur 4), segmentation (3 sur 4), research (4 sur 4, jusqu'à 25 points). Tier 2 : pricing de lancement, promotional tactics, channels. Tu dois répondre à toute la Section A mais à seulement 2 questions sur 4 en Section B : maîtrise d'abord research et positioning, ce sont des questions formatées à 25 points. Saute tout ce qui n'est jamais tombé."};
+ const SKIP={en:"Not examined (official slide): Ch1, 3, 5, 10 and 11, the excluded parts of Ch2, 8, 9, 13 to 15 and 18 to 20, and all calculations. Never asked in the 4 past papers, so skip: Ch13 price foundations (demand curve, elasticity), Ch20 social media, BCG and Ansoff matrices, organization levels, implementation and evaluation, CLV, question formats, big data, profit- and cost-based pricing, legal aspects of pricing, vertical marketing systems, direct marketing. Ch13 and Ch20 stay under 'If you still have time'.",
+  fr:"Hors examen (slide officielle) : Ch1, 3, 5, 10 et 11, les parties exclues des Ch2, 8, 9, 13 à 15 et 18 à 20, et tous les calculs. Jamais tombé dans les 4 papers, donc à sauter : Ch13 price foundations (demand curve, elasticity), Ch20 social media, BCG et Ansoff, niveaux d'organisation, implementation et evaluation, CLV, question formats, big data, pricing basé sur profit et costs, aspects légaux du pricing, vertical marketing systems, direct marketing. Ch13 et Ch20 restent sous « Si tu as encore du temps »."};
+ for(const [L,lang] of [[LM.BUS2205,'en'],[LMFR.BUS2205,'fr']]){
+  const by={};L.core.forEach(x=>by[x.k]=x);
+  ORDER.forEach(k=>{by[k].why=WHY[lang][k]});
+  const w=by['BUS2205:2'].ask;w.pts=w.pts.concat(lang==='en'?["Also asked: a SWOT (Yakult, Walmart in Hong Kong): 2 to 3 items per quadrant from the case, then a conclusion"]:["Aussi demandé : une SWOT (Yakult, Walmart à Hong Kong) : 2 à 3 éléments par quadrant tirés du case, puis une conclusion"]);
+  const more=lang==='en'?['BUS2205:13','BUS2205:20'].map(k=>by[k]):null;
+  L.tip=TIP[lang];L.skip=SKIP[lang];
+  if(lang==='en'){L.coreAll=L.core;}
+  L.core=ORDER.map(k=>by[k]);
+ }
+ LM.BUS2205.more=['BUS2205:13','BUS2205:20'];
+})();
+(function(){
+ let X=LMEXC['BUS2205:14'];
+ X.f=["Pick the approach: demand-, profit-, cost- or competition-oriented","For a launch: skimming or penetration, justified by the target, the competition and the goal."];
+ X.ffr=["Choisis l'approche : demand-, profit-, cost- ou competition-oriented","Pour un lancement : skimming ou penetration, justifié par la cible, la concurrence et l'objectif."];
+ LMEXC['BUS2205:2'].r=[/^Business portfolio analysis/i,/^Diversification analysis/i,/^Planning gap/i,/^Marketing strategy$/i,/^Marketing tactics$/i];
+ LMEXC['BUS2205:8'].r=[/^Big data/i,/^Data mining/i];
+ for(const [L,lang] of [[LM.BUS2205,'en'],[LMFR.BUS2205,'fr']]){
+  const a=L.core.find(x=>x.k==='BUS2205:15').ask;
+  a.w=lang==='en'?"Recommend a distribution strategy for the product in the case: draw the channel, choose the distribution intensity and justify it with target market coverage, buyer requirements and profitability. (Channel choice came in 2 of 4 papers, 15 marks each)":"Recommande une distribution strategy pour le produit du case : dessine le channel, choisis la distribution intensity et justifie par target market coverage, buyer requirements et profitability. (Channel choice est tombé dans 2 papers sur 4, 15 points chacun)";
+  a.pts=a.pts.filter(x=>!/^Vertical marketing/.test(x)).map(x=>/^Justif/.test(x)?(lang==='en'?"Justify with the three questions: target market coverage, buyer requirements (information, convenience, variety, service), profitability of each member":"Justifie avec les trois questions : target market coverage, buyer requirements (information, convenience, variety, service), profitability de chaque membre"):x);
+ }
+ LMQ['BUS2205:14'].push(["A luxury brand wants buyers to read its high price as a sign of status. Which strategy is this?","Prestige pricing",["Penetration pricing","Odd-even pricing","Price war pricing"],"Prestige pricing sets a high price to signal quality and status. Skimming starts high but then lowers the price."]);
+ LMQFR['BUS2205:14'].push(["Une marque de luxe veut que les acheteurs lisent son prix élevé comme un signe de statut. Quelle stratégie ?","Prestige pricing",["Penetration pricing","Odd-even pricing","Price war pricing"],"Le prestige pricing fixe un prix élevé pour signaler qualité et statut. Le skimming démarre haut mais baisse ensuite le prix."]);
+})();

@@ -17,7 +17,7 @@ function lmTrim(key,bl){const X=lmX(key);if(!X||!bl)return bl;const out=[];let s
   out.push(b)});return out}
 function lmSheet(key){const d=(LMS.fr&&typeof FLASHFR!=='undefined'&&FLASHFR[key])||(typeof FLASH!=='undefined'&&FLASH[key])||null,X=lmX(key);if(!d||!X)return d;
  const k=(d.k||[]).filter(e=>!(X.k||[]).some(r=>r.test(e[0]))).map(e=>X.p?[e[0],e[1].filter(q=>!X.p.some(r=>r.test(q)))].concat(e.slice(2)):e);
- const o=Object.assign({},d,{k:k.concat((LMS.fr?X.addfr:X.add)||[])});const f=LMS.fr&&X.ffr?X.ffr:X.f;if(f)o.f=f;if(X.t)o.t=LMS.fr&&X.tfr?X.tfr:X.t;return o}
+ const o=Object.assign({},d,{k:((LMS.fr?X.topfr:X.top)||[]).concat(k,(LMS.fr?X.addfr:X.add)||[])});const f=LMS.fr&&X.ffr?X.ffr:X.f;if(f)o.f=f;if(X.t)o.t=LMS.fr&&X.tfr?X.tfr:X.t;return o}
 function lmLesson(k){if(LMS.fr)return(typeof LESSFR!=='undefined'&&LESSFR[k])?lmTrim(k,LESSFR[k]):null;
  if(!lmX(k))return null;const [c,n]=k.split(':'),d=typeof courseDoc==='function'?courseDoc(c):null,L=d&&d.lessons&&d.lessons[n];return L&&L.notes?lmTrim(k,L.notes):null}
 const lmSheetD=ch=>lmSheet(ch.key);
