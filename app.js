@@ -91,7 +91,7 @@ function load(){
 function tomb(id){S.del=S.del||{};S.del[id]=Date.now()} /* deletion record: synced so a deleted item never comes back from another device */
 function save(){S.mod=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof schedulePush==='function')schedulePush()}
 
-let view='today',param=null,hist=[],insR='d',insBy='course',lTab='lesson',wakeLock=null,sessOpen=false,P=null,hud=false;
+let view='today',param=null,hist=[],insR='d',insM='all',lTab='lesson',wakeLock=null,sessOpen=false,P=null,hud=false;
 const TABS=[['today','Today','timer'],['courses','Courses','book'],['insights','Insights','chart'],['hub','Hub','grid'],['more','More','more']];
 const SUB=['redo','plan','sessions','targets','data'];
 function tabOn(k){return view===k||(k==='hub'&&['cards','study','timetable','tage','tmrun','deb','wri','wex','wfb','crit','news','nstory','orals','oral','stage','ielts','hk','fl','lm','lmfr'].includes(view))||(k==='courses'&&(view==='course'||view==='lesson'))||(k==='more'&&SUB.includes(view))}
@@ -348,10 +348,16 @@ function yTicks(max,H){
  return `<div class="yts" style="height:${H}px">${h}</div>`;
 }
 const ywrap=(max,H,inner)=>`<div class="ywrap">${yTicks(max,H)}${inner}</div>`;
+/* insight items for the chosen mode: deep work (sessions + modules), review (reading, sheets, rush, cards) or total */
+function insItems(){
+ const out=[];
+ if(insM!=='rv'){S.sessions.forEach(x=>out.push({ts:x.start,k:x.course,m:x.minutes}));modEvents().forEach(e=>out.push({ts:e.ts,k:e.m,m:e.min}))}
+ if(insM!=='dw')(S.reads||[]).forEach(r=>{if(r.sec>0)out.push({ts:new Date(r.day+'T12:00').getTime(),k:r.course,m:r.sec/60})});
+ return out;
+}
 function trendChart(){
  const bs=buckets(insR),idx={};bs.forEach((b,i)=>{idx[b.key]=i;b.t=0});
- S.sessions.forEach(s=>{const i=idx[bucketKey(insR,s.start)];if(i!=null)bs[i].t+=s.minutes});
- modEvents().forEach(e=>{const i=idx[bucketKey(insR,e.ts)];if(i!=null)bs[i].t+=e.min});
+ insItems().forEach(e=>{const i=idx[bucketKey(insR,e.ts)];if(i!=null)bs[i].t+=e.m});
  const w=insR==='d'?7:insR==='w'?3:2,H=130,n=bs.length;
  const avg=bs.map((b,i)=>{const sl=bs.slice(Math.max(0,i-w+1),i+1);return sl.reduce((x,y)=>x+y.t,0)/sl.length});
  const goal=bs[0].goal,max=Math.max(60,goal*1.1,...bs.map(x=>x.t));
@@ -370,14 +376,11 @@ function trendChart(){
 function stackChart(){
  const bs=buckets(insR),idx={};bs.forEach((b,i)=>idx[b.key]=i);
  const MK=INSMOD.map(m=>m[0]),mo=k=>INSMOD.find(m=>m[0]===k);
- const keys=(insBy==='course'?COURSES.map(c=>c.id):['L','E','M','A','F']).concat(MK);
- const col=k=>mo(k)?mo(k)[2]:insBy==='course'?C(k).color:KINDS[k].color;
- const nm=k=>mo(k)?mo(k)[1]:insBy==='course'?C(k).short:KINDS[k].n;
+ const keys=COURSES.map(c=>c.id).concat(insM==='rv'?[]:MK);
+ const col=k=>mo(k)?mo(k)[2]:C(k).color;
+ const nm=k=>mo(k)?mo(k)[1]:C(k).short;
  bs.forEach(b=>{b.v={};b.t=0});
- S.sessions.forEach(s=>{const i=idx[bucketKey(insR,s.start)];if(i==null)return;const b=bs[i];
-  const parts=insBy==='course'?[{k:s.course,m:s.minutes}]:(s.parts&&s.parts.length?s.parts:[{k:s.kind||'F',m:s.minutes}]);
-  parts.forEach(p=>{b.v[p.k]=(b.v[p.k]||0)+p.m});b.t+=s.minutes});
- modEvents().forEach(e=>{const i=idx[bucketKey(insR,e.ts)];if(i==null)return;const b=bs[i];b.v[e.m]=(b.v[e.m]||0)+e.min;b.t+=e.min});
+ insItems().forEach(e=>{const i=idx[bucketKey(insR,e.ts)];if(i==null||!keys.includes(e.k))return;const b=bs[i];b.v[e.k]=(b.v[e.k]||0)+e.m;b.t+=e.m});
  const goal=bs[0].goal,max=Math.max(60,goal*1.1,...bs.map(x=>x.t)),H=150;
  const cols=bs.map(x=>{const segs=keys.filter(k=>x.v[k]).map(k=>`<div class="seg" style="height:${Math.max(2,x.v[k]/max*H)}px;background:${col(k)}"></div>`).join('');
   const tip=`${x.full}: ${fmt(x.t)}`+keys.filter(k=>x.v[k]).map(k=>` · ${nm(k)} ${fmt(x.v[k])}`).join('');
@@ -408,7 +411,7 @@ function hourChart(){
  return ywrap(max,H,`<div class="chart" style="height:${H}px"><div class="cols">${cols}</div></div><div class="axis">${labs}</div>`)+`<div class="tipline mute small" id="tipline2">${msg}</div>`;
 }
 function weekdayChart(){
- const m=Array(7).fill(0);S.sessions.forEach(s=>{m[(new Date(s.start).getDay()+6)%7]+=s.minutes});modEvents().forEach(e=>{m[(new Date(e.ts).getDay()+6)%7]+=e.min});
+ const m=Array(7).fill(0);S.sessions.forEach(s=>{m[(new Date(s.start).getDay()+6)%7]+=s.minutes});modEvents().forEach(e=>{m[(new Date(e.ts).getDay()+6)%7]+=e.min});(S.reads||[]).forEach(r=>{m[(new Date(r.day+'T12:00').getDay()+6)%7]+=r.sec/60});
  const max=Math.max(60,...m),H=110,names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  return ywrap(max,H,`<div class="chart" style="height:${H}px"><div class="cols">${m.map((v,i)=>`<div class="bcol wide" title="${names[i]} ${fmt(v)}"><div class="stk">${v?`<div class="seg" style="height:${Math.max(2,v/max*H)}px;background:var(--s1)"></div>`:''}</div></div>`).join('')}</div></div>
  <div class="axis">${names.map(x=>`<span>${x}</span>`).join('')}</div>`);
@@ -431,9 +434,9 @@ function vInsights(){
  const st=streak(),week=weekDays(0).reduce((a,d)=>a+minsOn(d)+readMin(d)+modMinOn(d),0);
  return `<div class="view">${title('Insights','Your work')}
  <div class="stats" style="margin:10px 0 14px"><div class="stat"><b>${fmt(minsOn(today())+readMin(today())+modMinOn(today()))}</b><span>today</span></div><div class="stat"><b>${fmt(week)}</b><span>this week</span></div><div class="stat"><b>${st}</b><span>day streak</span></div></div>
- <div class="card"><div class="card-h"><h3>Time worked</h3><span class="mute small">courses, Tage Mage, Writing, Orals</span></div>
- <div class="stack" style="margin-bottom:14px">${seg([['d','30 days'],['w','12 weeks'],['m','6 months']],insR,'insr')}${seg([['course','By course'],['kind','By type']],insBy,'insby')}</div>${stackChart()}</div>
- <div class="card" style="margin-top:14px"><div class="card-h"><h3>Progress curve</h3><span class="mute small">all your work over time</span></div>${trendChart()}</div>
+ <div class="card"><div class="card-h"><h3>Time worked</h3><span class="mute small">${insM==='dw'?'sessions, Tage Mage, Writing, Orals':insM==='rv'?'reading, sheets, rush, cards':'deep work + review'}</span></div>
+ <div class="stack" style="margin-bottom:14px">${seg([['dw','Deep work'],['rv','Review'],['all','Total']],insM,'insm')}${seg([['d','30 days'],['w','12 weeks']],insR,'insr')}</div>${stackChart()}</div>
+ <div class="card" style="margin-top:14px"><div class="card-h"><h3>Progress curve</h3><span class="mute small">${insM==='dw'?'deep work':insM==='rv'?'review':'all your work'} over time</span></div>${trendChart()}</div>
  <div class="card" style="margin-top:14px"><div class="card-h"><h3>When you work</h3><span class="mute small">hour of day</span></div>${hourChart()}</div>
  <div class="card" style="margin-top:14px"><div class="card-h"><h3>Which days</h3></div>${weekdayChart()}</div>
  </div>`;
@@ -892,7 +895,7 @@ const A={
  open(el){flushRead();hist.push([view,param]);view=el.dataset.v;param=el.dataset.p||null;if(view==='lesson')lTab='lesson';render();window.scrollTo(0,0)},
  back(){flushRead();const h=hist.pop();view=h?h[0]:'today';param=h?h[1]:null;render();window.scrollTo(0,0)},
  tprev(){S.tw=(S.tw||0)-1;save();render()},tnext(){S.tw=(S.tw||0)+1;save();render()},tnow(){S.tw=0;save();render()},
- insr(el){insR=el.dataset.k;render()},insby(el){insBy=el.dataset.k;render()},
+ insr(el){insR=el.dataset.k;render()},insm(el){insM=el.dataset.k;render()},
  tip(el){const t=$('tipline');if(t)t.textContent=el.dataset.tip},
  tip2(el){const t=$('tipline2');if(t)t.textContent=el.dataset.tip},
  theme(el){setTheme(el.dataset.k);render()},
