@@ -14,6 +14,7 @@ function hubItems(){
  return [
   o('study','cards','cards','Cards',n?q.due.length+' due · '+q.fresh.length+' new':'Nothing due',q.due.length),
   o('study','lm','flame','Final exam rush',fn(lmTileSub)?lmTileSub():'Core chapters only'),
+  o('study','lmfr','flame','Dernière minute · franglais','Keywords en anglais, explications en français'),
   o('study','fl','doc','Review sheets',fn(flTileSub)?flTileSub():'Sheets'),
   o('study','timetable','cal','Week',dn+' of '+all.length+' blocks done'),
   {g:'study',i:'grid',t:'Anki',ext:1,sub:'AnkiWeb decks',href:'https://ankiweb.net/decks/'},
