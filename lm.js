@@ -20,7 +20,7 @@ function lmCard(item,rank,open){
  const ch=lmCh(item.k),col=C(ch.c).color,T=ch.d?(ch.d.t||flTitle(ch.c,ch.n)):flTitle(ch.c,ch.n),nq=lmQs(item.k).length,st=lmT().q[item.k];if(ch.d)ch.d=lmSheetD(ch);
  const head=`<button class="flh" data-act="lmopen" data-k="${item.k}"><span class="flb" style="background:${col}">${rank}</span><span class="flt"><b>${esc(T)}</b><span>${esc(item.why)}</span></span>${ic(open?'chevd':'chev','chev')}</button>`;
  const ask=item.ask?`<div class="lmask"><b>${lt('How the exam asks it','Comment l\'examen le demande')}</b>${esc(item.ask.w)}</div><details class="flrel lmans" open><summary>${lt('Model answer · what to write','Réponse modèle · quoi écrire')}</summary><ol class="lmpts">${item.ask.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:'';
- const row=`<div class="lmrow">${nq?`<button class="btn sm tint" data-act="lmq1" data-k="${item.k}">${lt('Quiz','Quiz')} · ${nq}${st?' · '+Math.round(st.s*100)+' %':''}</button>`:''}<button class="btn sm tint" data-act="lmbp" data-c="${ch.c}" data-k="${item.k}">${lt('Blank page','Page blanche')}</button><button class="btn sm gray" data-act="open" data-v="lesson" data-p="${item.k}">${lt('Full lesson','Cours complet')}</button></div>`;
+ const row=`<div class="lmrow">${nq?`<button class="btn sm tint" data-act="lmq1" data-k="${item.k}">${lt('Quiz','Quiz')} · ${nq}${st?' · '+Math.round(st.s*100)+' %':''}</button>`:''}<button class="btn sm tint" data-act="lmbp" data-c="${ch.c}" data-k="${item.k}">${lt('Blank page','Page blanche')}</button>${LMS.fr&&typeof LESSFR!=='undefined'&&LESSFR[item.k]?`<button class="btn sm gray" data-act="lmfull" data-k="${item.k}">${LMS.lf&&LMS.lf[item.k]?'Masquer le cours':'Cours complet'}</button>`:`<button class="btn sm gray" data-act="open" data-v="lesson" data-p="${item.k}">${lt('Full lesson','Cours complet')}</button>`}</div>${LMS.fr&&LMS.lf&&LMS.lf[item.k]&&LESSFR[item.k]?`<div class="doc flcrs" style="margin-top:10px">${blocksHtml(LESSFR[item.k],{})}</div>`:''}`;
  return `<div class="card flc ${open?'open':''}">${head}<div class="lmin">${ask}${row}</div>${open&&ch.d?`<div class="flbd">${flSheet(ch)}</div>`:''}</div>`}
 function lmMain(){
  const cid=lmCur();if(!cid)return `<div class="empty"><b>Nothing here yet</b></div>`;
@@ -68,7 +68,7 @@ function vLm(){LMS.fr=(view==='lmfr');
  const R=FLS.run;if(R&&R.lm)return R.done?flEnd(R):flRun(R);
  if(LMS.quiz)return LMS.quiz.done?lmQuizEnd(LMS.quiz):lmQuizView(LMS.quiz);
  return `<div class="view">${navbar('Hub')}${title(lt('Final exam rush','Dernière minute'),lt('Only what comes back every year','Seulement ce qui revient chaque année'))}${lmMain()}</div>`}
-Object.assign(A,{
+Object.assign(A,{lmfull(el){LMS.lf=LMS.lf||{};LMS.lf[el.dataset.k]=!LMS.lf[el.dataset.k];render()},
  lmgo(el){LMS.course=el.dataset.c||LMS.course;LMS.quiz=null;FLS.run=null;hist.push([view,param]);view='lm';render();window.scrollTo(0,0)},
  lmlang(el){LMS.fr=el.dataset.k==='fr';LMS.quiz=null;FLS.run=null;view=LMS.fr?'lmfr':'lm';render()},
  lmgofr(el){LMS.course=el.dataset.c||LMS.course;LMS.quiz=null;FLS.run=null;hist.push([view,param]);view='lmfr';render();window.scrollTo(0,0)},

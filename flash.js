@@ -39,19 +39,20 @@ const FLSTOP=new Set(['the','and','for','with','theory','model','vs','how','what
 function flTok(t){return String(t||'').toLowerCase().replace(/[^a-z0-9→ ]+/g,' ').split(/\s+/).filter(w=>w.length>2&&!FLSTOP.has(w))}
 function flSections(c,n){
  const d=typeof courseDoc==='function'?courseDoc(c):null,L=d&&d.lessons&&d.lessons[n];if(!L||!L.notes)return [];
+ const FR=typeof LMS!=='undefined'&&LMS.fr&&typeof LESSFR!=='undefined'&&LESSFR[c+':'+n];
  const out=[];let cur=null;
- L.notes.forEach(b=>{if(b.t==='h'&&b.l<=2){cur={h:b.x,b:[b]};out.push(cur)}else{if(!cur){cur={h:'',b:[]};out.push(cur)}cur.b.push(b)}});
+ (FR||L.notes).forEach(b=>{if(b.t==='h'&&b.l<=2){cur={h:b.x,b:[b]};out.push(cur)}else{if(!cur){cur={h:'',b:[]};out.push(cur)}cur.b.push(b)}});
  return out.filter(x=>x.b.length>1||x.h)}
 function flCourseText(it){
- const secs=flSections(it.c,it.n);if(!secs.length)return '';
+ const secs=flSections(it.c,it.n);if(!secs.length)return '';const FRM=typeof LMS!=='undefined'&&LMS.fr;
  const body=x=>`<div class="doc flcrs">${blocksHtml(x.b,{})}</div>`;
  const tk=flTok(it.kw||it.w);let best=[];
  if(it.kind!=='ch'&&tk.length){
   best=secs.map((x,i)=>{const h=flTok(x.h),t=flTok(x.b.map(b=>b.x||'').join(' '));let s=0;tk.forEach(w=>{if(h.includes(w))s+=6;s+=Math.min(t.filter(y=>y===w).length,6)});return {x,i,s}}).filter(y=>y.s>0).sort((a,b)=>b.s-a.s).slice(0,2).sort((a,b)=>a.i-b.i)}
  const L=flTitle(it.c,it.n);
  const rel=best.map((y,k)=>`<details class="flrel" ${k===0?'open':''}><summary>${esc(y.x.h?String(y.x.h).replace(/\*\*/g,''):'Related part')}</summary>${body(y.x)}</details>`).join('');
- const whole=`<details class="flrel"><summary>${best.length?'Whole chapter':'The full chapter'} · ${esc(L)}</summary>${secs.map(body).join('')}</details>`;
- return `<div class="card" style="margin-top:12px"><div class="card-h"><h3>From the course</h3><span class="mute small">to understand what you missed</span></div>${rel}${whole}</div>`}
+ const whole=`<details class="flrel"><summary>${FRM?(best.length?'Chapitre entier':'Le chapitre complet'):(best.length?'Whole chapter':'The full chapter')} · ${esc(L)}</summary>${secs.map(body).join('')}</details>`;
+ return `<div class="card" style="margin-top:12px"><div class="card-h"><h3>${FRM?'Du cours':'From the course'}</h3><span class="mute small">${FRM?'pour comprendre ce que tu as raté':'to understand what you missed'}</span></div>${rel}${whole}</div>`}
 /* ----- blank page ----- */
 function flPool(course,chn){
  const items=[];
