@@ -86,7 +86,7 @@ function flRun(R){
  const ph=it.kind==='kn'?'Write everything you know on this topic: definitions, lists, pros and cons, steps…':it.kind==='ch'?'Write every keyword, theory and formula you would think of for this chapter…':it.kind==='ask'?'Write the answer plan you would put on the exam page: theory, steps, links to the case…':'Write every point you must remember for this keyword…';
  const head=`<div class="wexh" style="margin-bottom:10px"><div><b>${R.i+1} / ${R.items.length}</b><span class="mute small"> · ${C(it.c).short} · Ch ${it.n}</span></div><span style="display:flex;gap:6px">${R.lm&&R.lm.lr!==undefined?'<button class="btn sm gray" data-act="lrdel">Remove</button>':''}<button class="btn sm gray" data-act="flquit">Stop</button></span></div>`;
  const prompt=`<div class="card" style="border-left:5px solid ${col};margin-bottom:12px"><div class="eyebrow">${it.kind==='ch'?'Chapter':it.kind==='ask'?'Exam question':it.kind==='kn'?'Knowledge':'Keyword'}${it.ctx?' · '+esc(it.ctx):''}</div><h1 class="lt" style="margin:4px 0 0;font-size:${it.kind==='ask'||it.kind==='kn'?'20':'26'}px">${esc(it.w)}</h1></div>`;
- const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" placeholder="${ph}">${esc(it.txt)}</textarea>`;
+ const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" ${it.th?`style="height:${it.th}px"`:''} placeholder="${ph}">${esc(it.txt)}</textarea>`;
  if(!it.open)return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}<div style="margin-top:12px;display:flex;gap:8px"><button class="btn" data-act="flreveal" style="flex:1">Reveal the sheet</button></div></div>`;
  const rows=it.pts.map((p,i)=>`<button class="flp ${it.got[i]?'ok':''}" data-act="flgot" data-i="${i}"><span class="flx">${it.got[i]?ic('check'):''}</span><span>${esc(p)}</span></button>`).join('');
  return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}
@@ -103,6 +103,7 @@ function vFl(){
  if(FLS.run)return FLS.tab==='bp'?flBp():'';
  return `<div class="view">${navbar('Hub')}${title('Review sheets','One card per chapter, then test yourself')}${tabs}${FLS.tab==='sheets'?flSheets():flBp()}</div>`}
 function flSave(R){const it=R.items[R.i];if(!it.open)return;const g=it.pts.filter((_,i)=>it.got[i]).length,B=flT().bp;B[it.id]={n:((B[it.id]&&B[it.id].n)||0)+1,s:g/it.pts.length,ts:Date.now()};save()}
+function flKeep(){const R=FLS.run,ta=document.querySelector('textarea[data-flta]');if(R&&ta&&R.items[R.i])R.items[R.i].th=ta.offsetHeight}
 document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;if(el.dataset.flta&&FLS.run)FLS.run.items[FLS.run.i].txt=el.value});
 document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.flsel){FLS.bpch=el.value;render()}});
 Object.assign(A,{
@@ -113,8 +114,8 @@ Object.assign(A,{
  flall(){FLS.all=!FLS.all;if(!FLS.all)FLS.open={};render()},
  flbpc(el){FLS.bpc=el.dataset.k;FLS.bpch='all';render()},
  flstart(){const it=flPick(flPool(FLS.bpc,FLS.bpch),8);if(!it.length)return;FLS.run={items:it,i:0,done:false,t0:Date.now()};render();window.scrollTo(0,0)},
- flreveal(){const R=FLS.run;R.items[R.i].open=true;render();window.scrollTo(0,0)},
- flgot(el){const it=FLS.run.items[FLS.run.i],i=+el.dataset.i;it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
+ flreveal(){const R=FLS.run;flKeep();R.items[R.i].open=true;const y=window.scrollY;render();window.scrollTo(0,y)},
+ flgot(el){const it=FLS.run.items[FLS.run.i],i=+el.dataset.i;flKeep();it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
  flnext(){const R=FLS.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
  flquit(){const R=FLS.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FLS.run=null;render();window.scrollTo(0,0)},
  flagain(){const L=FLS.run&&FLS.run.lm;if(L&&L.lr){A.lrgo({dataset:{c:L.c,k:L.lr}});return}if(L){A.lmbp({dataset:{c:L.c,k:L.k||''}});return}FLS.run=null;A.flstart()},
