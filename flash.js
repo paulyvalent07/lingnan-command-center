@@ -117,7 +117,7 @@ Object.assign(A,{
  flgot(el){const it=FLS.run.items[FLS.run.i],i=+el.dataset.i;it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
  flnext(){const R=FLS.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
  flquit(){const R=FLS.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FLS.run=null;render();window.scrollTo(0,0)},
- flagain(){const L=FLS.run&&FLS.run.lm;if(L){A.lmbp({dataset:{c:L.c,k:L.k||''}});return}FLS.run=null;A.flstart()},
+ flagain(){const L=FLS.run&&FLS.run.lm;if(L&&L.lr){A.lrgo({dataset:{c:L.c,k:L.lr}});return}if(L){A.lmbp({dataset:{c:L.c,k:L.k||''}});return}FLS.run=null;A.flstart()},
  flend(){FLS.run=null;render();window.scrollTo(0,0)}
 });
 VMAP.fl=vFl;

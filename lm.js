@@ -45,7 +45,8 @@ function lmMain(){
  const list=L.core.map((it,i)=>lmCard(it,i+1,!!LMS.open[it.k])).join('');
  const more=(L.more||[]).filter(k=>typeof FLASH!=='undefined'&&FLASH[k]);
  const mm=more.length?`<div class="sh">${lt('If you still have time','S\'il te reste du temps')}</div><div class="grp">${more.map(k=>{const ch=lmCh(k);return `<button class="cell has-ico" data-act="flgo" data-c="${ch.c}" data-k="${k}"><span class="sq" style="--c:${C(ch.c).color}">${ic('doc')}</span><span class="t"><b>Ch ${ch.n} · ${esc(ch.d.t||flTitle(ch.c,ch.n))}</b><span>${lt('Review sheet','Fiche de révision')}</span></span>${ic('chev','chev')}</button>`}).join('')}</div>`:'';
- return lang+chips+info+acts+`<div class="sh">${lt('The '+L.core.length+' chapters to master, in order','Les '+L.core.length+' chapitres à maîtriser, dans l\'ordre')}</div>`+list+mm+`<p class="mute small" style="margin:14px 2px 0">${esc(L.skip||lt('Everything else: let it go. Missing those points is the price of a safe pass.','Tout le reste : on lâche. Perdre ces points est le prix d\'une validation sans risque.'))}</p>`}
+ const lr=(typeof LMLAST!=='undefined'&&LMLAST[cid])?`<button class="btn" data-act="lrhub" data-c="${cid}" style="width:100%;margin:0 0 12px;background:var(--red,#d63a2f)">Last resort · blank pages on every major topic</button>`:'';
+ return lang+chips+lr+info+acts+`<div class="sh">${lt('The '+L.core.length+' chapters to master, in order','Les '+L.core.length+' chapitres à maîtriser, dans l\'ordre')}</div>`+list+mm+`<p class="mute small" style="margin:14px 2px 0">${esc(L.skip||lt('Everything else: let it go. Missing those points is the price of a safe pass.','Tout le reste : on lâche. Perdre ces points est le prix d\'une validation sans risque.'))}</p>`}
 /* ----- quiz ----- */
 function lmBuild(keys,per){
  const items=[];
@@ -77,12 +78,35 @@ function lmPool(cid,key){
   try{flPool(c,n).forEach(x=>items.push(x))}finally{FLASH[k]=orig}
   const it=L.core.find(x=>x.k===k);if(it&&it.ask)items.push({id:k+':ask',c,n:+n,kind:'ask',w:it.ask.w,kw:it.ask.kw,pts:it.ask.pts,ctx:'Past exam question'})});
  return items}
+/* ----- last resort: exam-style blank pages on every major topic (LMLAST) ----- */
+const lrTopics=cid=>(typeof LMLAST!=='undefined'&&LMLAST[cid])||[];
+function lrItems(cid,tid){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>out.push({id:'LR:'+t.id+':'+i,c:cid,n:t.n,kind:'ask',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx}))});return out}
+function lrHubView(){
+ const cid=lmCur(),T=lrTopics(cid),B=flT().bp,col=C(cid).color;
+ const all=lrItems(cid),tried=all.filter(x=>B[x.id]).length,sc=all.filter(x=>B[x.id]);
+ const avg=sc.length?Math.round(sc.reduce((a,x)=>a+B[x.id].s,0)/sc.length*100):0;
+ const rows=T.map((t,i)=>{const it=lrItems(cid,t.id),d=it.filter(x=>B[x.id]),a=d.length?Math.round(d.reduce((s,x)=>s+B[x.id].s,0)/d.length*100):null;
+  return `<button class="cell has-ico" data-act="lrgo" data-c="${cid}" data-k="${t.id}"><span class="sq" style="--c:${col};font-weight:700">${i+1}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.why)} · ${d.length} of ${it.length} tried${a!==null?' · '+a+' %':''}</span></span>${ic('chev','chev')}</button>`}).join('');
+ return `<div class="view">${navbar('Hub')}${title('Last resort','Blank pages on every topic that can fall')}
+ <div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrback">‹ Back to the rush</button></div>
+ <p class="mute" style="margin:0 2px 12px">Each page is an exam question. Write your answer on paper or in the box, reveal the model answer, tick what you had. Weak ones come back first. English only, like the exam.</p>
+ <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${all.length}</b><span>questions</span></div><div class="stat"><b>${tried}</b><span>tried</span></div><div class="stat"><b>${avg} %</b><span>recalled</span></div></div>
+ <div style="display:flex;gap:8px"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="*one" style="flex:1">One per topic · ${T.length}</button><button class="btn tint" data-act="lrgo" data-c="${cid}" data-k="*weak" style="flex:1">Weakest 10</button></div></div>
+ <div class="sh">Topics, most likely first</div><div class="grp">${rows}</div></div>`}
 function vLm(){LMS.fr=(view==='lmfr');
  const R=FLS.run;if(R&&R.lm)return R.done?flEnd(R):flRun(R);
  if(LMS.quiz)return LMS.quiz.done?lmQuizEnd(LMS.quiz):lmQuizView(LMS.quiz);
+ if(LMS.lr)return lrHubView();
  return `<div class="view">${navbar('Hub')}${title(lt('Final exam rush','Dernière minute'),lt('Only what comes back every year','Seulement ce qui revient chaque année'))}${lmMain()}</div>`}
-Object.assign(A,{lmfull(el){LMS.lf=LMS.lf||{};LMS.lf[el.dataset.k]=!LMS.lf[el.dataset.k];render()},
- lmgo(el){LMS.course=el.dataset.c||LMS.course;LMS.quiz=null;FLS.run=null;hist.push([view,param]);view='lm';render();window.scrollTo(0,0)},
+Object.assign(A,{lrhub(el){LMS.course=el.dataset.c||LMS.course;LMS.lr=true;LMS.quiz=null;FLS.run=null;render();window.scrollTo(0,0)},
+ lrback(){LMS.lr=false;FLS.run=null;render();window.scrollTo(0,0)},
+ lrgo(el){const cid=el.dataset.c,k=el.dataset.k;let items;
+  if(k==='*one'){items=lrTopics(cid).map(t=>flPick(lrItems(cid,t.id),1)[0]).filter(Boolean)}
+  else if(k==='*weak'){items=flPick(lrItems(cid),10)}
+  else{items=flPick(lrItems(cid,k),8)}
+  if(!items.length)return;FLS.tab='bp';FLS.run={items,i:0,done:false,t0:Date.now(),lm:{c:cid,k:'',lr:k}};render();window.scrollTo(0,0)},
+ lmfull(el){LMS.lf=LMS.lf||{};LMS.lf[el.dataset.k]=!LMS.lf[el.dataset.k];render()},
+ lmgo(el){LMS.course=el.dataset.c||LMS.course;LMS.lr=false;LMS.quiz=null;FLS.run=null;hist.push([view,param]);view='lm';render();window.scrollTo(0,0)},
  lmlang(el){LMS.fr=el.dataset.k==='fr';LMS.quiz=null;FLS.run=null;view=LMS.fr?'lmfr':'lm';render()},
  lmgofr(el){LMS.course=el.dataset.c||LMS.course;LMS.quiz=null;FLS.run=null;hist.push([view,param]);view='lmfr';render();window.scrollTo(0,0)},
  lmcourse(el){LMS.course=el.dataset.k;render()},
