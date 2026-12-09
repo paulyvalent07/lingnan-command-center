@@ -105,7 +105,44 @@ const LMLAST={BUS2205:[
   "Experiment or test market: change one thing and watch the result",
   "Panel: same people measured again and again",
   "Social media listening and big data (data mining, predictive modelling)",
-  "Question types: open-ended, yes/no, multiple choice, Likert scale, semantic differential, usage, demographic"]}]},
+  "Question types: open-ended, yes/no, multiple choice, Likert scale, semantic differential, usage, demographic"]},
+ {w:"Observational data: methods, advantage, drawback",ctx:'Core',pts:[
+  "Observational data: facts from watching how people really behave",
+  "Mechanical: Nielsen People Meter (worn like a watch, sends viewing data every night), scanners, cameras, website tracking",
+  "Personal: direct observation, mystery shoppers, ethnographic research (watching people in their natural setting)",
+  "Neuromarketing: technology that measures brain response to marketing",
+  "Advantage: real behaviour, not what people say they do",
+  "Drawback: shows WHAT people do, not WHY; cannot see attitudes or plans"]},
+ {w:"Asking people: idea generation versus idea evaluation methods",ctx:'Core',pts:[
+  "Questionnaire data: facts from asking people about attitudes, awareness, intentions and behaviour",
+  "Idea generation (find new ideas): depth interview (one to one), focus group (8 to 12 people), trend hunting, social media listening",
+  "Idea evaluation (test an idea): personal interview, mail survey, telephone interview, online survey, mall-intercept interview",
+  "Personal interview: flexible, can explain, but costly and slow",
+  "Mail survey: cheap, but slow and low response. Telephone: quick, but easy to refuse",
+  "Online survey: cheap and fast, but self-selected. Mall-intercept: quick, but only people in that mall"]},
+ {w:"Secondary data: internal and external sources",ctx:'Core',pts:[
+  "Internal secondary data: marketing input data (budgets, sales-call reports) and marketing outcome data (actual sales, customer communications)",
+  "Input data: the effort spent to make sales. Outcome data: the results of that effort",
+  "External: government statistics (Census), trade association studies, business periodicals, universities, internet reports",
+  "Syndicated panels: data sold to many clients (Nielsen TV ratings, J.D. Power)",
+  "Advantages: saves time, cheap",
+  "Disadvantages: may be old, categories may not fit, may not be specific enough"]},
+ {w:"Big data, data mining, predictive modelling and analytics",ctx:'Core',pts:[
+  "Big data: extremely large data sets (social media, purchases, voice) that need special tools to study",
+  "Data mining: searching large databases for links between buying patterns and marketing actions",
+  "Predictive modelling: data mining plus probability to forecast results",
+  "Marketing analytics: studying data to judge performance. Types: descriptive, diagnostic, predictive",
+  "Data visualization: showing results as charts for easy reading",
+  "Cookies and tracking give personal data: personalisation is useful, but privacy is a risk"]},
+ {w:"Research vocabulary: plan, sample, findings",ctx:'Vocabulary',pts:[
+  "Decision: a conscious choice among alternatives",
+  "Measures of success: standards used to judge possible solutions",
+  "Constraints: limits on solutions (budget, time, access to people)",
+  "Concepts (ideas tested), methods (how to collect data), sampling (asking a part of the group)",
+  "Statistical inference: using the sample result to say something about the whole population",
+  "Cross-tabulation: relating two variables (for example age and how often people eat out) to see patterns",
+  "Experiment: change one cause (independent variable) and watch the effect (dependent variable)",
+  "Step 5 judges two things: the decision itself and the decision process"]}]},
 
 {id:'prc',t:'Pricing for a launch',n:14,why:'4 of 4 papers · 9 to 10 marks each time',q:[
  {w:"Skimming, penetration and prestige pricing: definition, when it fits, risk",ctx:'Asked 4 of 4',pts:[
@@ -131,6 +168,14 @@ const LMLAST={BUS2205:[
   "Target pricing: start from the price consumers would pay, work back through retailer and wholesaler markups",
   "Cost and profit methods start from the firm's numbers and can ignore demand; demand methods start from the customer",
   "Also know: price war (successive price cuts), fixed-price policy, product line pricing"]},
+ {w:"Demand and elasticity: how price changes revenue (ideas only)",ctx:'Core · no calculations',pts:[
+  "Demand curve: shows how many units sell at each price",
+  "Demand factors: consumer tastes, price and availability of similar products, consumer income",
+  "A price change moves you ALONG the curve. A change in a demand factor SHIFTS the curve",
+  "Elastic demand: a price cut raises quantity by more than the cut, so revenue rises",
+  "Inelastic demand: a price cut raises quantity by less than the cut, so revenue falls",
+  "Necessities are usually inelastic. Many close substitutes make demand elastic",
+  "Surge pricing: price rises when demand is high (Uber). Critics call it price gouging"]},
  {w:"Which strategy fits which situation",ctx:'Core',pts:[
   "New, unique, needs explaining: skimming (and prestige if status). Later penetration when rivals arrive",
   "Limited capacity service: yield management, premium price, bundle",
@@ -188,7 +233,47 @@ const LMLAST={BUS2205:[
   "New product that needs explaining: personal selling and pioneering ads, PR for trust, samples for trial, website and social media",
   "Event: social media and influencers before, early-bird coupons and bundles, PR and news release, outdoor and MTR ads, on-site samples, loyalty and user content after",
   "Youth target: social media, influencers, short video, limited items",
-  "Family target: coupons, bundles, PR, outdoor, loyalty"]}]},
+  "Family target: coupons, bundles, PR, outdoor, loyalty"]},
+ {w:"The 5 promotional elements: definitions, mass or customized, cost",ctx:'Core',pts:[
+  "Advertising: paid, nonpersonal message from an identified sponsor. Mass. Cost: fees for space or time",
+  "Personal selling: two-way flow of communication, often face to face. Customized. Cost: salaries or commissions",
+  "Public relations: managing communication to shape opinions of customers, owners, staff and other publics. Mass. No direct payment to media",
+  "Publicity: nonpersonal, indirectly paid presentation of the firm or product (news story)",
+  "Sales promotion: short-term inducement of value to arouse interest in buying. Mass. A wide range of fees",
+  "Direct marketing: direct contact to get a response (order, information request, store visit). Customized. Cost of mail, phone or computer",
+  "Online behavioral targeting: using people's online behaviour to personalise ads",
+  "Wasted coverage: reaching people outside the target market"]},
+ {w:"Advertising media: advantages and disadvantages of each",ctx:'Core',pts:[
+  "Television: huge audience, picture, sound and motion. High cost, short exposure, wasted coverage",
+  "Radio: low cost, local, quick. No visual, short exposure",
+  "Magazines: targeted, good colour, long life, can explain complex things. Long lead time, costly",
+  "Newspapers: local, quick changes, low cost. Short life, poor colour",
+  "Directories: reach rural and older people, long use. Environmental impact, rival to Google",
+  "Internet: video, audio, interactive, paid search, mobile. Many options, ad fatigue, hard to measure",
+  "Out-of-home: low cost, local, repeated exposure. Message must be short, low selectivity",
+  "Direct mail: highly selective, personal. High cost per contact, junk-mail image",
+  "Choose by: target audience media habits, product, message complexity, timing, cost. Aim: maximum exposure at minimum cost"]},
+ {w:"Sales promotion tools (1): coupons to sweepstakes, with objective and drawback",ctx:'Core',pts:[
+  "Coupon: offer of a lower price. Stimulates demand, retailers support it. Buyers delay purchases",
+  "Deal: short-term price cut. Increases trial, reduces risk. Delays purchases, lowers perceived value",
+  "Premium: item free or at a low price (self-liquidating: buyer pays for it). Builds goodwill. People buy for the premium",
+  "Contest: needs skill or creativity. Encourages involvement. Takes thinking effort",
+  "Sweepstakes: prize draw, no skill. Present customers buy more, less brand switching. Sales drop afterwards"]},
+ {w:"Sales promotion tools (2): samples to product placement, with objective and drawback",ctx:'Core',pts:[
+  "Samples: free or trial size. Encourage trial, low risk for buyer. High cost for the firm",
+  "Loyalty program: rewards repeat purchase. Builds loyalty. High cost",
+  "Point-of-purchase display: signs or holders in high-traffic areas. Good visibility, more trial. Hard to get the space",
+  "Rebate: cash back with proof of purchase. Stimulates demand, stops a sales decline. Easily copied, steals future sales",
+  "Product placement: a brand shown in a film, show or game. Positive message in a non-commercial setting. Little control",
+  "Publicity tools: news release, news conference, public service announcement"]},
+ {w:"Advertising and social media vocabulary",ctx:'Vocabulary',pts:[
+  "Advertising creativity: originality and fit of the message. Copywriter: writes the text",
+  "Appeals: fear (avoid something bad), sex (be more attractive), humour (fun). Can be combined",
+  "Most ads mix information and persuasion. Generative AI now helps with ideas and slogans",
+  "Social media: online media where users post comments, photos and videos",
+  "User-generated content: content made by customers, public. Customer engagement: interaction and connection with the brand",
+  "Influencer marketing: recruiting influencers to advocate the brand to their followers",
+  "To raise the value of promotion: build long-term relationships, support self-regulation"]}]},
 
 {id:'seg',t:'Segmentation',n:9,why:'3 of 4 papers · 15 to 25 marks · high',q:[
  {w:"Segmentation: definition and the 3 strategies",ctx:'Asked 3 of 4',pts:[
@@ -208,7 +293,24 @@ const LMLAST={BUS2205:[
   "Usage rate: how much or how often people buy. 80/20 rule: about 80% of sales come from 20% of customers",
   "B2B variables: geographic, industry, number of employees, usage rate",
   "Personas: made-up typical customers that bring data to life",
-  "Trade-off: synergy versus cannibalization (new offer steals own sales)"]}]},
+  "Trade-off: synergy versus cannibalization (new offer steals own sales)"]},
+ {w:"Segmentation vocabulary: definitions to know",ctx:'Vocabulary',pts:[
+  "Product differentiation: different marketing mix actions so customers see the product as different and better",
+  "Market-product link: match each segment to the products and actions that fit it",
+  "Organizational synergy: serving several segments well makes the firm work better",
+  "Cannibalization: a new offer takes sales from your own existing offer",
+  "Tiffany/Walmart strategy: sell to a high-end AND a low-end segment, accepting cannibalization for more reach",
+  "Frequency marketing: rewarding usage rate (heavy users)",
+  "Persona: a made-up typical customer described as a short story",
+  "PRIZM (Nielsen): groups neighbourhoods into segments by lifestyle and buying behaviour",
+  "Segmenting steps 1 and 2: group buyers into segments, group products into categories"]},
+ {w:"Segment trait bank for each variable",ctx:'Vocabulary',pts:[
+  "Geographic: country, region, city size, district, climate, urban or rural, where they work",
+  "Demographic: age, generation, gender, income, education, occupation, family size, ethnicity",
+  "Psychographic: values, lifestyle, personality, interests, opinions, attitudes (VALS: ideals, achievement, self-expression)",
+  "Behavioral: usage rate (heavy, medium, light), brand loyalty, occasion, benefits sought, user status",
+  "B2B: location, industry, number of employees, usage rate",
+  "Example segments for a student market: dorm residents, apartment residents, day commuters, night commuters"]}]},
 
 {id:'swot',t:'SWOT',n:2,why:'2 of 4 papers · 16 to 20 marks · high',q:[
  {w:"SWOT: definition and what to do with each box",ctx:'Asked 2 of 4',pts:[
@@ -222,7 +324,16 @@ const LMLAST={BUS2205:[
   "Strengths: strong brand, quality, loyal customers, good locations, low cost, technology, wide range",
   "Weaknesses: high price, narrow range, small scale, one main product, weak online presence, little local knowledge",
   "Opportunities: tourism, cross-border visitors, online shopping and delivery, health trend, social media, young consumers",
-  "Threats: strong local rivals, high rent and costs, price war, changing tastes, rules, weak economy"]}]},
+  "Threats: strong local rivals, high rent and costs, price war, changing tastes, rules, weak economy"]},
+ {w:"Situation analysis: what feeds a SWOT",ctx:'Core',pts:[
+  "Situation analysis: taking stock of where the firm or product has been, is now and is heading",
+  "Core competencies: what the firm does best. Competitive advantage: a unique strength compared with rivals",
+  "Customer preferences: what the target customers want and how it is changing",
+  "Competitive landscape: who the rivals are, locally and globally, and what they do",
+  "Inside view gives strengths and weaknesses. The 5 environment forces give opportunities and threats",
+  "Planning phase has 3 steps: 1 situation (SWOT) analysis, 2 market-product focus, value proposition and goals, 3 design the marketing program",
+  "Evaluation: compare results with the plan. Positive deviation: exploit it. Negative deviation: correct it",
+  "Types of organization: for-profit (profit), nonprofit (social mission), government agency"]}]},
 
 {id:'chn',t:'Distribution channels',n:15,why:'2 of 4 papers · 15 marks · medium',q:[
  {w:"The 3 questions when choosing a channel and the key factors",ctx:'Asked 2 of 4',pts:[
@@ -246,7 +357,30 @@ const LMLAST={BUS2205:[
   "Direct-to-consumer: own shop, website, app, catalog, phone",
   "Multichannel: for example buy online pick up in store (BOPUS)",
   "Dual distribution: reach different buyers by different channels",
-  "Vertical marketing systems: corporate (one owner), contractual (franchising), administered (led by a powerful member)"]}]},
+  "Vertical marketing systems: corporate (one owner), contractual (franchising), administered (led by a powerful member)"]},
+ {w:"The 10 channel functions, grouped",ctx:'Core',pts:[
+  "Transactional: buying (purchase for resale), selling (find customers, promote, take orders), risk taking (own stock that can go out of date or spoil)",
+  "Logistical: assorting (build a range from several sources), storing (hold products near customers), sorting (buy big lots, break into small amounts), transporting (move products)",
+  "Facilitating: financing (give credit), grading (inspect and rate quality), marketing information and research (share news on rivals and trends)",
+  "Utilities: time (when wanted), place (where wanted), form (more appealing), possession (help the buyer take ownership)",
+  "Intermediaries create value because they do these functions instead of the producer"]},
+ {w:"Channel terms: middleman, distributor, direct, dual, alliance, omnichannel",ctx:'Core',pts:[
+  "Middleman or intermediary: stands between the maker and the end market",
+  "Agent or broker: has authority to act for the maker. Wholesaler: sells to other intermediaries. Retailer: sells to consumers",
+  "Distributor: imprecise, often business markets, sells, keeps stock, gives credit. Dealer: even more imprecise",
+  "Direct channel: no intermediary. Direct-to-consumer: mail order, direct mail, catalogs, telemarketing, websites, TV shopping",
+  "Dual distribution: different buyers through different channels",
+  "Strategic channel alliance: one firm uses another's channel (General Mills and Nestlé, Cereal Partners Worldwide)",
+  "Multichannel or omnichannel: blend stores, web, catalogs. BOPUS (buy online, pick up in store), BORIS (buy online, return in store)",
+  "Digital channels: online intermediaries plus traditional ones, also create the 4 utilities"]},
+ {w:"Vertical marketing systems in detail",ctx:'Core',pts:[
+  "Vertical marketing system: professionally managed channel with central coordination, for economies and impact",
+  "Corporate: one owner at several levels. Forward integration (producer owns the outlets), backward integration (retailer owns the maker)",
+  "Contractual (the most popular): independent firms coordinate by contract",
+  "Contractual types: wholesaler-sponsored voluntary chain, retailer-sponsored cooperative, franchise",
+  "Franchise types: manufacturer-sponsored retail (car dealers), manufacturer-sponsored wholesale (soft drink bottlers), service-sponsored (hotels, tax services)",
+  "Administered: coordination through the size and power of one member",
+  "Alliances are popular in global marketing: easier and cheaper"]}]},
 
 {id:'pur',t:'Purchase decision and consumer behavior',n:5,why:'2 of 4 papers · 13 to 20 marks · high',q:[
  {w:"The 5 stages of the purchase decision",ctx:'Asked 2 of 4',pts:[
@@ -275,7 +409,41 @@ const LMLAST={BUS2205:[
   "Social class; family roles (information gatherer, influencer, decision maker, purchaser, user)",
   "Culture and subculture",
   "Situational: purchase task, social surroundings, physical surroundings, time, mood and money at that moment",
-  "Touchpoints: all points where the brand meets the customer. Journey map: all touchpoints before, during and after buying"]}]},
+  "Touchpoints: all points where the brand meets the customer. Journey map: all touchpoints before, during and after buying"]},
+ {w:"Maslow's 5 needs with marketing examples",ctx:'Core',pts:[
+  "Physiological: food, water, shelter. Groceries, utilities",
+  "Safety: security, protection. Insurance, home security",
+  "Social: belonging, love, friendship. Social apps, community brands",
+  "Personal (esteem): status, recognition, achievement. Luxury goods, premium membership",
+  "Self-actualization: reaching one's potential. Education, personal development, experiences",
+  "Match the need to the target and the product"]},
+ {w:"Learning, perception, attitude: definitions and terms",ctx:'Core',pts:[
+  "Perception: selecting, organizing and interpreting information. Filters: selective exposure, comprehension, retention",
+  "Perceived risk: worry that the result may be bad. More risk means more outside search",
+  "Reduce risk: seals of approval, endorsements, free trial or samples, instructions, warranties",
+  "Learning: drive (need), cue (trigger), response (action), reinforcement (reward)",
+  "Stimulus generalization: reacting to a similar stimulus the same way (trusting a brand extension)",
+  "Stimulus discrimination: seeing the difference between similar stimuli (real versus knock-off)",
+  "Cognitive learning: linking ideas without direct reward. Brand loyalty: favourable attitude and repeat buying of one brand",
+  "Attitude: learned like or dislike. Belief: view of how a product performs, from experience",
+  "Personality: consistent responses to repeated situations. Self-concept: how we see ourselves"]},
+ {w:"Lifestyle and VALS",ctx:'Core',pts:[
+  "Lifestyle: how people spend time and money. Psychographics: studying lifestyle to target people",
+  "VALS: 8 mind-sets by main motivation and resources",
+  "Ideals: Thinkers and Believers (knowledge and principles)",
+  "Achievement: Achievers and Strivers (show success to others)",
+  "Self-expression: Experiencers and Makers (activity, variety, risk)",
+  "Innovators and Survivors complete the eight (not in the notes)",
+  "High resources: future-oriented. Low resources: focus on basic needs now"]},
+ {w:"Group and family influences in detail",ctx:'Core',pts:[
+  "Opinion leader: person who influences others. Word of mouth: strong, positive or negative, base of influencer marketing",
+  "Reference groups: associative (belong), aspiration (want to join), dissociative (want to avoid)",
+  "Brand community: group of consumers with relationships around a brand",
+  "Social class: upper, middle, lower; by occupation, income source, education",
+  "Consumer socialization: children learn to be consumers from adults",
+  "Family life cycle: phases a family goes through, each with buying patterns",
+  "Family decisions: spouse-dominant or joint. Roles: information gatherer, influencer, decision maker, purchaser, user",
+  "Culture: shared values, ideas, attitudes. Subculture: subgroup with its own (Hispanic, Black, Asian American examples)"]}]},
 
 {id:'env',t:'Environment forces',n:3,why:'2 of 4 papers · 15 marks in both 25-26 papers · high',q:[
  {w:"Environmental scanning and the 5 forces",ctx:'Asked 2 of 4',pts:[
@@ -312,7 +480,46 @@ const LMLAST={BUS2205:[
   "Economic: high cost of living, careful spending, tourist and cross-border spending, subscriptions",
   "Technological: AI personal ads, mobile payment and e-tickets, short video and social commerce",
   "Competitive: many events and online fun compete for the same weekend; new local and mainland brands; shift to experiences",
-  "Regulatory: stricter data privacy and online advertising rules; consumer protection on prices; less plastic"]}]},
+  "Regulatory: stricter data privacy and online advertising rules; consumer protection on prices; less plastic"]},
+ {w:"Social forces in detail: cohorts, diversity, culture",ctx:'Core',pts:[
+  "Social forces: demographics and culture of the population",
+  "Baby Boomers (1946 to 1964): largest wealthy group, retiring. Generation X (1965 to 1980): self-reliant, support diversity",
+  "Millennials (1981 to 1996): tech-savvy, optimistic, expect social responsibility. Generation Z (1997 to 2010): most diverse, independent, financially careful",
+  "Population is getting older, larger and more diverse. Spending power of ethnic groups is large",
+  "Multicultural marketing: a mix reflecting the language, attitudes and lifestyles of different groups",
+  "Culture trends: gender-neutral messages, green and conscious consumers, brands linked to social action",
+  "Value consciousness: getting the best quality, features and performance for the price"]},
+ {w:"Economic forces in detail: macro, micro, income",ctx:'Core',pts:[
+  "Economy: the income, spending and resources that affect the cost of running a business and a household",
+  "Macroeconomics: performance of the whole economy (GDP, inflation, deflation, recession)",
+  "Consumer confidence or sentiment index: expectations about own future finances. Higher means more spending",
+  "Microeconomics: the ability of consumers to buy goods and services",
+  "Gross income, disposable income (after tax, for necessities), discretionary income (after tax and necessities)",
+  "Trends: creator economy, subscription models, circular economy (reuse instead of waste)"]},
+ {w:"Forms of competition and the components of competition",ctx:'Core',pts:[
+  "Pure competition: many sellers, similar products (farm goods)",
+  "Monopolistic competition: many sellers, substitutable branded products (coffee, tea)",
+  "Oligopoly: a few sellers control most sales (telecom carriers)",
+  "Pure monopoly: one seller (public utilities)",
+  "Competition: the other firms that could satisfy the same market needs",
+  "Components: barriers to entry, power of buyers and suppliers, existing rivals and substitutes",
+  "Small businesses are a major competitive force"]},
+ {w:"Regulatory forces: laws and self-regulation",ctx:'Core',pts:[
+  "Regulation: limits that state and federal law place on how business operates",
+  "Protect competition: Sherman Act 1890 (against monopoly and restraint of trade), Clayton Act 1914 (specific unfair practices), Robinson-Patman Act 1936 (price discrimination)",
+  "Product laws: patent, copyright, product safety, packaging and labelling, trademark (Lanham Act)",
+  "Pricing laws: price fixing and price discounting. Distribution: exclusive dealing, exclusive territories, tying arrangements",
+  "Advertising and promotion: FTC Act, children's online privacy, anti-spam, telemarketing rules, data protection",
+  "Self-regulation: industries police themselves (Better Business Bureau, TV rules for children's ads)",
+  "Consumerism: grassroots movement to raise consumer rights and power"]},
+ {w:"Technology and data terms",ctx:'Core',pts:[
+  "Technology: inventions and innovations from applied science or engineering",
+  "E-commerce: electronic communication used to promote, sell and deliver. Benefits: convenience, choice, interactivity, customer control",
+  "Internet of Things: connected devices (phones, watches) that track behaviour",
+  "AI: personalisation, dynamic pricing, chatbots, generative content",
+  "Big data and marketing analytics: descriptive, diagnostic, predictive",
+  "Social media and social commerce: user content, ads, buying inside the app",
+  "Fourth Industrial Revolution: 5G, AI, IoT, robotics"]}]},
 
 {id:'inv',t:'Involvement and brand equity',n:5,why:'1 of 4 papers · 12 and 13 marks · medium to high',q:[
  {w:"Involvement and the 3 types of problem solving",ctx:'Asked 1 of 4',pts:[
@@ -353,5 +560,34 @@ const LMLAST={BUS2205:[
  {w:"Product item, line, mix; business products",ctx:'Core',pts:[
   "Product item: one version. Product line: group of close items. Product mix: all lines of the firm",
   "Business products: components, installations, accessories, supplies, services",
-  "Derived demand: business demand comes from consumer demand"]}]}
+  "Derived demand: business demand comes from consumer demand"]},
+ {w:"What is a product: goods, services, ideas",ctx:'Core',pts:[
+  "Product: a good, service or idea, a bundle of tangible and intangible attributes that satisfies needs and is exchanged for value",
+  "Goods: durable (last long) and nondurable (used quickly). Idea: a thought that leads to action",
+  "Services: intangible activities or benefits. Delivered by people or equipment; by for-profit, nonprofit or government",
+  "Product class: the whole industry (recorded music). Product form: a version (CD, streaming)",
+  "Product item (SKU), product line, product mix"]},
+ {w:"Business products in detail",ctx:'Core',pts:[
+  "Business products: bought by organizations to help make other products for resale (B2B, industrial)",
+  "Derived demand: business demand comes from demand for consumer products",
+  "Components: become part of the final product",
+  "Support products: installations (buildings, big equipment), accessory equipment (tools, office equipment), supplies (paper, brooms), industrial services (maintenance, repair, legal)"]},
+ {w:"Newness: four ways to see it",ctx:'Core',pts:[
+  "Compared with existing products: functionally different. Risks: feature bloat (too many features), feature fatigue (too complex)",
+  "Consumer view (learning needed): continuous (none), dynamically continuous (a little), discontinuous (new habit)",
+  "Legal view: you may call a product new for only six months after regular distribution",
+  "Firm view: line extension (improved line), brand extension (existing name on a new product), jump in innovation (radical invention)",
+  "Success is hard: fewer than 3% of new packaged goods pass 50 million dollars in year one",
+  "New Product Vitality Index: share of revenue from new products. 20 to 30% is good"]},
+ {w:"Why new products fail: the 8 marketing reasons",ctx:'Core',pts:[
+  "1 Insignificant point of difference",
+  "2 Incomplete market and product protocol (protocol: target market, needs and what the product is and does, set before development)",
+  "3 Failure to satisfy customer needs on critical factors",
+  "4 Bad timing",
+  "5 No economical access to buyers",
+  "6 Poor execution of the marketing mix",
+  "7 Too little market attractiveness",
+  "8 Poor product quality",
+  "Inside the firm: groupthink and the not-invented-here problem. Cure: open innovation (use outside and inside ideas)"]}
+]}
 ]};
