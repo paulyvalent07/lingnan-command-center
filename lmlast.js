@@ -123,6 +123,14 @@ const LMLAST={BUS2205:[
   "Target pricing: start from the price customers accept, work back to cost",
   "Competition-oriented: above, at or below market. Loss leader: below cost to bring people in. Price war",
   "Other families: cost-oriented (markup), profit-oriented (target profit, return)"]},
+ {w:"The 4 pricing approaches and the methods under each",ctx:'Core · names and meaning only, calculations are out',pts:[
+  "Demand-oriented: skimming, penetration, prestige, price lining, odd-even, target, bundle, yield management",
+  "Cost-oriented: standard markup (cost plus a markup gives the selling price), cost-plus (percentage of cost, or fixed fee), experience curve pricing",
+  "Profit-oriented: target profit (a set yearly profit), target return-on-sales (profit as a set % of sales), target return-on-investment (price set to reach an ROI goal)",
+  "Competition-oriented: customary pricing, above-, at- or below-market pricing, loss-leader pricing",
+  "Target pricing: start from the price consumers would pay, work back through retailer and wholesaler markups",
+  "Cost and profit methods start from the firm's numbers and can ignore demand; demand methods start from the customer",
+  "Also know: price war (successive price cuts), fixed-price policy, product line pricing"]},
  {w:"Which strategy fits which situation",ctx:'Core',pts:[
   "New, unique, needs explaining: skimming (and prestige if status). Later penetration when rivals arrive",
   "Limited capacity service: yield management, premium price, bundle",
