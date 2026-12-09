@@ -82,32 +82,52 @@ function lmPool(cid,key){
 const lrTopics=cid=>(typeof LMLAST!=='undefined'&&LMLAST[cid])||[];
 const lrHid=()=>{const m=lmT();m.hid=m.hid||{};return m.hid};
 const lrIsHid=id=>{const h=lrHid()[id];return !!(h&&h.h)};
-function lrItems(cid,tid,all){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>{const id='LR:'+t.id+':'+i;if(!all&&lrIsHid(id))return;out.push({id,c:cid,n:t.n,kind:'kn',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx})})});return out}
+function lrItems(cid,tid,all){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>{const id='LR:'+t.id+':'+i;if(!all&&lrIsHid(id))return;out.push({id,c:cid,n:t.n,kind:'kn',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx,tid:t.id,tier:q.b?5:(t.tier||3),mk:t.mk||0,bonus:!!q.b})})});return out}
+/* Tiers: 1 = asked in 4 of 4 papers, 2 = 3 of 4, 3 = 2 of 4, 4 = 1 of 4, 5 = bonus pages. You stay on the first tier that still has a page below LR_OK. */
+const LR_OK=0.85,LR_TIER={1:'Asked in 4 of 4 papers',2:'Asked in 3 of 4 papers',3:'Asked in 2 of 4 papers',4:'Asked in 1 of 4 papers',5:'Bonus · rare pages, last'};
+const lrDone=it=>{const r=flT().bp[it.id];return !!(r&&r.s>=LR_OK)};
+function lrTiers(cid){const all=lrItems(cid),tiers=[1,2,3,4,5].map(n=>({n,items:all.filter(x=>x.tier===n)})).filter(t=>t.items.length);
+ const a=tiers.find(t=>t.items.some(x=>!lrDone(x)));return {all,tiers,act:a?a.n:null}}
+const lrCredit=it=>{const r=flT().bp[it.id];return r?Math.min(1,r.s/LR_OK):0};
 /* order: never tried first (in priority order); then the weakest; a page just tried goes behind the others for a few hours */
-function lrScore(it,idx){const r=flT().bp[it.id];if(!r)return -1000+idx;const h=(Date.now()-(r.ts||0))/36e5;return r.s*100+Math.max(0,60-h*10)+Math.random()*3}
+function lrScore(it,idx){const r=flT().bp[it.id],b=it.tier===5?2000:0;if(!r)return b-1000+idx;const h=(Date.now()-(r.ts||0))/36e5;return b+r.s*100+Math.max(0,60-h*10)+Math.random()*3}
 function lrPick(items,n){return items.map((it,i)=>({it,s:lrScore(it,i)})).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>Object.assign({},x.it,{got:{},open:false,txt:'',_s:x.s}))}
+/* the run: only the current tier, pages below LR_OK; short runs are filled with the oldest mastered pages for spaced review */
+function lrPlan(cid,n,one){const {all,act}=lrTiers(cid),B=flT().bp,ord=new Map(all.map((x,i)=>[x.id,i]));
+ const pool=act?all.filter(x=>x.tier===act&&!lrDone(x)):all,sc=x=>lrScore(x,ord.get(x.id));
+ let picks;
+ if(one){const by={};pool.forEach(x=>{(by[x.tid]=by[x.tid]||[]).push(x)});picks=Object.values(by).map(a=>a.map(x=>({it:x,s:sc(x)})).sort((p,q)=>p.s-q.s)[0]).sort((p,q)=>p.s-q.s)}
+ else{picks=pool.map(x=>({it:x,s:sc(x)})).sort((p,q)=>p.s-q.s).slice(0,n);
+  if(picks.length<n&&act){const have=new Set(picks.map(p=>p.it.id));all.filter(x=>x.tier<=act&&lrDone(x)&&!have.has(x.id)).sort((a,b)=>(B[a.id].ts||0)-(B[b.id].ts||0)).slice(0,n-picks.length).forEach(x=>picks.push({it:x,s:500}))}}
+ return picks.map(p=>Object.assign({},p.it,{got:{},open:false,txt:'',_s:p.s}))}
 function lrTopicView(tid){
  const cid=lmCur(),t=lrTopics(cid).find(x=>x.id===tid);if(!t)return lrHubView();const B=flT().bp,col=C(cid).color;
  const all=lrItems(cid,tid,true),vis=all.filter(x=>!lrIsHid(x.id));
- const rows=all.map(x=>{const r=B[x.id],h=lrIsHid(x.id);return `<div class="cell" style="${h?'opacity:.5':''}"><span class="t"><b>${esc(x.w)}</b><span>${h?'Removed':r?'Tried · '+Math.round(r.s*100)+' %':'Not seen yet'}</span></span><button class="btn sm gray" data-act="lrtog" data-id="${x.id}">${h?'Restore':'Remove'}</button></div>`}).join('');
+ const rows=all.map(x=>{const r=B[x.id],h=lrIsHid(x.id);return `<div class="cell" style="${h?'opacity:.5':''}"><span class="t"><b>${esc(x.w)}</b><span>${h?'Removed':r?(r.s>=LR_OK?'Mastered · ':'Tried · ')+Math.round(r.s*100)+' %':'Not seen yet'}${x.bonus?' · Bonus':''}</span></span><button class="btn sm gray" data-act="lrtog" data-id="${x.id}">${h?'Restore':'Remove'}</button></div>`}).join('');
  return `<div class="view">${navbar('Hub')}${title(t.t,t.why)}
  <div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrtback">‹ All topics</button></div>
  <div class="card"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="${tid}" style="width:100%" ${vis.length?'':'disabled'}>Start · ${Math.min(8,vis.length)} pages (not seen first)</button></div>
  <div class="sh">Pages in this topic</div><div class="grp">${rows}</div></div>`}
 function lrHubView(){
- const cid=lmCur(),T=lrTopics(cid),B=flT().bp,col=C(cid).color;
- const all=lrItems(cid),tried=all.filter(x=>B[x.id]).length,sc=all.filter(x=>B[x.id]);
- const nh=Object.keys(lrHid()).filter(k=>lrIsHid(k)).length;
- const avg=sc.length?Math.round(sc.reduce((a,x)=>a+B[x.id].s,0)/sc.length*100):0;
- const rows=T.map((t,i)=>{const it=lrItems(cid,t.id),d=it.filter(x=>B[x.id]),a=d.length?Math.round(d.reduce((s,x)=>s+B[x.id].s,0)/d.length*100):null;
-  return `<button class="cell has-ico" data-act="lrtopic" data-k="${t.id}"><span class="sq" style="--c:${col};font-weight:700">${i+1}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.why)} · ${d.length} of ${it.length} tried${a!==null?' · '+a+' %':''}</span></span>${ic('chev','chev')}</button>`}).join('');
- return `<div class="view">${navbar('Hub')}${title('Last resort','Blank pages on every topic that can fall')}
+ const cid=lmCur(),T=lrTopics(cid),B=flT().bp,col=C(cid).color,{all,tiers,act}=lrTiers(cid);
+ const tried=all.filter(x=>B[x.id]),nh=Object.keys(lrHid()).filter(k=>lrIsHid(k)).length;
+ const totMk=T.reduce((a,t)=>a+(t.mk||0),0)||1;
+ const topicStat=t=>{const it=all.filter(x=>x.tid===t.id),m=it.filter(lrDone).length,cr=it.length?it.reduce((a,x)=>a+lrCredit(x),0)/it.length:0;return {it,m,cr}};
+ const know=Math.round(T.reduce((a,t)=>a+(t.mk||0)*topicStat(t).cr,0)/totMk*100);
+ const rowOf=(t,i,later)=>{const st=topicStat(t),p=Math.round((t.mk||0)/totMk*100);
+  return `<button class="cell has-ico" data-act="lrtopic" data-k="${t.id}" style="${later?'opacity:.62':''}"><span class="sq" style="--c:${col};font-weight:700">${i+1}</span><span class="t"><b>${esc(t.t)}</b><span>${p} % of past marks · ${st.m} of ${st.it.length} pages mastered${st.it.some(x=>x.bonus)?' (incl. bonus)':''}</span></span>${ic('chev','chev')}</button>`};
+ const idx={};T.forEach((t,i)=>idx[t.id]=i);
+ const groups=tiers.filter(g=>g.n<5).map(g=>{const ts=T.filter(t=>(t.tier||3)===g.n),mine=g.items,m=mine.filter(lrDone).length,pc=Math.round(ts.reduce((a,t)=>a+(t.mk||0),0)/totMk*100),later=act!==null&&g.n>act,here=g.n===act;
+  return `<div class="sh">Tier ${g.n} · ${LR_TIER[g.n]} · ${pc} % of marks${here?' · you are here':later?' · later':' · done'}</div><p class="mute small" style="margin:-4px 2px 8px">${m} of ${mine.length} pages mastered</p><div class="grp">${ts.map(t=>rowOf(t,idx[t.id],later)).join('')}</div>`}).join('');
+ const bn=all.filter(x=>x.tier===5),bg=bn.length?`<div class="sh">${LR_TIER[5]}</div><div class="grp"><button class="cell has-ico" data-act="lrgo" data-c="${cid}" data-k="*bonus" style="${act!==null&&act<5?'opacity:.62':''}"><span class="sq" style="--c:${col};font-weight:700">+</span><span class="t"><b>${bn.length} bonus pages</b><span>${bn.filter(lrDone).length} mastered · vocabulary and rarely asked points. Start a run of 8</span></span>${ic('chev','chev')}</button></div>`:'';
+ const nOne=act?T.filter(t=>all.some(x=>x.tid===t.id&&x.tier===act&&!lrDone(x))).length:T.length;
+ return `<div class="view">${navbar('Hub')}${title('Last resort','Blank pages, most likely topics first')}
  <div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrback">‹ Back to the rush</button></div>
- <p class="mute" style="margin:0 2px 12px">Each page is a topic, not a case. Write everything you know on paper or in the box, reveal the checklist, tick what you had. New pages come first, then the weakest, and a page you just got comes back after the others. You can remove pages you do not need. Once the knowledge is solid, you can use it on any case. English only, like the exam.</p>
- <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${all.length}</b><span>questions</span></div><div class="stat"><b>${tried}</b><span>tried</span></div><div class="stat"><b>${avg} %</b><span>recalled</span></div></div>
- <div style="display:flex;gap:8px"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="*one" style="flex:1">One per topic · ${T.length}</button><button class="btn tint" data-act="lrgo" data-c="${cid}" data-k="*weak" style="flex:1">Next 10</button></div></div>
+ <p class="mute" style="margin:0 2px 12px">Each page is a topic, not a case. Write everything you know, reveal the checklist, tick what you had. The runs stay on the first tier that still has a page below ${Math.round(LR_OK*100)} %: topics asked in 4 of 4 papers first, then 3 of 4, 2 of 4, 1 of 4, and the bonus pages last. Inside a tier: new pages first, then the weakest. Mastered pages come back later for review. You can remove pages and open any topic yourself.</p>
+ <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${know} %</b><span>of the exam knowledge</span></div><div class="stat"><b>${tried.length}/${all.length}</b><span>pages tried</span></div><div class="stat"><b>${act?'Tier '+act:'All done'}</b><span>current focus</span></div></div>
+ <div style="display:flex;gap:8px"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="*one" style="flex:1">One per topic · ${nOne}</button><button class="btn tint" data-act="lrgo" data-c="${cid}" data-k="*weak" style="flex:1">Next 10${act?' · Tier '+act:''}</button></div></div>
  ${nh?`<p class="mute small" style="margin:10px 2px 0">${nh} removed · <a data-act="lrrestore" style="color:var(--accent);cursor:pointer">restore all</a></p>`:''}
- <div class="sh">Topics, most likely first</div><div class="grp">${rows}</div></div>`}
+ ${groups}${bg}</div>`}
 function vLm(){LMS.fr=(view==='lmfr');
  const R=FLS.run;if(R&&R.lm)return R.done?flEnd(R):flRun(R);
  if(LMS.quiz)return LMS.quiz.done?lmQuizEnd(LMS.quiz):lmQuizView(LMS.quiz);
@@ -116,8 +136,9 @@ function vLm(){LMS.fr=(view==='lmfr');
 Object.assign(A,{lrhub(el){LMS.course=el.dataset.c||LMS.course;LMS.lr=true;LMS.lrt=null;LMS.quiz=null;FLS.run=null;render();window.scrollTo(0,0)},
  lrback(){LMS.lr=false;LMS.lrt=null;FLS.run=null;render();window.scrollTo(0,0)},
  lrgo(el){const cid=el.dataset.c,k=el.dataset.k;let items;
-  if(k==='*one'){items=lrTopics(cid).map(t=>lrPick(lrItems(cid,t.id),1)[0]).filter(Boolean).sort((a,b)=>a._s-b._s)}
-  else if(k==='*weak'){items=lrPick(lrItems(cid),10)}
+  if(k==='*one'){items=lrPlan(cid,12,true)}
+  else if(k==='*weak'){items=lrPlan(cid,10)}
+  else if(k==='*bonus'){items=lrPick(lrItems(cid).filter(x=>x.tier===5),8)}
   else{items=lrPick(lrItems(cid,k),8)}
   if(!items.length)return;FLS.tab='bp';FLS.run={items,i:0,done:false,t0:Date.now(),lm:{c:cid,k:'',lr:k}};render();window.scrollTo(0,0)},
  lrtopic(el){LMS.lrt=el.dataset.k;render();window.scrollTo(0,0)},

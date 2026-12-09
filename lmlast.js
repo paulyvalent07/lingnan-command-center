@@ -1,9 +1,10 @@
 /* Last resort: knowledge blank pages on every major final-exam topic (English only, like the exam).
    Not cases: each page checks that you hold the knowledge you will need to use on any case.
    LMLAST[course]=[{id,t,n:chapter,why,q:[{w:topic prompt,ctx,pts:[checklist points to tick]}]}], in order of priority.
-   Topics that never came up in the 4 past papers are left out on purpose. */
+   Topics that never came up in the 4 past papers are left out on purpose.
+   tier = how often the topic fell in the 4 papers (1 = 4 of 4 ... 4 = 1 of 4), mk = marks it carried over the 4 papers (they add up to 600), b:1 = bonus page (rare), studied last. */
 const LMLAST={BUS2205:[
-{id:'p4',t:'The 4Ps',n:2,why:'30 marks · 4 of 4 papers · certain',q:[
+{id:'p4',t:'The 4Ps',n:2,tier:1,mk:120,why:'30 marks · 4 of 4 papers · certain',q:[
  {w:"Marketing mix: definition and what each P covers",ctx:'Core',pts:[
   "Marketing mix (4Ps): the controllable factors (product, price, place, promotion) blended into one program",
   "Product: what is sold: quality, design and features, brand, packaging, service, new items",
@@ -32,7 +33,7 @@ const LMLAST={BUS2205:[
   "Promotion: awareness, engagement, trendy, viral, collaboration, word of mouth, loyal customers",
   "Link words: because, so, this means, as a result, unlike, compared with, this helps the brand to"]}]},
 
-{id:'pos',t:'Positioning and perceptual map',n:9,why:'4 of 4 papers · 7 to 25 marks · very high',q:[
+{id:'pos',t:'Positioning and perceptual map',n:9,tier:1,mk:80,why:'4 of 4 papers · 7 to 25 marks · very high',q:[
  {w:"Positioning: definitions and why it is important",ctx:'Asked 4 of 4',pts:[
   "Positioning: the place a product has in customers' minds, on important attributes, compared with rivals",
   "Repositioning: changing that place on purpose",
@@ -64,7 +65,7 @@ const LMLAST={BUS2205:[
   "Fast food: price and speed; healthy and indulgent. Coffee: price and premium experience",
   "Airline: price and service. Theme park: price and thrill. Supermarket: price and range. Tech: price and innovation"]}]},
 
-{id:'res',t:'Marketing research',n:8,why:'4 of 4 papers · focus group, online survey, secondary 3 times in a row',q:[
+{id:'res',t:'Marketing research',n:8,tier:1,mk:87,why:'4 of 4 papers · focus group, online survey, secondary 3 times in a row',q:[
  {w:"Primary and secondary data: definitions and the test",ctx:'Asked 4 of 4',pts:[
   "Marketing research: define a problem, collect and analyse information, recommend action",
   "Primary data: new facts collected for this project",
@@ -127,14 +128,14 @@ const LMLAST={BUS2205:[
   "Syndicated panels: data sold to many clients (Nielsen TV ratings, J.D. Power)",
   "Advantages: saves time, cheap",
   "Disadvantages: may be old, categories may not fit, may not be specific enough"]},
- {w:"Big data, data mining, predictive modelling and analytics",ctx:'Core',pts:[
+ {b:1,w:"Big data, data mining, predictive modelling and analytics",ctx:'Core',pts:[
   "Big data: extremely large data sets (social media, purchases, voice) that need special tools to study",
   "Data mining: searching large databases for links between buying patterns and marketing actions",
   "Predictive modelling: data mining plus probability to forecast results",
   "Marketing analytics: studying data to judge performance. Types: descriptive, diagnostic, predictive",
   "Data visualization: showing results as charts for easy reading",
   "Cookies and tracking give personal data: personalisation is useful, but privacy is a risk"]},
- {w:"Research vocabulary: plan, sample, findings",ctx:'Vocabulary',pts:[
+ {b:1,w:"Research vocabulary: plan, sample, findings",ctx:'Vocabulary',pts:[
   "Decision: a conscious choice among alternatives",
   "Measures of success: standards used to judge possible solutions",
   "Constraints: limits on solutions (budget, time, access to people)",
@@ -144,7 +145,7 @@ const LMLAST={BUS2205:[
   "Experiment: change one cause (independent variable) and watch the effect (dependent variable)",
   "Step 5 judges two things: the decision itself and the decision process"]}]},
 
-{id:'prc',t:'Pricing for a launch',n:14,why:'4 of 4 papers · 9 to 10 marks each time',q:[
+{id:'prc',t:'Pricing for a launch',n:14,tier:1,mk:38,why:'4 of 4 papers · 9 to 10 marks each time',q:[
  {w:"Skimming, penetration and prestige pricing: definition, when it fits, risk",ctx:'Asked 4 of 4',pts:[
   "Skimming: very high first price, lowered over time",
   "Skimming fits: new, unique product, high development cost, early adopters. Risk: rivals enter, slow sales",
@@ -191,7 +192,7 @@ const LMLAST={BUS2205:[
   "Elastic: quantity changes more than the price. Inelastic: less (necessities)",
   "Law: price fixing is illegal. Price discrimination is regulated (Robinson-Patman Act)"]}]},
 
-{id:'prm',t:'Promotion and IMC',n:18,why:'4 of 4 papers · 10 to 15 marks each time',q:[
+{id:'prm',t:'Promotion and IMC',n:18,tier:1,mk:50,why:'4 of 4 papers · 10 to 15 marks each time',q:[
  {w:"The 5 promotional mix elements: strength and weakness of each",ctx:'Asked 4 of 4',pts:[
   "Promotional mix: the tools used to inform, persuade and remind",
   "Advertising (paid, not personal, mass): efficient reach. Weakness: high total cost, little feedback",
@@ -266,7 +267,7 @@ const LMLAST={BUS2205:[
   "Rebate: cash back with proof of purchase. Stimulates demand, stops a sales decline. Easily copied, steals future sales",
   "Product placement: a brand shown in a film, show or game. Positive message in a non-commercial setting. Little control",
   "Publicity tools: news release, news conference, public service announcement"]},
- {w:"Advertising and social media vocabulary",ctx:'Vocabulary',pts:[
+ {b:1,w:"Advertising and social media vocabulary",ctx:'Vocabulary',pts:[
   "Advertising creativity: originality and fit of the message. Copywriter: writes the text",
   "Appeals: fear (avoid something bad), sex (be more attractive), humour (fun). Can be combined",
   "Most ads mix information and persuasion. Generative AI now helps with ideas and slogans",
@@ -275,7 +276,7 @@ const LMLAST={BUS2205:[
   "Influencer marketing: recruiting influencers to advocate the brand to their followers",
   "To raise the value of promotion: build long-term relationships, support self-regulation"]}]},
 
-{id:'seg',t:'Segmentation',n:9,why:'3 of 4 papers · 15 to 25 marks · high',q:[
+{id:'seg',t:'Segmentation',n:9,tier:2,mk:61,why:'3 of 4 papers · 15 to 25 marks · high',q:[
  {w:"Segmentation: definition and the 3 strategies",ctx:'Asked 3 of 4',pts:[
   "Market segmentation: grouping buyers who (1) have common needs and (2) respond in the same way to marketing action",
   "One product, multiple segments: one mostly unchanged product (books, magazines)",
@@ -294,7 +295,7 @@ const LMLAST={BUS2205:[
   "B2B variables: geographic, industry, number of employees, usage rate",
   "Personas: made-up typical customers that bring data to life",
   "Trade-off: synergy versus cannibalization (new offer steals own sales)"]},
- {w:"Segmentation vocabulary: definitions to know",ctx:'Vocabulary',pts:[
+ {b:1,w:"Segmentation vocabulary: definitions to know",ctx:'Vocabulary',pts:[
   "Product differentiation: different marketing mix actions so customers see the product as different and better",
   "Market-product link: match each segment to the products and actions that fit it",
   "Organizational synergy: serving several segments well makes the firm work better",
@@ -304,7 +305,7 @@ const LMLAST={BUS2205:[
   "Persona: a made-up typical customer described as a short story",
   "PRIZM (Nielsen): groups neighbourhoods into segments by lifestyle and buying behaviour",
   "Segmenting steps 1 and 2: group buyers into segments, group products into categories"]},
- {w:"Segment trait bank for each variable",ctx:'Vocabulary',pts:[
+ {b:1,w:"Segment trait bank for each variable",ctx:'Vocabulary',pts:[
   "Geographic: country, region, city size, district, climate, urban or rural, where they work",
   "Demographic: age, generation, gender, income, education, occupation, family size, ethnicity",
   "Psychographic: values, lifestyle, personality, interests, opinions, attitudes (VALS: ideals, achievement, self-expression)",
@@ -312,7 +313,7 @@ const LMLAST={BUS2205:[
   "B2B: location, industry, number of employees, usage rate",
   "Example segments for a student market: dorm residents, apartment residents, day commuters, night commuters"]}]},
 
-{id:'swot',t:'SWOT',n:2,why:'2 of 4 papers · 16 to 20 marks · high',q:[
+{id:'swot',t:'SWOT',n:2,tier:3,mk:36,why:'2 of 4 papers · 16 to 20 marks · high',q:[
  {w:"SWOT: definition and what to do with each box",ctx:'Asked 2 of 4',pts:[
   "Strengths and weaknesses: INSIDE the firm (brand, product, money, skills, people)",
   "Opportunities and threats: OUTSIDE the firm (market, trends, rivals, law, economy)",
@@ -335,7 +336,7 @@ const LMLAST={BUS2205:[
   "Evaluation: compare results with the plan. Positive deviation: exploit it. Negative deviation: correct it",
   "Types of organization: for-profit (profit), nonprofit (social mission), government agency"]}]},
 
-{id:'chn',t:'Distribution channels',n:15,why:'2 of 4 papers · 15 marks · medium',q:[
+{id:'chn',t:'Distribution channels',n:15,tier:3,mk:30,why:'2 of 4 papers · 15 marks · medium',q:[
  {w:"The 3 questions when choosing a channel and the key factors",ctx:'Asked 2 of 4',pts:[
   "1 Coverage of the target market: intensive, selective or exclusive",
   "2 Buyer requirements: information, convenience, variety, service before and after the sale",
@@ -382,7 +383,7 @@ const LMLAST={BUS2205:[
   "Administered: coordination through the size and power of one member",
   "Alliances are popular in global marketing: easier and cheaper"]}]},
 
-{id:'pur',t:'Purchase decision and consumer behavior',n:5,why:'2 of 4 papers · 13 to 20 marks · high',q:[
+{id:'pur',t:'Purchase decision and consumer behavior',n:5,tier:3,mk:33,why:'2 of 4 papers · 13 to 20 marks · high',q:[
  {w:"The 5 stages of the purchase decision",ctx:'Asked 2 of 4',pts:[
   "1 Problem recognition: a gap between ideal and real situation",
   "2 Information search: inside (memory) and outside: personal (friends, family), public (reviews, media), marketer (ads, sellers)",
@@ -427,7 +428,7 @@ const LMLAST={BUS2205:[
   "Cognitive learning: linking ideas without direct reward. Brand loyalty: favourable attitude and repeat buying of one brand",
   "Attitude: learned like or dislike. Belief: view of how a product performs, from experience",
   "Personality: consistent responses to repeated situations. Self-concept: how we see ourselves"]},
- {w:"Lifestyle and VALS",ctx:'Core',pts:[
+ {b:1,w:"Lifestyle and VALS",ctx:'Core',pts:[
   "Lifestyle: how people spend time and money. Psychographics: studying lifestyle to target people",
   "VALS: 8 mind-sets by main motivation and resources",
   "Ideals: Thinkers and Believers (knowledge and principles)",
@@ -445,7 +446,7 @@ const LMLAST={BUS2205:[
   "Family decisions: spouse-dominant or joint. Roles: information gatherer, influencer, decision maker, purchaser, user",
   "Culture: shared values, ideas, attitudes. Subculture: subgroup with its own (Hispanic, Black, Asian American examples)"]}]},
 
-{id:'env',t:'Environment forces',n:3,why:'2 of 4 papers · 15 marks in both 25-26 papers · high',q:[
+{id:'env',t:'Environment forces',n:3,tier:3,mk:30,why:'2 of 4 papers · 15 marks in both 25-26 papers · high',q:[
  {w:"Environmental scanning and the 5 forces",ctx:'Asked 2 of 4',pts:[
   "Environmental scanning: always collecting information about outside events to spot and understand trends",
   "5 forces (SET-CR): social, economic, technological, competitive, regulatory",
@@ -512,7 +513,7 @@ const LMLAST={BUS2205:[
   "Advertising and promotion: FTC Act, children's online privacy, anti-spam, telemarketing rules, data protection",
   "Self-regulation: industries police themselves (Better Business Bureau, TV rules for children's ads)",
   "Consumerism: grassroots movement to raise consumer rights and power"]},
- {w:"Technology and data terms",ctx:'Core',pts:[
+ {b:1,w:"Technology and data terms",ctx:'Core',pts:[
   "Technology: inventions and innovations from applied science or engineering",
   "E-commerce: electronic communication used to promote, sell and deliver. Benefits: convenience, choice, interactivity, customer control",
   "Internet of Things: connected devices (phones, watches) that track behaviour",
@@ -521,7 +522,7 @@ const LMLAST={BUS2205:[
   "Social media and social commerce: user content, ads, buying inside the app",
   "Fourth Industrial Revolution: 5G, AI, IoT, robotics"]}]},
 
-{id:'inv',t:'Involvement and brand equity',n:5,why:'1 of 4 papers · 12 and 13 marks · medium to high',q:[
+{id:'inv',t:'Involvement and brand equity',n:5,tier:4,mk:25,why:'1 of 4 papers · 12 and 13 marks · medium to high',q:[
  {w:"Involvement and the 3 types of problem solving",ctx:'Asked 1 of 4',pts:[
   "Involvement: how important a purchase is to the buyer (personal, social, money)",
   "Extended problem solving (high): long search. Give detailed information, comparison ads, trained sellers, guarantees",
@@ -542,7 +543,7 @@ const LMLAST={BUS2205:[
   "Private branding: the maker uses the reseller's name. Mixed branding: both",
   "Licensing: a contract to use a brand name for a royalty fee"]}]},
 
-{id:'prd',t:'Product classification and new products',n:10,why:'1 of 4 papers · 10 marks · medium',q:[
+{id:'prd',t:'Product classification and new products',n:10,tier:4,mk:10,why:'1 of 4 papers · 10 marks · medium',q:[
  {w:"Consumer product classes: convenience, shopping, specialty, unsought",ctx:'Asked 1 of 4',pts:[
   "Convenience: bought often, little effort, low price, many outlets (water, soap). Accept substitutes",
   "Shopping: compare options, fairly high price, selective outlets (phones, flights). Prefer brands but accept substitutes",
