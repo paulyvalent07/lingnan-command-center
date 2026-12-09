@@ -80,7 +80,7 @@ function lmPool(cid,key){
  return items}
 /* ----- last resort: exam-style blank pages on every major topic (LMLAST) ----- */
 const lrTopics=cid=>(typeof LMLAST!=='undefined'&&LMLAST[cid])||[];
-function lrItems(cid,tid){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>out.push({id:'LR:'+t.id+':'+i,c:cid,n:t.n,kind:'ask',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx}))});return out}
+function lrItems(cid,tid){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>out.push({id:'LR:'+t.id+':'+i,c:cid,n:t.n,kind:'kn',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx}))});return out}
 function lrHubView(){
  const cid=lmCur(),T=lrTopics(cid),B=flT().bp,col=C(cid).color;
  const all=lrItems(cid),tried=all.filter(x=>B[x.id]).length,sc=all.filter(x=>B[x.id]);
@@ -89,7 +89,7 @@ function lrHubView(){
   return `<button class="cell has-ico" data-act="lrgo" data-c="${cid}" data-k="${t.id}"><span class="sq" style="--c:${col};font-weight:700">${i+1}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.why)} · ${d.length} of ${it.length} tried${a!==null?' · '+a+' %':''}</span></span>${ic('chev','chev')}</button>`}).join('');
  return `<div class="view">${navbar('Hub')}${title('Last resort','Blank pages on every topic that can fall')}
  <div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrback">‹ Back to the rush</button></div>
- <p class="mute" style="margin:0 2px 12px">Each page is an exam question. Write your answer on paper or in the box, reveal the model answer, tick what you had. Weak ones come back first. English only, like the exam.</p>
+ <p class="mute" style="margin:0 2px 12px">Each page is a topic, not a case. Write everything you know on paper or in the box, reveal the checklist, tick what you had. Weak ones come back first. Once the knowledge is solid, you can use it on any case. English only, like the exam.</p>
  <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${all.length}</b><span>questions</span></div><div class="stat"><b>${tried}</b><span>tried</span></div><div class="stat"><b>${avg} %</b><span>recalled</span></div></div>
  <div style="display:flex;gap:8px"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="*one" style="flex:1">One per topic · ${T.length}</button><button class="btn tint" data-act="lrgo" data-c="${cid}" data-k="*weak" style="flex:1">Weakest 10</button></div></div>
  <div class="sh">Topics, most likely first</div><div class="grp">${rows}</div></div>`}
