@@ -15,8 +15,10 @@ const bIn=(id,k,val,dis,ph)=>`<input class="tin bin" ${battr(id,k)} inputmode="d
 const bShuf=(arr,seed)=>{if(!arr||arr.length<3)return arr;let h=2166136261;for(const ch of String(seed)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}const r=()=>{h+=0x6D2B79F5;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const bAlt=a=>Array.isArray(a)?a:[a];
 const bShow=a=>bAlt(a)[0];
-const bStmtList=['Income statement','Balance sheet','Statement of stockholders’ equity','Statement of cash flows','Trial balance','T-account'];
+const bStmtList=['Income statement','Balance sheet','Statement of stockholders’ equity','Statement of cash flows','Trial balance','Bank reconciliation','T-account'];
 const bDateList=['For the year ended …','For the month ended …','At … (a point in time)'];
+/* heading answers are matched on the statement type and the kind of period line, so a company name, "(extract)" or a written date in the exercise data never makes the right choice wrong */
+const bHK=h=>{let s=String(h[0]).split('·').pop().trim().replace(/\s*\(extract\)\s*$/i,''),d=String(h[1]);d=/^for the year/i.test(d)?bDateList[0]:/^for the month/i.test(d)?bDateList[1]:/^at\b/i.test(d)?bDateList[2]:d;return [s,d]};
 
 /* ----- journal entries ----- */
 function bJeLines(ex,st,ti){return Math.max(st.n[ti]||0,2)}
@@ -63,7 +65,7 @@ function bFsGrade(ex,st){
   else{const near=exp.find(e=>!e.used&&bAlt(e.l).includes(u.l));res[u.ri]={ok:false,msg:near?'Right line, check the amount':(u.l?'This line is not expected here':'Pick a line title')}}});
  const miss=exp.filter(e=>!e.used).map(e=>bShow(e.l));
  const inOrder=ords.every((x,i)=>i===0||x>ords[i-1]);
- const head=ex.head?{s:(st.v['h.s']||'')===ex.head[0],d:(st.v['h.d']||'')===ex.head[1]}:null;
+ const hk=ex.head?bHK(ex.head):null,head=ex.head?{s:(st.v['h.s']||'')===hk[0],d:(st.v['h.d']||'')===hk[1]}:null;
  const ok=!miss.length&&user.every(u=>res[u.ri].ok)&&(!head||(head.s&&head.d));
  return {ok,res,miss,inOrder,head,score:exp.filter(e=>e.used).length,total:exp.length};
 }
