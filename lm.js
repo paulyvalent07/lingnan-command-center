@@ -38,7 +38,8 @@ function lmCard(item,rank,open){
 function lmMain(){
  const cid=lmCur();if(!cid)return `<div class="empty"><b>Nothing here yet</b></div>`;
  const L=lmD(cid),cs=lmCourses();
- const chips=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${cs.map(c=>`<button class="chip ${cid===c.id?'on':''}" style="--c:${c.color}" data-act="lmcourse" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}</div>`;
+ const chips0=`<div class="chips" style="margin:0 0 12px;overflow-x:auto">${cs.map(c=>`<button class="chip ${cid===c.id?'on':''}" style="--c:${c.color}" data-act="lmcourse" data-k="${c.id}"><i></i>${c.short}</button>`).join('')}</div>`;
+ const chips=chips0;if(typeof lrxT==='function'&&lrxT(cid))return chips0+lxHub(cid);
  const left=countdown(L.date);const lang=`<div class="chips" style="margin:0 0 10px"><button class="chip ${LMS.fr?'':'on'}" data-act="lmlang" data-k="en">English</button><button class="chip ${LMS.fr?'on':''}" data-act="lmlang" data-k="fr">Franglais</button></div>`;
  const info=`<div class="card"><div class="eyebrow">${left==='passed'?lt('Exam done','Examen passé'):lt('Exam in ','Examen dans ')+(left==='passed'?'':left)}</div><h2 class="lt" style="margin:2px 0 6px;font-size:21px">${esc(L.when)}</h2><p class="mute" style="margin:0 0 6px">${esc(L.fmt)}</p><p style="margin:0;font-weight:500">${esc(L.tip)}</p></div>`;
  const acts=`<div class="lmgo"><button class="btn" data-act="lmbp" data-c="${cid}" data-k="">${lt('Blank pages · core chapters','Pages blanches · chapitres clés')}</button><button class="btn tint" data-act="lmq" data-c="${cid}">${lt('Quiz · core chapters','Quiz · chapitres clés')}</button></div>`;
@@ -109,22 +110,30 @@ function lrTopicView(tid){
  <div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrtback">‹ All topics</button></div>
  <div class="card"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="${tid}" style="width:100%" ${vis.length?'':'disabled'}>Start · ${Math.min(8,vis.length)} pages (not seen first)</button></div>
  <div class="sh">Pages in this topic</div><div class="grp">${rows}</div></div>`}
-/* ---- Exam problems queue (courses with LMX[cid]): real exercises you complete, tiered like the pages ---- */
+/* ---- BUS1103 exam drills (LMT[cid]): real exam-type problems ranked by marks and likelihood ---- */
 let _lrxIdx=null;
 function lrxFind(id){if(!_lrxIdx){_lrxIdx={};Object.keys(BUILD).forEach(k=>BUILD[k].forEach(ex=>{_lrxIdx[ex.id]={ex,ch:k.split(':')[1]}}))}return _lrxIdx[id]||null}
-function lrxList(cid){const L=(typeof LMX!=='undefined'&&LMX[cid])||[];const out=[];L.forEach(g=>g.ids.forEach(id=>{const f=lrxFind(id);if(f)out.push({id,ex:f.ex,ch:f.ch,tier:g.tier})}));return out}
+const lrxT=cid=>(typeof LMT!=='undefined'&&LMT[cid])||null;
+function lrxList(cid){const T=lrxT(cid);if(!T)return [];const out=[];T.types.forEach((ty,ti)=>ty.ids.forEach(id=>{const f=lrxFind(id);if(f)out.push({id,ex:f.ex,ch:f.ch,ty,ti})}));return out}
 const lrxOk=id=>{const r=(S.exr||{})['b:'+id];return !!(r&&r.ok)},lrxTried=id=>!!(S.exr||{})['b:'+id];
-function lrxNext(cid,after){const L=lrxList(cid);if(!L.length)return null;const todo=L.filter(x=>!lrxOk(x.id)&&x.id!==after);if(todo.length){const t=Math.min(...todo.map(x=>x.tier));return todo.find(x=>x.tier===t&&!lrxTried(x.id))||todo.find(x=>x.tier===t)}
- const arr=L.filter(x=>x.id!==after).sort((a,b)=>(((S.exr||{})['b:'+a.id]||{}).ts||0)-(((S.exr||{})['b:'+b.id]||{}).ts||0));return arr[0]||L[0]}
-function lrExCard(cid){const L=lrxList(cid);if(!L.length)return '';const d=L.filter(x=>lrxOk(x.id)).length,nx=lrxNext(cid);
- return `<div class="card" style="margin-top:12px"><b>Exam problems</b><p class="mute small" style="margin:4px 0 10px">Real exercises to complete: the two past-paper problems first (bank reconciliation, cash flow statement), then exam-style problems by tier. ${d} of ${L.length} solved${nx?' · next is tier '+nx.tier:' · all solved'}.</p><div style="display:flex;gap:8px"><button class="btn" data-act="lrxgo" data-c="${cid}" style="flex:1">Next problem</button><button class="btn tint" data-act="lrxlist" data-c="${cid}" style="flex:1">All ${L.length} problems</button></div></div>`}
-function lrExView(){const cid=lmCur(),L=lrxList(cid),back=`<div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrxback">‹ Last resort</button>${LMS.lrx!=='list'?'<button class="chip" data-act="lrxlist" data-c="'+cid+'">All problems</button>':''}</div>`;
- if(LMS.lrx==='list'){const T=[1,2,3,4].map(n=>{const it=L.filter(x=>x.tier===n);if(!it.length)return '';return `<div class="sh">${esc(lrTL(cid,n))} · ${it.filter(x=>lrxOk(x.id)).length} of ${it.length} solved</div><div class="grp">${it.map(x=>`<button class="cell has-ico" data-act="lrxopen" data-id="${x.id}"><span class="t"><b>${esc(x.ex.title)}</b><span>${lrxOk(x.id)?'Solved':lrxTried(x.id)?'Tried, not yet right':'Not tried'}${/^\d+$/.test(String(x.ch))?' · Ch '+x.ch:''}${x.ex.min?' · ~'+x.ex.min+' min':''}</span></span>${ic('chev','chev')}</button>`).join('')}</div>`}).join('');
-  return `<div class="view">${navbar('Hub')}${title('Exam problems','Real exercises to complete')}${back}${T}</div>`}
- const f=lrxFind(LMS.lrx);if(!f)return `<div class="view">${navbar('Hub')}${title('Exam problems','')}${back}<p class="mute">Problem not found.</p></div>`;
- const it=L.find(x=>x.id===LMS.lrx),pos=L.findIndex(x=>x.id===LMS.lrx)+1;
- const card=bCard(f.ex,{course:cid,num:Number(f.ch)||0,lt:'Last resort · exam problems',sec:f.ex.title});
- return `<div class="view">${navbar('Hub')}${title('Exam problem '+pos+' of '+L.length,it?lrTL(cid,it.tier):'')}${back}${card}<div class="card" style="margin-top:12px"><button class="btn" data-act="lrxnext" data-c="${cid}" style="width:100%">Next problem ›</button></div></div>`}
+function lrxNext(cid,after){const L=lrxList(cid);if(!L.length)return null;const todo=L.filter(x=>!lrxOk(x.id)&&x.id!==after);
+ if(todo.length){const t=Math.min(...todo.map(x=>x.ti));return todo.find(x=>x.ti===t&&!lrxTried(x.id))||todo.find(x=>x.ti===t)}
+ return L.filter(x=>x.id!==after).sort((a,b)=>(((S.exr||{})['b:'+a.id]||{}).ts||0)-(((S.exr||{})['b:'+b.id]||{}).ts||0))[0]||L[0]}
+const lrxStat=(L,ty)=>{const it=L.filter(x=>x.ty===ty);return {n:it.length,d:it.filter(x=>lrxOk(x.id)).length,tr:it.filter(x=>lrxTried(x.id)).length}};
+function lxHub(cid){const T=lrxT(cid),L=lrxList(cid),col=C(cid).color,LD=lmD(cid),left=countdown(LD.date),nx=lrxNext(cid),done=L.filter(x=>lrxOk(x.id)).length;
+ const info=`<div class="card"><div class="eyebrow">${left==='passed'?'Exam done':'Exam in '+left}</div><h2 class="lt" style="margin:2px 0 6px;font-size:21px">${esc(LD.when)}</h2><p class="mute" style="margin:0 0 6px">${esc(LD.fmt)}</p><p style="margin:0 0 12px;font-weight:500">${esc(T.src)}</p><div class="stats"><div class="stat"><b>${done}/${L.length}</b><span>problems solved</span></div><div class="stat"><b>${nx?nx.ty.q:'-'}</b><span>next: ${nx?esc(nx.ty.t):'all done'}</span></div></div><button class="btn" data-act="lrxgo" data-c="${cid}" style="width:100%;margin-top:12px">Next problem · highest marks first</button></div>`;
+ const rows=T.types.map((ty,i)=>{const st=lrxStat(L,ty),cur=nx&&nx.ty===ty;return `<button class="cell has-ico" data-act="lrxtype" data-c="${cid}" data-k="${ty.id}" style="${nx&&nx.ti<i?'opacity:.7':''}"><span class="sq" style="--c:${col};font-weight:700">${i+1}</span><span class="t"><b>${esc(ty.t)}</b><span>${ty.q!=='?'?ty.q+' · ':''}${esc(ty.marks)} marks · ${esc(ty.like)} · ${st.d} of ${st.n} solved${cur?' · you are here':''}</span></span>${ic('chev','chev')}</button>`}).join('');
+ const mcq=(typeof lmQs==='function'&&lmD(cid).core&&lmD(cid).core.length)?`<div class="sh">Section I · 10 multiple-choice (10 marks)</div><div class="grp"><button class="cell has-ico" data-act="lmq" data-c="${cid}"><span class="sq" style="--c:${col}">?</span><span class="t"><b>Quick MCQs · cash flow, inventory, assets, bonds</b><span>1 mark each, about 15 minutes in the exam</span></span>${ic('chev','chev')}</button></div>`:'';
+ return info+`<div class="sh">Problems by priority: marks first, then likelihood</div><div class="grp">${rows}</div>${mcq}<p class="mute small" style="margin:14px 2px 0">Removed on purpose: Chapters 1-4 (midterm only) and every drill type that is not in a visible paper. Journal entries need no explanation in the exam, so none is asked here.</p>`}
+function lrExView(){const cid=lmCur(),L=lrxList(cid),T=lrxT(cid),back=`<div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrxback">‹ Exam drills</button>${LMS.lrx!=='list'?'<button class="chip" data-act="lrxlist" data-c="'+cid+'">All problems</button>':''}</div>`;
+ if(LMS.lrx==='list'){const only=LMS.lrxk,ts=T.types.filter(t=>!only||t.id===only);const G=ts.map(ty=>{const it=L.filter(x=>x.ty===ty),st=lrxStat(L,ty);return `<div class="sh">${esc(ty.t)} · ${st.d} of ${st.n} solved</div><div class="grp">${it.map(x=>`<button class="cell has-ico" data-act="lrxopen" data-id="${x.id}"><span class="t"><b>${esc(x.ex.title)}</b><span>${lrxOk(x.id)?'Solved':lrxTried(x.id)?'Tried, not yet right':'Not tried'}${x.ex.min?' · target ~'+x.ex.min+' min':''}</span></span>${ic('chev','chev')}</button>`).join('')}</div>`}).join('');
+  return `<div class="view">${navbar('Hub')}${title(only?ts[0].t:'All exam problems',only?ts[0].marks+' marks · '+ts[0].like:'Ranked by marks')}${back}${only?`<p class="mute small" style="margin:0 2px 8px">${esc(ts[0].why)}</p>`:''}${G}</div>`}
+ const f=lrxFind(LMS.lrx);if(!f)return `<div class="view">${navbar('Hub')}${title('Exam drills','')}${back}<p class="mute">Problem not found.</p></div>`;
+ const it=L.find(x=>x.id===LMS.lrx),pos=it?L.filter(x=>x.ty===it.ty).findIndex(x=>x.id===LMS.lrx)+1:0,np=it?L.filter(x=>x.ty===it.ty).length:0;
+ const card=bCard(f.ex,{course:cid,num:Number(f.ch)||0,lt:'Exam drills',sec:f.ex.title});
+ const tm=`<div class="mute small" style="margin:0 2px 8px">Target ${f.ex.min||'?'} min · <b id="lrxt">0:00</b> elapsed</div>`;
+ return `<div class="view">${navbar('Hub')}${title(it?it.ty.t:'Exam problem',it?(it.ty.q!=='?'?it.ty.q+' · ':'')+it.ty.marks+' marks · problem '+pos+' of '+np:'')}${back}${tm}${card}<div class="card" style="margin-top:12px"><button class="btn" data-act="lrxnext" data-c="${cid}" style="width:100%">Next problem ›</button></div></div>`}
+setInterval(()=>{const e=document.getElementById('lrxt');if(e&&LMS.lrxT0){const s=Math.floor((Date.now()-LMS.lrxT0)/1000);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},1000);
 function lrHubView(){
  const cid=lmCur(),T=lrTopics(cid),B=flT().bp,col=C(cid).color,{all,tiers,act}=lrTiers(cid);
  const tried=all.filter(x=>B[x.id]),nh=Object.keys(lrHid()).filter(k=>lrIsHid(k)).length;
@@ -143,15 +152,15 @@ function lrHubView(){
  <p class="mute" style="margin:0 2px 12px">Each page is a topic, not a case. Write everything you know, reveal the checklist, tick what you had. ${lrM(cid)?lrM(cid).note+' ':''}The runs stay on the first tier that still has a page below ${Math.round(LR_OK*100)} %${lrM(cid)?': tier 1 first, then 2, 3, 4, and the bonus pages last':': topics asked in 4 of 4 papers first, then 3 of 4, 2 of 4, 1 of 4, and the bonus pages last'}. Inside a tier: new pages first, then the weakest. Mastered pages come back later for review. You can remove pages and open any topic yourself.</p>
  <div class="card"><div class="stats" style="margin-bottom:12px"><div class="stat"><b>${know} %</b><span>of the exam knowledge</span></div><div class="stat"><b>${tried.length}/${all.length}</b><span>pages tried</span></div><div class="stat"><b>${act?'Tier '+act:'All done'}</b><span>current focus</span></div></div>
  <div style="display:flex;gap:8px"><button class="btn" data-act="lrgo" data-c="${cid}" data-k="*one" style="flex:1">One per topic · ${nOne}</button><button class="btn tint" data-act="lrgo" data-c="${cid}" data-k="*weak" style="flex:1">Next 10${act?' · Tier '+act:''}</button></div></div>
- ${lrExCard(cid)}
  ${nh?`<p class="mute small" style="margin:10px 2px 0">${nh} removed · <a data-act="lrrestore" style="color:var(--accent);cursor:pointer">restore all</a></p>`:''}
  ${groups}${bg}</div>`}
-function vLm(){LMS.fr=(view==='lmfr');
+function vLm(){LMS.fr=(view==='lmfr')&&!lrxT(LMS.course);
  const R=FLS.run;if(R&&R.lm)return R.done?flEnd(R):flRun(R);
  if(LMS.quiz)return LMS.quiz.done?lmQuizEnd(LMS.quiz):lmQuizView(LMS.quiz);
- if(LMS.lr)return LMS.lrx?lrExView():LMS.lrt?lrTopicView(LMS.lrt):lrHubView();
- return `<div class="view">${navbar('Hub')}${title(lt('Final exam rush','Dernière minute'),lt('Only what comes back every year','Seulement ce qui revient chaque année'))}${lmMain()}</div>`}
-Object.assign(A,{lrxgo(el){const c=el.dataset.c||lmCur(),n=lrxNext(c);if(!n)return;LMS.lrx=n.id;render();window.scrollTo(0,0)},lrxlist(el){LMS.lrx='list';render();window.scrollTo(0,0)},lrxopen(el){LMS.lrx=el.dataset.id;render();window.scrollTo(0,0)},lrxback(){LMS.lrx=null;render();window.scrollTo(0,0)},lrxnext(el){const n=lrxNext(el.dataset.c||lmCur(),LMS.lrx);if(!n)return;LMS.lrx=n.id;render();window.scrollTo(0,0)},lrhub(el){LMS.course=el.dataset.c||LMS.course;LMS.lr=true;LMS.lrt=null;LMS.lrx=null;LMS.quiz=null;FLS.run=null;render();window.scrollTo(0,0)},
+ if(LMS.lrx)return lrExView();
+ if(LMS.lr)return LMS.lrt?lrTopicView(LMS.lrt):lrHubView();
+ return `<div class="view">${navbar('Hub')}${lrxT(lmCur())?title('Exam drills','Real exam-type problems, highest marks first'):title(lt('Final exam rush','Dernière minute'),lt('Only what comes back every year','Seulement ce qui revient chaque année'))}${lmMain()}</div>`}
+Object.assign(A,{lrxgo(el){const c=el.dataset.c||lmCur(),n=lrxNext(c);if(!n)return;LMS.lrx=n.id;LMS.lrxT0=Date.now();render();window.scrollTo(0,0)},lrxlist(el){LMS.lrx='list';LMS.lrxk=null;render();window.scrollTo(0,0)},lrxtype(el){LMS.lrx='list';LMS.lrxk=el.dataset.k;render();window.scrollTo(0,0)},lrxopen(el){LMS.lrx=el.dataset.id;LMS.lrxT0=Date.now();render();window.scrollTo(0,0)},lrxback(){LMS.lrx=null;LMS.lrxk=null;render();window.scrollTo(0,0)},lrxnext(el){const n=lrxNext(el.dataset.c||lmCur(),LMS.lrx);if(!n)return;LMS.lrx=n.id;LMS.lrxT0=Date.now();render();window.scrollTo(0,0)},lrhub(el){LMS.course=el.dataset.c||LMS.course;LMS.lr=true;LMS.lrt=null;LMS.lrx=null;LMS.quiz=null;FLS.run=null;render();window.scrollTo(0,0)},
  lrback(){LMS.lr=false;LMS.lrt=null;LMS.lrx=null;FLS.run=null;render();window.scrollTo(0,0)},
  lrgo(el){const cid=el.dataset.c,k=el.dataset.k;let items;
   if(k==='*one'){items=lrPlan(cid,12,true)}

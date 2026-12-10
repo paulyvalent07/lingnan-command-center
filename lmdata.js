@@ -80,7 +80,7 @@ LMQ["BUS2205:14"]=[
  ["Which statement about price fixing is correct?","It is an illegal conspiracy among competitors",["It is legal if the prices are published","It is the same thing as price lining","It is allowed inside a registered industry association"],"Price fixing is an illegal conspiracy. Price discrimination has its own limits."]];
 /* ================= BUS1103 Financial Accounting ================= */
 LM.BUS1103={date:"2026-12-11T09:30",when:"Fri 11 Dec · 09:30–12:30 · Jackie Chan Gymnasium",
- fmt:"3 hours, closed book, calculator allowed. 10 multiple-choice questions (10 marks) and 6 problems (90 marks). Chapters 7 to 12; Chapter 5 is excluded.",
+ fmt:"3 hours, closed book, calculator allowed. 10 multiple-choice questions (10 marks) and 6 problems (90 marks). Cumulative (Chapter 5 excluded). The past papers only ask Ch6-12 problems.",
  tip:"Show every step: marks go to the workings. Chapter 12 (cash flows) was a full 21-mark problem in the last paper, so do it end to end at least once, and check that your ending cash agrees with the balance sheet.",
  skip:"Chapters 1 to 4 and 6 were the midterm. Contingencies and stockholders' equity are under 'If you still have time'.",
  core:[
