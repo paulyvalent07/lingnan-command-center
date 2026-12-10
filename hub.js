@@ -69,8 +69,8 @@ function hubVer(){try{caches.keys().then(k=>{const v=k.filter(x=>/^lu-cc-v\d+$/.
 /* tell the person when a new version has been installed in the background */
 if('serviceWorker' in navigator){
  const had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||document.getElementById('updbar'))return;const b=document.createElement('div');b.id='updbar';b.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;background:var(--accent);color:#fff;border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)';b.innerHTML='<span>A new version of Daily is ready.</span><button style="background:#fff;color:#000;border-radius:10px;padding:6px 12px;font-weight:600" onclick="location.reload()">Reload</button>';document.body.appendChild(b)});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||document.getElementById('updbar'))return;window.__newv=true;const b=document.createElement('div');b.id='updbar';b.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;background:var(--accent);color:#fff;border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)';b.innerHTML='<span>A new version of Daily is ready.</span><button style="background:#fff;color:#000;border-radius:10px;padding:6px 12px;font-weight:600" onclick="location.reload()">Reload</button>';document.body.appendChild(b)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.__newv){location.reload();return}if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 }
 Object.assign(A,{
  hubmode(el){HUBMODE=el.dataset.k;try{localStorage.setItem('lu-hub-mode',HUBMODE)}catch(e){}render()},
