@@ -183,7 +183,7 @@ function bGrade(id,give){
  if(give&&st.ok)st.ok=false;
  st.chk=true;
  if(!st.ok){const cards=bCards(ex,st,id);if(cards.length)holdMissed(id,null,r.ctx,cards)}
- xrecord(id,st.ok);xrefresh(id);
+ const gg=st.g,pp=give?0:(Array.isArray(gg)?(gg.length?gg.filter(x=>x.ok).length/gg.length:0):(gg&&gg.total?gg.score/gg.total:(st.ok?1:0)));xrecord(id,st.ok,pp);xrefresh(id);
 }
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.bq){const st=bst(el.dataset.bq);st.v[el.dataset.bk]=el.value}});
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.bq){const st=bst(el.dataset.bq);st.v[el.dataset.bk]=el.value}});

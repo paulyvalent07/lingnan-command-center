@@ -1229,7 +1229,7 @@ function xrefresh(id){
  const r=QREG[id];if(!r)return;
  document.querySelectorAll('[data-qid="'+id+'"]').forEach(n=>{const t=document.createElement('div');t.innerHTML=r.b?bCard(r.ex,r.ctx):qCard(r.q,r.ctx);n.replaceWith(t.firstElementChild)});
 }
-function xrecord(id,ok){if(S.active){const a=S.active;a.xrm=a.xrm||{};a.xrm[id]=ok?1:0}S.exr=S.exr||{};S.exr[id]={ok:ok?1:0,ts:Date.now()};save()}
+function xrecord(id,ok,p){if(S.active){const a=S.active;a.xrm=a.xrm||{};a.xrm[id]=ok?1:0}S.exr=S.exr||{};S.exr[id]={ok:ok?1:0,ts:Date.now()};if(p!=null)S.exr[id].p=Math.round(p*100)/100;save()}
 document.addEventListener('input',e=>{
  const el=e.target,id=el.dataset&&el.dataset.xq;if(!id)return;
  const st=xstate(id);
