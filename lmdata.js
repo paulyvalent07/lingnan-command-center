@@ -157,7 +157,7 @@ LMQ["BUS2108:4"]=[
 /* ================= BUS2105 Microeconomics ================= */
 LM.BUS2105={date:"2026-12-16T09:30",when:"Wed 16 Dec · 09:30–11:30 · Jackie Chan Gymnasium",
  fmt:"2 hours, answer any 3 of 5 questions (calculator allowed). Mix of calculations, diagrams and explanations. Covers every chapter, balanced.",
- tip:"Draw every diagram: label the axes and the curves, mark the equilibrium and the area asked for. Prepare these four so you can pick them with confidence; you only need three questions.",
+ tip:"Draw every diagram: label the axes and the curves, mark the equilibrium and the area asked for. Prepare for the types that came back every year and you only need three questions.",
  skip:"Utility theory, indifference curves and monopolistic competition only show up as a part of a question. Everything else: let it go.",
  core:[
   {k:"BUS2105:12",why:"In 4 of 4 past papers: profit, shutdown, long run.",ask:{w:"A competitive firm faces price 5 and MC = 2 + 0.2Q. Find the profit-maximising output and profit, state the shutdown rule, draw the diagram, and explain the long-run outcome. (25-26 T1 Q2; 24-25 T2 Q1)",kw:"shutdown",

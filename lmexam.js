@@ -4,6 +4,8 @@
    Types are ranked by marks x likelihood. Bonds, notes and contingencies appeared in no visible paper: last. Ch1-4 (midterm only): removed. */
 window.LMT=Object.assign(window.LMT||{},{BUS1103:{
  src:'Built from 3 real papers: 2023-24 Summer (all 6 problems) and 2025-26 T1 and T2 (only the bank reconciliation and the cash flow statement are visible). Same shape every time: inventory, bank reconciliation, receivables, long-term assets, equity, cash flow. Target speed: 1.8 minutes per mark.',
+ mcq:{h:'Section I · 10 multiple-choice (10 marks)',t:'Quick MCQs · cash flow, inventory, assets, bonds',s:'1 mark each, about 15 minutes in the exam'},
+ foot:'Removed on purpose: Chapters 1-4 (midterm only) and every drill type that is not in a visible paper. Journal entries need no explanation in the exam, so none is asked here.',
  types:[
  {id:'cf',t:'Statement of cash flows',q:'Q6',marks:'20-21',like:'Every paper',why:'Biggest problem, certain to appear. Indirect method, gains and losses, T-account derivations, noncash disclosure.',ids:['lr-cf','p23-q6','lr-cf2','b12-d','b12-e','b12-c','b12-f']},
  {id:'inv',t:'Inventory and cost of goods sold',q:'Q1',marks:'17.5',like:'Very likely',why:'Perpetual FIFO and weighted average, merchandise entries with discounts and returns, lower of cost or NRV.',ids:['p23-q1a','p23-q1b','lr-inv','b7-fifo','b7-wac','b7-c','b7-lcnrv2','b7-e713','b7-e722']},
@@ -13,3 +15,62 @@ window.LMT=Object.assign(window.LMT||{},{BUS1103:{
  {id:'eq',t:'Stockholders’ equity',q:'Q5',marks:'15',like:'Very likely',why:'Stock dividends (small and large), splits, preferred dividends in arrears, treasury stock.',ids:['p23-q5a','p23-q5aje','p23-q5b','p23-q5c','lr-se','lr-pref','b11-d','b11-j','b11-n']},
  {id:'low',t:'Rarely asked: bonds and notes',q:'?',marks:'0-5',like:'Not in any visible paper',why:'Probably only an MCQ. Do these last, if there is time.',ids:['lr-bond','b10-d','b9-c']}
 ]}});
+
+/* BUS2105 Microeconomics · exam drills: 19 problems from the 4 real finals plus the chapter exercises.
+   Types ranked by marks x likelihood over 20 questions (666 marks). Format: 2 h, any 3 of 5 equal questions, calculator allowed. */
+window.LMT=Object.assign(window.LMT||{},{BUS2105:{
+ src:'Built from your 4 real finals (24-25 T1 and T2, 25-26 T1 and T2): 20 questions, 666 marks. You answer any 3 of 5 questions of about 33 marks, so about 36 minutes each. The longer problems are the real questions (or exam-style versions of them); the shorter ones are chapter exercises.',
+ foot:'Order = marks on offer × how often the type came back. Do a full round (one problem per type), then another. A problem counts as done at half the marks or more. Utility, externalities and welfare appear mostly inside the "do you agree" statements; the theory pages cover them.',
+ types:[
+ {id:'sd',t:'Supply, demand, elasticity, tax, subsidy, price controls',q:'Q1-5',marks:'~198',like:'Every paper (4 of 4)',why:'The largest block: equilibrium, shortage and surplus, elasticity, consumer and producer surplus, tax and subsidy incidence with deadweight loss, minimum wage.',ids:['me-sd5','me-sd4','me-sd1','me-sd3','me-sd6','me-sd2','mi4-a','mi3-c','mi6-a','mi6-b','mi5-a']},
+ {id:'pc',t:'Perfect competition and shutdown',q:'Q1-3',marks:'~132',like:'Every paper (4 of 4)',why:'MC and price, profit, shutdown price, long-run equilibrium, demand shift in the long run.',ids:['me-pc1','me-pc2','me-pc3','me-pc4','mi12-a','mi12-b','mi12-c','mi12-d','mi12-e','mi12-f']},
+ {id:'gt',t:'Oligopoly and game theory',q:'Q2-5',marks:'~113',like:'Every paper (4 of 4)',why:'Payoff matrix, dominant strategy, Nash equilibrium, cartel, repeated game, concepts.',ids:['me-gt2','me-gt1','me-gt3','mi15-b','mi15-c','mi15-d','mi15-e','mi15-f','mi15-g']},
+ {id:'mo',t:'Monopoly',q:'Q3-4',marks:'~70',like:'3 of 4 papers',why:'MR, MC and price, profit, deadweight loss, comparison with competition.',ids:['me-mo1','me-mo2','mi13-b','mi13-c','mi13-e','mi13-g']},
+ {id:'ag',t:'"Do you agree?" statements',q:'Q2 and Q4',marks:'~66',like:'2 of 4 papers',why:'Short true-or-false style arguments on utility, MU per dollar, externalities and welfare. Take a side, justify, show the other side.',ids:['me-ag1','me-ag2']},
+ {id:'mc',t:'Monopolistic competition',q:'Q',marks:'~48',like:'2 of 4 papers',why:'Differentiated product, zero profit in the long run, excess capacity, comparison with the other structures.',ids:['me-mcp1','mi14-c','mi14-d','mi14-f']},
+ {id:'co',t:'Cost tables',q:'Q1',marks:'~39',like:'2 of 4 papers',why:'AFC, AVC, ATC, MC, where ATC is at its minimum, the link with MC.',ids:['me-co1','mi11-b']}
+]}});
+/* Day-by-day programmes. go: topic = one Last-resort topic, tier = a run on that tier, drill = next exam problem, type = list of one drill type, text = no button. */
+window.LMPROG=Object.assign(window.LMPROG||{},{
+ BUS2108:{note:'Exam Mon 14 Dec, 14:00-16:00. Three essays in 2 hours (Section A 40 compulsory, one of two in B, one of two in C). The pages come from the topics that came back in the 5 past finals. 50 minutes of work, 10 off. Suggestion only.',days:[
+  {date:'2026-12-12',d:'Sat 12 Dec',note:'+ about 1 h Micro',b:[
+   {t:'Exam method: time, structure, command words',s:'about 1.2 minutes per mark; point, explain, case, so what',min:15,go:'topic',k:'mth'},
+   {t:'Trade policy: tariffs, dumping, local content, strategic trade',s:'tier 1 · in 5 of 5 papers',min:50,go:'topic',k:'tp'},
+   {t:'Market entry: selection, first mover, modes, JV and licensing',s:'tier 1 · in 5 of 5 papers',min:50,go:'topic',k:'em'},
+   {t:'Foreign direct investment: why, host and home, ranking projects',s:'tier 1 · in 5 of 5 papers',min:50,go:'topic',k:'fdi'},
+   {t:'Culture: Hofstede, cultural distance, cultural literacy',s:'tier 1 · in 4 of 5 papers',min:50,go:'topic',k:'cul'},
+   {t:'One timed answer on paper',s:'Take an "Asked" line from a tier 1 page, 36 minutes for 30 marks, then compare with the checklist',min:40}]},
+  {date:'2026-12-13',d:'Sun 13 Dec',note:'+ about 1.5 h Micro',b:[
+   {t:'Tier 1 second pass: weakest pages first',s:'the four big topics again, from blank',min:40,go:'tier',k:'1'},
+   {t:'Ethics, CSR and supply chain',s:'tier 2 · in 3 of 5 papers',min:35,go:'topic',k:'eth'},
+   {t:'Globalisation, technology, de-globalisation',s:'tier 2 · in 3 of 5 papers',min:35,go:'topic',k:'glo'},
+   {t:'Trade theory: comparative advantage table, Porter\'s diamond',s:'tier 2 · in 3 of 5 papers · redo the Ireland and Italy table by hand',min:35,go:'topic',k:'tt'},
+   {t:'Tier 3: property rights, foreign exchange, regional integration',s:'in 2 of 5 papers · PPP and forward contract calculations',min:35,go:'tier',k:'3'},
+   {t:'Section A under exam conditions',s:'One 40-mark question in 48 minutes on paper, then check it against the pages',min:50}]},
+  {date:'2026-12-14',d:'Mon 14 Dec · exam 14:00',note:'morning only',b:[
+   {t:'Tier 1 final sweep',s:'blank pages on the weakest topics, no new material',min:45,go:'tier',k:'1'},
+   {t:'Tier 2 final sweep',s:'',min:30,go:'tier',k:'2'},
+   {t:'Exam method, last read',s:'',min:10,go:'topic',k:'mth'},
+   {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read all questions, 3 minutes of planning per essay, answer every part, label (a), (b), (c)'}]}
+ ]},
+ BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30. You answer any 3 of 5 questions, so the types that came back every year come first. Each round = one problem per type, highest marks first (the "Next problem" button does that). Suggestion only.',days:[
+  {date:'2026-12-12',d:'Sat 12 Dec',note:'after GBE, about 1 h',b:[
+   {t:'Round 1: first problem',s:'supply, demand, taxes and subsidies (the biggest block)',min:50,go:'drill'}]},
+  {date:'2026-12-13',d:'Sun 13 Dec',note:'after GBE, about 1.5 h',b:[
+   {t:'Round 1: next two problems',s:'perfect competition, then game theory',min:100,go:'drill'}]},
+  {date:'2026-12-14',d:'Mon 14 Dec',note:'after the GBE exam, about 4 h',b:[
+   {t:'Round 1: monopoly, statements, monopolistic competition',s:'three problems',min:120,go:'drill'},
+   {t:'Theory pages, tier 1',s:'supply and demand, elasticity, taxes, perfect competition, game theory',min:40,go:'tier',k:'1'},
+   {t:'Costs',s:'one problem',min:40,go:'type',k:'co'}]},
+  {date:'2026-12-15',d:'Tue 15 Dec',note:'free day, about 6 h',b:[
+   {t:'Round 2: the first three types again',s:'a new problem each time, never the same one',min:150,go:'drill'},
+   {t:'Theory pages, tier 1 again',s:'blank pages, weakest first',min:40,go:'tier',k:'1'},
+   {t:'Round 2: monopoly, game theory, perfect competition',s:'two more problems on the types you scored lowest',min:100,go:'drill'},
+   {t:'Theory pages, tiers 2 and 3',s:'monopoly, costs, monopolistic competition, utility, externalities',min:40,go:'tier',k:'3'},
+   {t:'Stop at 22:00',s:'Sleep: the exam is at 09:30'}]},
+  {date:'2026-12-16',d:'Wed 16 Dec · exam 09:30',note:'early morning',b:[
+   {t:'Tier 1 theory sweep',s:'30 minutes, no new problems',min:30,go:'tier',k:'1'},
+   {t:'Formulas to re-read',s:'P = MC and shutdown at P below minimum AVC · MR = a − 2bQ · E by the midpoint · deadweight loss = half × base × height · tax: buyers and sellers share the wedge'},
+   {t:'In the exam',s:'Read all 5, choose the 3 you can start at once, draw every diagram, about 36 minutes each, leave 5 minutes at the end'}]}
+ ]}
+});
