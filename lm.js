@@ -47,7 +47,7 @@ function lmMain(){
  const more=(L.more||[]).filter(k=>typeof FLASH!=='undefined'&&FLASH[k]);
  const mm=more.length?`<div class="sh">${lt('If you still have time','S\'il te reste du temps')}</div><div class="grp">${more.map(k=>{const ch=lmCh(k);return `<button class="cell has-ico" data-act="flgo" data-c="${ch.c}" data-k="${k}"><span class="sq" style="--c:${C(ch.c).color}">${ic('doc')}</span><span class="t"><b>Ch ${ch.n} · ${esc(ch.d.t||flTitle(ch.c,ch.n))}</b><span>${lt('Review sheet','Fiche de révision')}</span></span>${ic('chev','chev')}</button>`}).join('')}</div>`:'';
  const lr=(typeof LMLAST!=='undefined'&&LMLAST[cid])?`<button class="btn" data-act="lrhub" data-c="${cid}" style="width:100%;margin:0 0 12px;background:var(--red,#d63a2f)">Last resort · blank pages on every major topic</button>`:'';
- return lang+chips+lr+info+lpCard(cid)+acts+`<div class="sh">${lt('The '+L.core.length+' chapters to master, in order','Les '+L.core.length+' chapitres à maîtriser, dans l\'ordre')}</div>`+list+mm+`<p class="mute small" style="margin:14px 2px 0">${esc(L.skip||lt('Everything else: let it go. Missing those points is the price of a safe pass.','Tout le reste : on lâche. Perdre ces points est le prix d\'une validation sans risque.'))}</p>`}
+ return lang+chips+lr+info+lpCard(cid)+acts+`<div class="sh">${lt('The '+L.core.length+' chapters to master, in order','Les '+L.core.length+' chapitres à maîtriser, dans l\'ordre')}</div>`+list+mm+`${lrRestoreLine()}<p class="mute small" style="margin:14px 2px 0">${esc(L.skip||lt('Everything else: let it go. Missing those points is the price of a safe pass.','Tout le reste : on lâche. Perdre ces points est le prix d\'une validation sans risque.'))}</p>`}
 /* ----- quiz ----- */
 function lmBuild(keys,per){
  const items=[];
@@ -114,7 +114,7 @@ function lrTopicView(tid){
 let _lrxIdx=null;
 function lrxFind(id){if(!_lrxIdx){_lrxIdx={};Object.keys(BUILD).forEach(k=>BUILD[k].forEach(ex=>{_lrxIdx[ex.id]={ex,ch:k.split(':')[1]}}))}return _lrxIdx[id]||null}
 const lrxT=cid=>(typeof LMT!=='undefined'&&LMT[cid])||null;
-function lrxList(cid){const T=lrxT(cid);if(!T)return [];const out=[];T.types.forEach((ty,ti)=>ty.ids.forEach(id=>{const f=lrxFind(id);if(f)out.push({id,ex:f.ex,ch:f.ch,ty,ti})}));return out}
+function lrxList(cid){const T=lrxT(cid);if(!T)return [];const out=[];T.types.forEach((ty,ti)=>ty.ids.forEach(id=>{const f=lrxFind(id);if(f&&!lrIsHid('X:'+id))out.push({id,ex:f.ex,ch:f.ch,ty,ti})}));return out}
 const lrxOk=id=>{const r=(S.exr||{})['b:'+id];return !!(r&&(r.ok||(r.p!=null&&r.p>=0.5)))},lrxTried=id=>!!(S.exr||{})['b:'+id];
 function lrxNext(cid,after){const L=lrxList(cid);if(!L.length)return null;const todo=L.filter(x=>!lrxOk(x.id)&&x.id!==after);
  if(todo.length){/* rounds: one problem per type in rank order, then again; a type skipped without success waits for the next turn */
@@ -122,6 +122,7 @@ function lrxNext(cid,after){const L=lrxList(cid);if(!L.length)return null;const 
   const t=tis.sort((p,q)=>key(p)-key(q)||p-q)[0];return todo.find(x=>x.ti===t&&!lrxTried(x.id))||todo.find(x=>x.ti===t)}
  return L.filter(x=>x.id!==after).sort((a,b)=>(((S.exr||{})['b:'+a.id]||{}).ts||0)-(((S.exr||{})['b:'+b.id]||{}).ts||0))[0]||L[0]}
 const lrxStat=(L,ty)=>{const it=L.filter(x=>x.ty===ty);return {n:it.length,d:it.filter(x=>lrxOk(x.id)).length,tr:it.filter(x=>lrxTried(x.id)).length}};
+const lrNH=()=>Object.keys(lrHid()).filter(k=>lrIsHid(k)).length,lrRestoreLine=()=>lrNH()?`<p class="mute small" style="margin:10px 2px 0">${lrNH()} removed · <a data-act="lrrestore" style="color:var(--accent);cursor:pointer">restore all</a></p>`:'';
 /* ---- day-by-day programme (LMPROG[cid]): a suggestion, never imposed ---- */
 const lpDone=(cid,b)=>{if(b.go==='topic'){const it=lrItems(cid,b.k);return it.length>0&&it.every(lrDone)}
  if(b.go==='tier'){const it=lrItems(cid).filter(x=>x.tier===+b.k);return it.length>0&&it.every(lrDone)}
@@ -143,8 +144,8 @@ function lxHub(cid){const T=lrxT(cid),L=lrxList(cid),col=C(cid).color,LD=lmD(cid
  const rows=T.types.map((ty,i)=>{const st=lrxStat(L,ty),cur=nx&&nx.ty===ty;return `<button class="cell has-ico" data-act="lrxtype" data-c="${cid}" data-k="${ty.id}" style="${nx&&nx.ti<i?'opacity:.7':''}"><span class="sq" style="--c:${col};font-weight:700">${i+1}</span><span class="t"><b>${esc(ty.t)}</b><span>${ty.q!=='?'?ty.q+' · ':''}${esc(ty.marks)} marks · ${esc(ty.like)} · ${st.d} of ${st.n} solved${cur?' · you are here':''}</span></span>${ic('chev','chev')}</button>`}).join('');
  const mcq=(T.mcq&&typeof lmQs==='function'&&lmD(cid).core&&lmD(cid).core.length)?`<div class="sh">${esc(T.mcq.h)}</div><div class="grp"><button class="cell has-ico" data-act="lmq" data-c="${cid}"><span class="sq" style="--c:${col}">?</span><span class="t"><b>${esc(T.mcq.t)}</b><span>${esc(T.mcq.s)}</span></span>${ic('chev','chev')}</button></div>`:'';
  const th=(typeof LMLAST!=='undefined'&&LMLAST[cid])?`<div class="sh">Theory</div><div class="grp"><button class="cell has-ico" data-act="lrhub" data-c="${cid}"><span class="sq" style="--c:${col}">T</span><span class="t"><b>Theory pages · blank pages on every topic</b><span>Explain-and-draw parts, most likely topics first</span></span>${ic('chev','chev')}</button></div>`:'';
- return info+lpCard(cid)+`<div class="sh">Problems by priority: marks first, then likelihood</div><div class="grp">${rows}</div>${mcq}${th}${T.foot?`<p class="mute small" style="margin:14px 2px 0">${esc(T.foot)}</p>`:''}`}
-function lrExView(){const cid=lmCur(),L=lrxList(cid),T=lrxT(cid),back=`<div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrxback">‹ Exam drills</button>${LMS.lrx!=='list'?'<button class="chip" data-act="lrxlist" data-c="'+cid+'">All problems</button>':''}</div>`;
+ return info+lpCard(cid)+`<div class="sh">Problems by priority: marks first, then likelihood</div><div class="grp">${rows}</div>${mcq}${th}${T.foot?`<p class="mute small" style="margin:14px 2px 0">${esc(T.foot)}</p>`:''}${lrRestoreLine()}`}
+function lrExView(){const cid=lmCur(),L=lrxList(cid),T=lrxT(cid),back=`<div class="chips" style="margin:0 0 12px"><button class="chip" data-act="lrxback">‹ Exam drills</button>${LMS.lrx!=='list'?'<button class="chip" data-act="lrxdel" data-c="'+cid+'">Remove</button>':''}${LMS.lrx!=='list'?'<button class="chip" data-act="lrxlist" data-c="'+cid+'">All problems</button>':''}</div>`;
  if(LMS.lrx==='list'){const only=LMS.lrxk,ts=T.types.filter(t=>!only||t.id===only);const G=ts.map(ty=>{const it=L.filter(x=>x.ty===ty),st=lrxStat(L,ty);return `<div class="sh">${esc(ty.t)} · ${st.d} of ${st.n} solved</div><div class="grp">${it.map(x=>`<button class="cell has-ico" data-act="lrxopen" data-id="${x.id}"><span class="t"><b>${esc(x.ex.title)}</b><span>${lrxOk(x.id)?(((S.exr||{})['b:'+x.id]||{}).ok?'Solved':'Done · over half the marks'):lrxTried(x.id)?'Tried, under half the marks':'Not tried'}${x.ex.min?' · target ~'+x.ex.min+' min':''}</span></span>${ic('chev','chev')}</button>`).join('')}</div>`}).join('');
   return `<div class="view">${navbar('Hub')}${title(only?ts[0].t:'All exam problems',only?ts[0].marks+' marks · '+ts[0].like:'Ranked by marks')}${back}${only?`<p class="mute small" style="margin:0 2px 8px">${esc(ts[0].why)}</p>`:''}${G}</div>`}
  const f=lrxFind(LMS.lrx);if(!f)return `<div class="view">${navbar('Hub')}${title('Exam drills','')}${back}<p class="mute">Problem not found.</p></div>`;
@@ -179,7 +180,8 @@ function vLm(){LMS.fr=(view==='lmfr')&&!lrxT(LMS.course);
  if(LMS.lrx)return lrExView();
  if(LMS.lr)return LMS.lrt?lrTopicView(LMS.lrt):lrHubView();
  return `<div class="view">${navbar('Hub')}${lrxT(lmCur())?title('Exam drills','Real exam-type problems, highest marks first'):title(lt('Final exam rush','Dernière minute'),lt('Only what comes back every year','Seulement ce qui revient chaque année'))}${lmMain()}</div>`}
-Object.assign(A,{lrpgo(el){const c=el.dataset.c,go=el.dataset.go,k=el.dataset.k;LMS.course=c;LMS.quiz=null;FLS.run=null;
+Object.assign(A,{lrxdel(el){const c=el.dataset.c||lmCur(),id=LMS.lrx,n=lrxNext(c,id);lrHid()['X:'+id]={h:true,ts:Date.now()};save();if(n&&n.id!==id){LMS.lrx=n.id;LMS.lrxT0=Date.now()}else LMS.lrx=null;render();window.scrollTo(0,0)},
+ lrpgo(el){const c=el.dataset.c,go=el.dataset.go,k=el.dataset.k;LMS.course=c;LMS.quiz=null;FLS.run=null;
   if(go==='drill'){A.lrxgo({dataset:{c}});return}
   if(go==='type'){LMS.lrx='list';LMS.lrxk=k;render();window.scrollTo(0,0);return}
   if(go==='tier'){A.lrgo({dataset:{c,k:'*t'+k}});return}

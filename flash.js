@@ -65,6 +65,7 @@ function flPool(course,chn){
    ch.d.k.forEach((x,i)=>items.push({id:ch.key+':'+i,c,n:ch.n,kind:'th',w:x[0],pts:x[1],ctx:t}))})});
  return items}
 function flPick(items,n){
+ if(typeof lrIsHid==='function')items=items.filter(x=>!lrIsHid(x.id));
  const B=flT().bp,day=today();
  const sc=it=>{const r=B[it.id];if(!r)return -1+Math.random()*.5;const age=(Date.now()-(r.ts||0))/864e5;return r.s*100+Math.min(age,30)*-1+Math.random()*8-(day===dkey(r.ts)?60:0)};
  return items.map(it=>({it,s:sc(it)})).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>Object.assign({},x.it,{got:{},open:false,txt:''}));
@@ -84,7 +85,7 @@ function flBp(){
 function flRun(R){
  const it=R.items[R.i],col=C(it.c).color,tot=it.pts.length,got=it.pts.filter((_,i)=>it.got[i]).length;
  const ph=it.kind==='kn'?'Write everything you know on this topic: definitions, lists, pros and cons, steps…':it.kind==='ch'?'Write every keyword, theory and formula you would think of for this chapter…':it.kind==='ask'?'Write the answer plan you would put on the exam page: theory, steps, links to the case…':'Write every point you must remember for this keyword…';
- const head=`<div class="wexh" style="margin-bottom:10px"><div><b>${R.i+1} / ${R.items.length}</b><span class="mute small"> · ${C(it.c).short}${it.n?' · Ch '+it.n:''}</span></div><span style="display:flex;gap:6px">${R.lm&&R.lm.lr!==undefined?'<button class="btn sm gray" data-act="lrdel">Remove</button>':''}<button class="btn sm gray" data-act="flquit">Stop</button></span></div>`;
+ const head=`<div class="wexh" style="margin-bottom:10px"><div><b>${R.i+1} / ${R.items.length}</b><span class="mute small"> · ${C(it.c).short}${it.n?' · Ch '+it.n:''}</span></div><span style="display:flex;gap:6px"><button class="btn sm gray" data-act="lrdel">Remove</button><button class="btn sm gray" data-act="flquit">Stop</button></span></div>`;
  const prompt=`<div class="card" style="border-left:5px solid ${col};margin-bottom:12px"><div class="eyebrow">${it.kind==='ch'?'Chapter':it.kind==='ask'?'Exam question':it.kind==='kn'?'Knowledge':'Keyword'}${it.ctx?' · '+esc(it.ctx):''}</div><h1 class="lt" style="margin:4px 0 0;font-size:${it.kind==='ask'||it.kind==='kn'?'20':'26'}px">${esc(it.w)}</h1></div>`;
  const ta=`<textarea class="pcta bpta" data-flta="1" rows="7" ${it.th?`style="height:${it.th}px"`:''} placeholder="${ph}">${esc(it.txt)}</textarea>`;
  if(!it.open)return `<div class="view">${navbar('Blank page')}${head}${prompt}${ta}<div style="margin-top:12px;display:flex;gap:8px"><button class="btn" data-act="flreveal" style="flex:1">Reveal the sheet</button></div></div>`;
