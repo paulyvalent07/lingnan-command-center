@@ -120,7 +120,7 @@ LMQ["BUS1103:10"]=[
 /* ================= BUS2108 Global Business Environment ================= */
 LM.BUS2108={date:"2026-12-14T14:00",when:"Mon 14 Dec · 14:00–16:00 · Jackie Chan Gymnasium",
  fmt:"2 hours, essays. Section A: compulsory question, 40 marks. Section B: one of two, 30 marks. Section C: one of two, 30 marks. Covers Ch1-10 and Ch13.",
- tip:"Always apply: name the theory or instrument, then tie it to the firm or country in the case. Aim for a clear structure: point, explanation, example from the case.",
+ tip:"Her briefing: Q1 compulsory (article about an EU country: new trade theory, trade policy, advice to companies). Then Q2 (FDI in a command economy, deglobalisation) or Q3 (Porter with your own example, comparative advantage calculation), and Q4 (one Hofstede dimension, universalism and relativism, CSR) or Q5 (ICAC corruption, law of one price). Always apply: name the theory, then tie it to the firm or country in the case.",
  skip:"The philosophical approaches to ethics (Ch5) and the detail of specific regional agreements (Ch9) are excluded.",
  core:[
   {k:"BUS2108:7",why:"In 5 of 5 past papers, and in the compulsory question in 4: tariffs, dumping, local content, strategic trade policy.",ask:{w:"Trump has raised tariffs on your factories' exports. Who pays the tariff first, why is moving production to the US hard, and what would you advise? (25-26 T1 Q1, and Pop Mart 25-26 T2 Q1a)",kw:"tariffs",

@@ -32,26 +32,27 @@ window.LMT=Object.assign(window.LMT||{},{BUS2105:{
 ]}});
 /* Day-by-day programmes. go: topic = one Last-resort topic, tier = a run on that tier, drill = next exam problem, type = list of one drill type, text = no button. */
 window.LMPROG=Object.assign(window.LMPROG||{},{
- BUS2108:{note:'Exam Mon 14 Dec, 14:00-16:00. Three essays in 2 hours (Section A 40 compulsory, one of two in B, one of two in C). The pages come from the topics that came back in the 5 past finals. 50 minutes of work, 10 off. Suggestion only.',days:[
+ BUS2108:{note:'Exam Mon 14 Dec, 14:00-16:00. Three questions in 2 hours: Q1 compulsory (40), then Q2 or Q3 (30), then Q4 or Q5 (30). Your professor announced every question, so the plan prepares Q1, Q3 and Q4 completely (always pickable), then Q2 and Q5 as backups. 50 minutes of work, 10 off. Suggestion only.',days:[
   {date:'2026-12-12',d:'Sat 12 Dec',note:'+ about 1 h Micro',b:[
+   {t:'Her briefing, question by question',s:'Q1 to Q5 exactly as she described them, and which to choose',min:30,go:'topic',k:'prof'},
    {t:'Exam method: time, structure, command words',s:'about 1.2 minutes per mark; point, explain, case, so what',min:15,go:'topic',k:'mth'},
-   {t:'Trade policy: tariffs, dumping, local content, strategic trade',s:'tier 1 · in 5 of 5 papers',min:50,go:'topic',k:'tp'},
-   {t:'Market entry: selection, first mover, modes, JV and licensing',s:'tier 1 · in 5 of 5 papers',min:50,go:'topic',k:'em'},
-   {t:'Foreign direct investment: why, host and home, ranking projects',s:'tier 1 · in 5 of 5 papers',min:50,go:'topic',k:'fdi'},
-   {t:'Culture: Hofstede, cultural distance, cultural literacy',s:'tier 1 · in 4 of 5 papers',min:50,go:'topic',k:'cul'},
-   {t:'One timed answer on paper',s:'Take an "Asked" line from a tier 1 page, 36 minutes for 30 marks, then compare with the checklist',min:40}]},
+   {t:'Q1: trade policy, tariffs, VER, balance of payments',s:'tier 1 · compulsory question on an EU country article',min:50,go:'topic',k:'tp'},
+   {t:'Q1 and Q3: trade theory, Porter with your own example, comparative advantage',s:'tier 1 · redo the Ireland and Italy table by hand',min:50,go:'topic',k:'tt'},
+   {t:'Q1B: entry modes, first mover, suppliers',s:'tier 1 · "other market entry modes" and 4 to 5 recommendations',min:40,go:'topic',k:'em'},
+   {t:'Q4A: Hofstede, one dimension in a factory',s:'tier 1 · she called it the easier question',min:45,go:'topic',k:'cul'}]},
   {date:'2026-12-13',d:'Sun 13 Dec',note:'+ about 1.5 h Micro',b:[
-   {t:'Tier 1 second pass: weakest pages first',s:'the four big topics again, from blank',min:40,go:'tier',k:'1'},
-   {t:'Ethics, CSR and supply chain',s:'tier 2 · in 3 of 5 papers',min:35,go:'topic',k:'eth'},
-   {t:'Globalisation, technology, de-globalisation',s:'tier 2 · in 3 of 5 papers',min:35,go:'topic',k:'glo'},
-   {t:'Trade theory: comparative advantage table, Porter\'s diamond',s:'tier 2 · in 3 of 5 papers · redo the Ireland and Italy table by hand',min:35,go:'topic',k:'tt'},
-   {t:'Tier 3: property rights, foreign exchange, regional integration',s:'in 2 of 5 papers · PPP and forward contract calculations',min:35,go:'tier',k:'3'},
-   {t:'Section A under exam conditions',s:'One 40-mark question in 48 minutes on paper, then check it against the pages',min:50}]},
+   {t:'Q4B: universalism and relativism, codes of ethics, CSR',s:'tier 1 · plus the supply-chain and human-rights pages',min:45,go:'topic',k:'eth'},
+   {t:'Tier 1 second pass: weakest pages first',s:'Q1, Q3 and Q4 again, from blank',min:45,go:'tier',k:'1'},
+   {t:'Backup Q2: command economy FDI and deglobalisation',s:'tier 2 · political economy and globalisation pages',min:40,go:'topic',k:'pol'},
+   {t:'Backup Q2B: deglobalisation from Trump\'s position',s:'tier 2',min:30,go:'topic',k:'glo'},
+   {t:'Backup Q5B: law of one price, PPP, forward contracts',s:'tier 2 · foreign exchange pages',min:35,go:'topic',k:'fx'},
+   {t:'FDI',s:'tier 2 · why FDI, host and home, ranking projects (in all 5 past papers)',min:35,go:'topic',k:'fdi'},
+   {t:'Q1 under exam conditions',s:'One 40-mark answer in 48 minutes on paper (an article on an EU industry, your own example), then check it against the Q1 pages',min:50}]},
   {date:'2026-12-14',d:'Mon 14 Dec · exam 14:00',note:'morning only',b:[
    {t:'Tier 1 final sweep',s:'blank pages on the weakest topics, no new material',min:45,go:'tier',k:'1'},
-   {t:'Tier 2 final sweep',s:'',min:30,go:'tier',k:'2'},
-   {t:'Exam method, last read',s:'',min:10,go:'topic',k:'mth'},
-   {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read all questions, 3 minutes of planning per essay, answer every part, label (a), (b), (c)'}]}
+   {t:'Her briefing, last read',s:'',min:15,go:'topic',k:'prof'},
+   {t:'Tier 2 quick pass',s:'only if you have time',min:30,go:'tier',k:'2'},
+   {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read every line of the questions, choose Q3 or Q2 and Q4 or Q5, 3 minutes of planning per question, answer every part (A and B), label (a), (b), (c)'}]}
  ]},
  BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30. You answer any 3 of 5 questions, so the types that came back every year come first. Each round = one problem per type, highest marks first (the "Next problem" button does that). Suggestion only.',days:[
   {date:'2026-12-12',d:'Sat 12 Dec',note:'after GBE, about 1 h',b:[

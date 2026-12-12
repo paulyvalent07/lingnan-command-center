@@ -1,10 +1,10 @@
 /* BUS2108 Global Business Environment · Last resort: blank pages on every topic that came back in the 5 past finals
    (2024-25 T1, T2, T3 and 2025-26 T1, T2). Paper shape: 2 hours, Section A compulsory (40), one of two in B (30), one of two in C (30).
-   tier 1 = in 4 or 5 of the 5 papers, 2 = 3 of 5, 3 = 2 of 5. mk = marks on offer for the topic across the 5 papers (they add up to 800).
+   tier 1 = Q1, Q3 and Q4 of your professor's briefing plus the past-paper favourites, 2 = backups (Q2, Q5, FDI), 3 = rare. mk = revision weight (past-paper marks, then raised for what she announced).
    Chapters 5 (philosophical approaches to ethics) and 9 (details of specific agreements) are excluded by the course, Chapter 11 is not examined. */
 window.LMLASTM=window.LMLASTM||{};
-LMLASTM.BUS2108={tiers:{1:"In 4 or 5 of the 5 papers",2:"In 3 of the 5 papers",3:"In 2 of the 5 papers",4:"In 1 of the 5 papers",5:"Bonus · textbook points outside your notes, last"},unit:"of the marks on offer",
- note:"Built from the 5 past finals. You write 3 essays (40 + 30 + 30) and choose one of two in sections B and C, so tier 1 gives you a safe Section A and a safe pick in B or C."};
+LMLASTM.BUS2108={tiers:{1:"Announced by your professor and in the past papers · Q1, Q3, Q4 first",2:"Backups: Q2, Q5 and FDI",3:"Rare",4:"In 1 of the 5 papers",5:"Bonus · textbook points outside your notes, last"},unit:"of the revision weight",
+ note:"Built from your professor's oral briefing and the 5 past finals. Section A (Q1) is compulsory, then you pick Q2 or Q3 and Q4 or Q5. Tier 1 covers Q1, Q3 and Q4 completely, so you can always pick those; tier 2 covers Q2 and Q5 as backups."};
 LMLAST.BUS2108=[
 {id:"mth",t:"How to write the answer",n:0,tier:1,mk:0,why:"Applies to every question · applied why/how/explain questions",q:[
  {w:"Time and structure for 3 essays in 2 hours",ctx:"Method",pts:[
@@ -32,7 +32,85 @@ LMLAST.BUS2108=[
   "What advice would you give: options, trade-offs, recommendation",
   "Provide your own numerical example: invent clean numbers and show every step"]}]},
 
-{id:"tp",t:"Trade policy: tariffs, dumping, local content, strategic trade",n:7,tier:1,mk:105,why:"5 of 5 papers · section A compulsory in 4 · tariffs, antidumping, local content, strategic trade policy",q:[
+{id:"prof",t:"Your professor's briefing: Q1 to Q5",n:0,tier:1,mk:0,why:"What she said in class about this year's paper · Section A compulsory, then Q2 or Q3, then Q4 or Q5",q:[
+ {w:"Exam structure and what to choose",ctx:"Her briefing + official arrangement",pts:[
+  "Official arrangement: 2 hours, 3 questions: Section A (Q1) compulsory, 40 marks; one of Q2 or Q3 (30); one of Q4 or Q5 (30)",
+  "Every question has a part A and a part B: answer both parts",
+  "Chapters 5 and 9 are not covered. Chapter 11 is not covered either",
+  "Questions are long with many sub-questions: read every line, the questions are not in the order she gave in class",
+  "She wants analysis and application to examples, not recitation of the course",
+  "Her hints: Q4A (Hofstede) is relatively easy; Q3B is only a very simple calculation; Q3A (Porter) needs all six elements and your own example",
+  "Safe plan: Q1, then Q3 (Porter and comparative advantage) or Q2, then Q4 (Hofstede and ethics). Keep Q2 and Q5 as backups"]},
+ {w:"Q1A and Q1B (compulsory, 40 marks): the newspaper article about an EU country",ctx:"Her briefing",pts:[
+  "The question is built on a newspaper article about a country in the EU",
+  "Q1A: basic ideas about the EU; identify the product and the industry in the article",
+  "Q1A: apply new trade theory (economies of scale, first-mover advantage) and competitive advantage and natural factor endowment",
+  "Q1A: government intervention: how governments affect firms in the global business environment (trade policy instruments)",
+  "Q1B: you are a business person in the same industry: which trade policies and theories apply (she named a voluntary one: voluntary export restraint)",
+  "Q1B: pros and cons for manufacturers in this industry; exports, imports and the balance of payments",
+  "Q1B: advice on where to source suppliers and which other market entry modes to consider",
+  "Q1B: give at least four to five recommendations, each with a reason"]},
+ {w:"EU basics for Q1A (check against your notes)",ctx:"Her briefing · Ch 9 details excluded",pts:[
+  "The EU is a political and economic union of European countries (27 members)",
+  "Single market: free movement of goods, services, capital and people between members",
+  "Customs union: no tariffs inside, a common external tariff and a common trade policy toward outsiders",
+  "Euro: a common currency shared by a group of members (the eurozone)",
+  "Common rules on competition, product standards and state aid",
+  "Effects on firms: a large market with scale economies, easier supply chains inside, trade barriers for outsiders (trade creation and diversion)",
+  "Apply it to the country in the article: its place in the EU, which tariffs and rules its exporters face"]},
+ {w:"Q2A: FDI in a command economy (totalitarian state)",ctx:"Her briefing · Q2",pts:[
+  "Command form of political economy means totalitarianism; her example was North Korea",
+  "Question: your firm wants to do FDI there, what difficulties would it face? Three aspects",
+  "1 High-level political system: total control by the state, no independent courts, no property rights, risk of expropriation",
+  "2 Centralisation: the government controls everything: supply chain, logistics, transportation and even the quantities produced",
+  "3 Monetary system: fully controlled, the currency is not freely convertible and the exchange rate is set by the state, so profits cannot be sent home",
+  "Add: forced local partner, control of prices and wages, corruption, sanctions and reputation risk",
+  "Conclude: the risks are far higher than the benefits, so choose another market or a low-commitment mode"]},
+ {w:"Q2B: deglobalisation, from Donald Trump's position",ctx:"Her briefing · Q2",pts:[
+  "She calls it the same as deglobalisation (the notes wrote slow polarization, probably slowbalisation)",
+  "The question: evaluate the disadvantages of globalisation, which are the advantages of deglobalisation",
+  "Her tip: put yourself in Donald Trump's position",
+  "Use course concepts: GDP (C + I + G + exports − imports: a trade deficit reduces GDP) and purchasing power",
+  "Reasons: protect domestic jobs and industry, bring factories back, cut the trade deficit",
+  "Reasons: do not rely on foreign supply chains, national security, tense relations between countries",
+  "Give a conclusion: the gains for some groups, the losses (prices, growth, retaliation) for others"]},
+ {w:"Q3A: Porter's diamond with your own example",ctx:"Her briefing · Q3",pts:[
+  "The question highlights one element, but use all six together",
+  "Six: demand conditions; firm strategy, structure and rivalry; factor conditions; related and supporting industries; government policy; chance",
+  "Do not reuse her own example (Northern Lights, Canada): that is memory, not application",
+  "Choose your own industry. She suggested South Korean plastic surgery tourism",
+  "For each element give one concrete fact from your example, then say how they reinforce each other",
+  "Finish with what it means for a firm from that country or for a foreign entrant"]},
+ {w:"Q3B: comparative advantage with a short calculation",ctx:"Her briefing · Q3",pts:[
+  "The question gives a case with figures: do a very simple calculation",
+  "Compute each country's opportunity cost of each good",
+  "The country with the lower opportunity cost has the comparative advantage in that good",
+  "Specialise, trade, and show a before and after table",
+  "Say who gains and why trade is positive-sum (mercantilism is zero-sum)",
+  "Practise with the textbook examples (the Ireland and Italy table on the trade theory page)"]},
+ {w:"Q4A: one Hofstede dimension in a factory you set up",ctx:"Her briefing · Q4 · called relatively easier",pts:[
+  "The question names one dimension (she would not say which)",
+  "You are a business person: how does it affect your company's policies, management or procedures?",
+  "Her image: you set up a factory, so how do you run it under the influence of this dimension?",
+  "Structure: define the dimension, high against low, then policies: decision-making, communication, supervision, rewards, HR",
+  "End with the risks of stereotypes and what you would adapt first"]},
+ {w:"Q4B: universalism and relativism, codes of ethics, CSR",ctx:"Her briefing · Q4",pts:[
+  "The focus is ethical duties",
+  "Explain both theories with examples",
+  "Add codes of ethics and CSR (corporate social responsibility)",
+  "Conclude with what a multinational should do when local and home standards differ"]},
+ {w:"Q5A: the ICAC talk: three areas of harm from corruption",ctx:"Her briefing · Q5",pts:[
+  "It tests whether you attended the ICAC talk (Hong Kong's Independent Commission Against Corruption)",
+  "Explain three areas of harm: which stakeholder groups, which economic systems and which legal systems may be harmed",
+  "The focus is multinational corporations: think as an international company or brand",
+  "Link to the course: corruption raises costs, distorts competition and discourages FDI",
+  "Give an example of a bribery law (US FCPA) and the risk for the firm's reputation"]},
+ {w:"Q5B: the law of one price, exchange rate and arbitrage",ctx:"Her briefing · Q5",pts:[
+  "Link the exchange rate and arbitrage to explain the law of one price",
+  "She personally thinks the law is not feasible in practice: say why",
+  "See the foreign exchange topic for the full explanation"]}]},
+
+{id:"tp",t:"Trade policy: tariffs, dumping, local content, strategic trade",n:7,tier:1,mk:120,why:"5 of 5 papers · section A compulsory in 4 · tariffs, antidumping, local content, strategic trade policy",q:[
  {w:"The six instruments of trade policy",ctx:"Asked 5 of 5",pts:[
   "Tariff: a tax on imports. Specific = fixed amount per unit. Ad valorem = a percentage of the value",
   "Subsidy: a government payment to a domestic producer so it competes with imports or exports more",
@@ -159,7 +237,7 @@ LMLAST.BUS2108=[
   "Choose acquisition for speed, and greenfield when you need your own culture or the right target does not exist",
   "Both are wholly owned subsidiaries"]}]},
 
-{id:"fdi",t:"Foreign direct investment",n:8,tier:1,mk:120,why:"5 of 5 papers · why FDI, host and home benefits and costs, policy, ranking projects",q:[
+{id:"fdi",t:"Foreign direct investment",n:8,tier:2,mk:70,why:"5 of 5 papers · why FDI, host and home benefits and costs, policy, ranking projects",q:[
  {w:"What FDI is and why firms choose it over exporting and licensing",ctx:"Asked 24-25 T3 Q4a (20 marks)",pts:[
   "FDI: investing to establish or control operations abroad, with management control (a 10% interest is counted as FDI). Greenfield or acquisition",
   "Against exporting: transport costs, tariffs and other barriers, and a local presence serves customers better",
@@ -267,9 +345,17 @@ LMLAST.BUS2108=[
   "Norms split into folkways (etiquette) and mores (core rules)",
   "Determinants: social structure, religion, language, education, political and economic philosophy",
   "Culture is learned, not genetic, and it changes over time",
-  "Why it matters: marketing, negotiation, management and leadership"]}]},
+  "Why it matters: marketing, negotiation, management and leadership"]},
+ {w:"Running a factory under one Hofstede dimension (Q4A)",ctx:"Her briefing",pts:[
+  "Power distance: high means top-down decisions, formal titles, clear supervision; low means consultation and empowered workers",
+  "Individualism: individual pay, targets and promotion; collectivism: team bonuses, group loyalty, hiring by recommendation",
+  "Uncertainty avoidance: high means detailed rules, written procedures, job security, slow change; low means flexibility and risk-taking",
+  "Masculinity: competition, performance pay, clear career ladder; femininity: cooperation, work-life balance, quality of life",
+  "Long-term orientation: training, savings and investment in the future; short-term: quick results, respect for tradition",
+  "Indulgence: leisure, breaks and perks matter; restraint: strict norms, discipline",
+  "Structure: define, say what it means for the plant, give two or three policies (decision-making, rewards, HR), then the limits"]}]},
 
-{id:"eth",t:"Ethics, CSR and supply chain",n:5,tier:2,mk:75,why:"3 of 5 papers · ethical dilemmas abroad, human rights, pollution, supplier behaviour",q:[
+{id:"eth",t:"Ethics, CSR and supply chain",n:5,tier:1,mk:100,why:"3 of 5 papers · ethical dilemmas abroad, human rights, pollution, supplier behaviour",q:[
  {w:"Why ethical dilemmas are more common and harder to solve in international business",ctx:"Asked 24-25 T1 Q2a, 25-26 T2 Q3a",pts:[
   "Countries differ in laws, culture, economic development and political systems, so what is acceptable differs",
   "Weak or different local laws and enforcement leave no clear rule",
@@ -318,7 +404,30 @@ LMLAST.BUS2108=[
   "Human rights: freedom of association, speech and movement",
   "Environmental pollution: the tragedy of the commons, a shared resource used up with no one paying",
   "Corruption: bribes to public officials or private side payments. US law bans bribing foreign officials",
-  "Sourcing terms: outsourcing, offshoring, nearshoring, insourcing"]}]},
+  "Sourcing terms: outsourcing, offshoring, nearshoring, insourcing"]},
+ {w:"Universalism and relativism (Q4B)",ctx:"Her briefing",pts:[
+  "Cultural or ethical relativism: right and wrong depend on the local culture, so when in Rome do as the Romans do",
+  "Relativism criticism: it allows practices that harm people (child labour, bribery) and gives no way to judge",
+  "Universalism: some moral principles apply to everyone in every culture, such as basic human rights",
+  "Universalism criticism: it can impose one culture's values on others",
+  "In practice: a multinational sets a firm-wide minimum (code of conduct) and adapts the details to local culture",
+  "Example: a firm refuses child labour everywhere (universal) but adapts working hours and holidays to local custom",
+  "Say which you favour and why"]},
+ {w:"Codes of ethics and CSR in a multinational (Q4B)",ctx:"Her briefing",pts:[
+  "A code of ethics: written rules on conduct, applied to employees and often to suppliers",
+  "To work it needs leadership example, training, reporting channels and consequences",
+  "CSR: the firm is accountable to all stakeholders, not only shareholders",
+  "CSR links: sustainability, fair labour, anti-corruption, community",
+  "Benefits: reputation, trust, fewer scandals; costs: money and slower decisions",
+  "A code on paper without enforcement is just public relations"]},
+ {w:"Corruption and its harm to multinationals (Q5A: the ICAC talk)",ctx:"Her briefing",pts:[
+  "Corruption: abuse of public or private power for private gain (bribes, favours, facilitation payments)",
+  "Stakeholders harmed: honest competitors, employees pushed to break rules, customers paying more, shareholders, the local community and government",
+  "Economic systems harmed: markets stop rewarding the best firm, costs and uncertainty rise, FDI and growth fall",
+  "Legal systems harmed: contracts and property rights are not enforced, courts lose trust, the rule of law is weakened",
+  "For the multinational: bribery law exposure at home (US Foreign Corrupt Practices Act, UK Bribery Act), fines, reputation damage",
+  "Hong Kong example: the ICAC and the Prevention of Bribery Ordinance, strong enforcement is part of the city's business appeal",
+  "Protection: code of conduct, due diligence on agents, training, whistleblowing line"]}]},
 
 {id:"glo",t:"Globalisation, technology and de-globalisation",n:1,tier:2,mk:80,why:"3 of 5 papers · technology as a driver, benefits and drawbacks, de-globalisation",q:[
  {w:"Globalisation: definition, two facets, two drivers",ctx:"Asked 24-25 T2 Q5a (10 marks)",pts:[
@@ -356,7 +465,7 @@ LMLAST.BUS2108=[
   "Consequence: re-shoring, nearshoring and friend-shoring, regional blocs",
   "Consequence: developing exporters lose jobs, trade wars through retaliation, and fewer gains from competition and innovation"]}]},
 
-{id:"tt",t:"Trade theory, new trade theory and Porter's diamond",n:6,tier:2,mk:65,why:"3 of 5 papers · comparative advantage numerical question, Porter's diamond, first mover",q:[
+{id:"tt",t:"Trade theory, new trade theory and Porter's diamond",n:6,tier:1,mk:110,why:"3 of 5 papers · comparative advantage numerical question, Porter's diamond, first mover",q:[
  {w:"Mercantilism, absolute advantage, comparative advantage",ctx:"Asked 24-25 T2 Q3 (30 marks)",pts:[
   "Mercantilism: build a trade surplus, exports good and imports bad: trade as a zero-sum game",
   "Absolute advantage (Smith): a country makes a good more efficiently than any other, so specialise and trade",
@@ -393,9 +502,17 @@ LMLAST.BUS2108=[
   "Gains: more output, lower prices, more variety, faster growth (compare China before and after opening)",
   "Costs: job losses in protected sectors, adjustment pain, dependence on imports",
   "Free trade is rarely complete: governments still intervene",
-  "No theory is perfect: each has assumptions that fail in real life"]}]},
+  "No theory is perfect: each has assumptions that fail in real life"]},
+ {w:"Porter's diamond applied: a worked example (South Korean plastic surgery tourism)",ctx:"Her suggestion for Q3A · adapt it",pts:[
+  "Factor conditions: highly trained surgeons, modern clinics and hospitals clustered in Gangnam, strong digital and transport infrastructure",
+  "Demand conditions: very demanding home customers with high beauty standards push clinics to innovate",
+  "Related and supporting industries: cosmetics, K-beauty, medical tourism agencies, hotels, interpreters, airlines",
+  "Firm strategy, structure and rivalry: hundreds of clinics in the same area compete on results and price",
+  "Government policy: medical tourism promotion, visas and tourism agencies, accreditation of hospitals",
+  "Chance: the global rise of K-pop and Korean dramas (Hallyu) raised demand abroad; COVID closed the borders",
+  "Link: the attributes reinforce each other, so a country wins where the whole diamond is strong"]}]},
 
-{id:"pol",t:"Political economy and property rights",n:2,tier:3,mk:30,why:"2 of 5 papers · property rights, legal systems and foreign investors",q:[
+{id:"pol",t:"Political economy and property rights",n:2,tier:2,mk:60,why:"2 of 5 papers · property rights, legal systems and foreign investors",q:[
  {w:"Property rights: why they matter for growth and for foreign investors",ctx:"Asked 24-25 T1 Q1c (15 marks), 25-26 T1 Q2b (15 marks)",pts:[
   "Property rights: the legal rights over a resource and the income from it",
   "Strong rights give an incentive to invest, innovate and save because the return is secure",
@@ -417,9 +534,17 @@ LMLAST.BUS2108=[
   "Legal systems: common law (precedent, long contracts), civil law (codified), theocratic law",
   "Contract law, product safety, product liability and intellectual property protection",
   "Corruption lowers FDI, trade and growth",
-  "Companies prefer free-market systems with strong property rights, but those markets are also very competitive"]}]},
+  "Companies prefer free-market systems with strong property rights, but those markets are also very competitive"]},
+ {w:"Command economy and totalitarianism: difficulties for FDI (Q2A)",ctx:"Her briefing",pts:[
+  "Command economy: the state owns resources and decides what is produced and at what price",
+  "Totalitarianism: one party or leader controls political, economic and social life; no free press or independent courts",
+  "Difficulty 1: political system: total state control, no property rights, risk of seizure",
+  "Difficulty 2: centralisation: the state controls the supply chain, logistics, transport and quantities",
+  "Difficulty 3: monetary system: currency not convertible, state-set exchange rate, profits locked in",
+  "Further: forced partners, price and wage control, corruption, sanctions, reputation, lack of information",
+  "Compare with a free market economy: private property, prices from supply and demand, rule of law"]}]},
 
-{id:"fx",t:"Foreign exchange: inflation, PPP, hedging",n:10,tier:3,mk:60,why:"2 of 5 papers · one numerical question: PPP or a forward contract",q:[
+{id:"fx",t:"Foreign exchange: inflation, PPP, hedging",n:10,tier:2,mk:60,why:"2 of 5 papers · one numerical question: PPP or a forward contract",q:[
  {w:"Inflation and the exchange rate",ctx:"Asked 24-25 T1 Q3a (10 marks)",pts:[
   "A country with higher inflation than its partners should see its currency depreciate",
   "Reason: purchasing power parity: the same basket should cost the same everywhere after conversion",
@@ -453,9 +578,17 @@ LMLAST.BUS2108=[
   "Transaction risk: the rate moves between agreeing a deal and settling it",
   "Translation risk: foreign profits converted to the home currency in the accounts change in value",
   "Economic risk: a currency move changes demand and competitiveness over the long run",
-  "Tools: forward contracts, lead and lag payments, matching currencies of costs and revenues"]}]},
+  "Tools: forward contracts, lead and lag payments, matching currencies of costs and revenues"]},
+ {w:"The law of one price and arbitrage (Q5B)",ctx:"Her briefing",pts:[
+  "Law of one price: in competitive markets with no transport costs or trade barriers, an identical good sells for the same price everywhere when prices are in one currency",
+  "Arbitrage: buy where it is cheap and sell where it is dear for a risk-free profit",
+  "Arbitrage raises the price in the cheap market and lowers it in the dear one, until the prices are equal",
+  "Link to the exchange rate: price at home = foreign price × exchange rate, so the exchange rate adjusts when the prices differ (the basis of PPP)",
+  "Example: a Big Mac or an iPhone priced differently across countries",
+  "Why it often fails (her view): transport costs, tariffs and taxes, non-traded goods, differences in quality and brand, price discrimination, slow information",
+  "Conclusion: it holds only roughly and in the long run for easily traded standard goods"]}]},
 
-{id:"rei",t:"Regional economic integration",n:9,tier:3,mk:40,why:"2 of 5 papers · rationale, impediments, opportunities and threats",q:[
+{id:"rei",t:"Regional economic integration",n:9,tier:3,mk:20,why:"2 of 5 papers · rationale, impediments, opportunities and threats",q:[
  {w:"Levels of integration",ctx:"Core · Asked 24-25 T3 Q5",pts:[
   "Free trade area: no tariffs between members, each sets its own external tariffs",
   "Customs union: free trade area plus a common external tariff",
