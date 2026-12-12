@@ -46,8 +46,10 @@ function lmMain(){
  const list=L.core.map((it,i)=>lmCard(it,i+1,!!LMS.open[it.k])).join('');
  const more=(L.more||[]).filter(k=>typeof FLASH!=='undefined'&&FLASH[k]);
  const mm=more.length?`<div class="sh">${lt('If you still have time','S\'il te reste du temps')}</div><div class="grp">${more.map(k=>{const ch=lmCh(k);return `<button class="cell has-ico" data-act="flgo" data-c="${ch.c}" data-k="${k}"><span class="sq" style="--c:${C(ch.c).color}">${ic('doc')}</span><span class="t"><b>Ch ${ch.n} · ${esc(ch.d.t||flTitle(ch.c,ch.n))}</b><span>${lt('Review sheet','Fiche de révision')}</span></span>${ic('chev','chev')}</button>`}).join('')}</div>`:'';
- const lr=(typeof LMLAST!=='undefined'&&LMLAST[cid])?`<button class="btn" data-act="lrhub" data-c="${cid}" style="width:100%;margin:0 0 12px;background:var(--red,#d63a2f)">Last resort · blank pages on every major topic</button>`:'';
- return lang+chips+lr+info+lpCard(cid)+acts+`<div class="sh">${lt('The '+L.core.length+' chapters to master, in order','Les '+L.core.length+' chapitres à maîtriser, dans l\'ordre')}</div>`+list+mm+`${lrRestoreLine()}<p class="mute small" style="margin:14px 2px 0">${esc(L.skip||lt('Everything else: let it go. Missing those points is the price of a safe pass.','Tout le reste : on lâche. Perdre ces points est le prix d\'une validation sans risque.'))}</p>`}
+ const central=!!(lrM(cid)&&lrM(cid).central);
+ const lr=(typeof LMLAST!=='undefined'&&LMLAST[cid])?`<button class="btn" data-act="lrhub" data-c="${cid}" style="width:100%;margin:0 0 12px;background:${central?'var(--accent,#4f46e5)':'var(--red,#d63a2f)'}">${central?'Blank pages · your exam, question by question':'Last resort · blank pages on every major topic'}</button>`:'';
+ const acts2=central?`<div class="lmgo"><button class="btn tint" data-act="lmq" data-c="${cid}">${lt('Quiz · core chapters','Quiz · chapitres clés')}</button></div>`:acts;
+ return lang+chips+lr+info+lpCard(cid)+acts2+(central?'':`<div class="sh">${lt('The '+L.core.length+' chapters to master, in order','Les '+L.core.length+' chapitres à maîtriser, dans l\'ordre')}</div>`+list)+mm+`${lrRestoreLine()}<p class="mute small" style="margin:14px 2px 0">${esc(L.skip||lt('Everything else: let it go. Missing those points is the price of a safe pass.','Tout le reste : on lâche. Perdre ces points est le prix d\'une validation sans risque.'))}</p>`}
 /* ----- quiz ----- */
 function lmBuild(keys,per){
  const items=[];
@@ -84,7 +86,7 @@ const lrTopics=cid=>(typeof LMLAST!=='undefined'&&LMLAST[cid])||[];
 const lrHid=()=>{const m=lmT();m.hid=m.hid||{};return m.hid};
 const lrIsHid=id=>{const h=lrHid()[id];return !!(h&&h.h)};
 const lrM=cid=>(typeof LMLASTM!=='undefined'&&LMLASTM[cid])||null,lrTL=(cid,n)=>(lrM(cid)&&lrM(cid).tiers[n])||LR_TIER[n],lrUnit=cid=>lrM(cid)?lrM(cid).unit:'of past marks';
-function lrItems(cid,tid,all){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>{const id='LR:'+t.id+':'+i;if(!all&&lrIsHid(id))return;out.push({id,c:cid,n:t.n,kind:'kn',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx,tid:t.id,tier:q.b?5:(t.tier||3),mk:t.mk||0,bonus:!!q.b})})});return out}
+function lrItems(cid,tid,all){const out=[];lrTopics(cid).forEach(t=>{if(tid&&t.id!==tid)return;t.q.forEach((q,i)=>{const id=q.id||'LR:'+t.id+':'+i;if(!all&&lrIsHid(id))return;out.push({id,c:cid,n:t.n,kind:'kn',w:q.w,kw:t.t+' '+q.w,pts:q.pts,ctx:t.t+' · '+q.ctx,tid:t.id,tier:q.b?5:(t.tier||3),mk:t.mk||0,bonus:!!q.b})})});return out}
 /* Tiers: 1 = asked in 4 of 4 papers, 2 = 3 of 4, 3 = 2 of 4, 4 = 1 of 4, 5 = bonus pages. You stay on the first tier that still has a page below LR_OK. */
 const LR_OK=0.85,LR_TIER={1:'Asked in 4 of 4 papers',2:'Asked in 3 of 4 papers',3:'Asked in 2 of 4 papers',4:'Asked in 1 of 4 papers',5:'Bonus · rare pages, last'};
 const lrDone=it=>{const r=flT().bp[it.id];return !!(r&&r.s>=LR_OK)};

@@ -1,13 +1,13 @@
-/* BUS2108 Global Business Environment · Last resort: blank pages on every topic that came back in the 5 past finals
-   (2024-25 T1, T2, T3 and 2025-26 T1, T2). Paper shape: 2 hours, Section A compulsory (40), one of two in B (30), one of two in C (30).
-   tier 1 = Q1, Q3 and Q4 of your professor's briefing plus the past-paper favourites, 2 = backups (Q2, Q5, FDI), 3 = rare. mk = revision weight (past-paper marks, then raised for what she announced).
+/* BUS2108 Global Business Environment · Last resort: blank pages organised on the professor's briefing (your own notes), question by question in exam order:
+   Q1a, Q1b, Q1c (compulsory), Q2a, Q2b, Q3a, Q3b, Q4a, Q4b, Q5a, Q5b, then extras from the 5 past finals (FDI details, integration).
+   Each page keeps a fixed id (LR:oldtopic:index) so the progress already recorded survives the reorganisation.
    Chapters 5 (philosophical approaches to ethics) and 9 (details of specific agreements) are excluded by the course, Chapter 11 is not examined. */
 window.LMLASTM=window.LMLASTM||{};
-LMLASTM.BUS2108={tiers:{1:"Announced by your professor and in the past papers · Q1, Q3, Q4 first",2:"Backups: Q2, Q5 and FDI",3:"Rare",4:"In 1 of the 5 papers",5:"Bonus · textbook points outside your notes, last"},unit:"of the revision weight",
- note:"Built from your professor's oral briefing and the 5 past finals. Section A (Q1) is compulsory, then you pick Q2 or Q3 and Q4 or Q5. Tier 1 covers Q1, Q3 and Q4 completely, so you can always pick those; tier 2 covers Q2 and Q5 as backups."};
+LMLASTM.BUS2108={tiers:{1:"Your exam, in order: Q1a to Q5b",2:"Extras from the past papers",3:"Rare",4:"In 1 of the 5 papers",5:"Bonus · textbook points outside your notes, last"},unit:"of the revision weight",central:1,
+ note:"Built from your own notes of the professor's briefing, in exam order. New pages come in this order (Q1a first, Q5b last); after that the weakest come first. Q2 or Q3 and Q4 or Q5 are your choice on the day, so every question is covered."};
 LMLAST.BUS2108=[
-{id:"mth",t:"How to write the answer",n:0,tier:1,mk:0,why:"Applies to every question · applied why/how/explain questions",q:[
- {w:"Time and structure for 3 essays in 2 hours",ctx:"Method",pts:[
+{id:"mth",t:"Method and exam structure",n:0,tier:1,mk:0,why:"Applies to every question · time, structure, command words",q:[
+ {id:"LR:mth:0",w:"Time and structure for 3 essays in 2 hours",ctx:"Method",pts:[
   "120 minutes for 100 marks: about 1.2 minutes per mark",
   "Section A (40 marks): about 48 minutes. Sections B and C (30 each): about 36 minutes each",
   "Read all questions first, then choose B and C by what you can apply, not by title",
@@ -15,7 +15,7 @@ LMLAST.BUS2108=[
   "Marks per part tell the length: 5 marks = 3 to 4 lines, 15 marks = about a page, 20 marks = a page and a half",
   "Answer every part: an unfinished part loses more than a weak one",
   "Label each answer (a), (b), (c) and underline the key terms"]},
- {w:"Applied answer: theory, then case, then so what",ctx:"Method",pts:[
+ {id:"LR:mth:1",w:"Applied answer: theory, then case, then so what",ctx:"Method",pts:[
   "Questions are applied (why, what, how): do not copy the textbook",
   "Each paragraph: point (name the concept), explain it, apply it to the firm or country in the case",
   "Use facts from the case: the product, the country, the numbers, the tariff rate",
@@ -23,34 +23,33 @@ LMLAST.BUS2108=[
   "For discuss or examine: give both sides, then take a position",
   "Name the theory or instrument (for example comparative advantage, Hofstede, OLI) before applying it",
   "Draw a labelled table or diagram only when it makes the answer clearer"]},
- {w:"Command words: what each one wants",ctx:"Method",pts:[
+ {id:"LR:mth:2",w:"Command words: what each one wants",ctx:"Method",pts:[
   "Define or what is meant by: a precise definition plus one example",
   "Explain: give reasons and mechanism (because, which leads to)",
   "Discuss or examine: arguments for and against, then a conclusion",
   "Analyse: break into parts and show how they link",
   "Do you agree or disagree: take a side, justify with theory, show you saw the other side",
   "What advice would you give: options, trade-offs, recommendation",
-  "Provide your own numerical example: invent clean numbers and show every step"]}]},
-
-{id:"prof",t:"Your professor's briefing: Q1 to Q5",n:0,tier:1,mk:0,why:"What she said in class about this year's paper · Section A compulsory, then Q2 or Q3, then Q4 or Q5",q:[
- {w:"Exam structure and what to choose",ctx:"Her briefing + official arrangement",pts:[
-  "Official arrangement: 2 hours, 3 questions: Section A (Q1) compulsory, 40 marks; one of Q2 or Q3 (30); one of Q4 or Q5 (30)",
-  "Every question has a part A and a part B: answer both parts",
+  "Provide your own numerical example: invent clean numbers and show every step"]},
+ {id:"LR:prof:0",w:"Exam structure and what to choose",ctx:"Your notes + official arrangement",pts:[
+  "Official arrangement: 2 hours, 3 answers: Q1 compulsory (40 marks), then Q2 or Q3 (30), then Q4 or Q5 (30)",
+  "Q1 has three parts (a, b, c); Q2 to Q5 have parts a and b: answer every part of the question you choose",
+  "Q1a is built on a newspaper article from September 2026 about a developed country",
   "Chapters 5 and 9 are not covered. Chapter 11 is not covered either",
-  "Questions are long with many sub-questions: read every line, the questions are not in the order she gave in class",
   "She wants analysis and application to examples, not recitation of the course",
-  "Her hints: Q4A (Hofstede) is relatively easy; Q3B is only a very simple calculation; Q3A (Porter) needs all six elements and your own example",
-  "Safe plan: Q1, then Q3 (Porter and comparative advantage) or Q2, then Q4 (Hofstede and ethics). Keep Q2 and Q5 as backups"]},
- {w:"Q1A and Q1B (compulsory, 40 marks): the newspaper article about an EU country",ctx:"Her briefing",pts:[
-  "The question is built on a newspaper article about a country in the EU",
-  "Q1A: basic ideas about the EU; identify the product and the industry in the article",
-  "Q1A: apply new trade theory (economies of scale, first-mover advantage) and competitive advantage and natural factor endowment",
-  "Q1A: government intervention: how governments affect firms in the global business environment (trade policy instruments)",
-  "Q1B: you are a business person in the same industry: which trade policies and theories apply (she named a voluntary one: voluntary export restraint)",
-  "Q1B: pros and cons for manufacturers in this industry; exports, imports and the balance of payments",
-  "Q1B: advice on where to source suppliers and which other market entry modes to consider",
-  "Q1B: give at least four to five recommendations, each with a reason"]},
- {w:"EU basics for Q1A (check against your notes)",ctx:"Her briefing · Ch 9 details excluded",pts:[
+  "Her hints: Q4a (Hofstede) is relatively easy; Q3b is only a simple calculation; Q3a (Porter) needs all six elements and your own example, not Canada",
+  "Safe plan: Q1, then Q3 or Q2, then Q4 or Q5. Prepare every question in order, then keep the strongest"]}]},
+
+{id:"q1a",t:"Q1a · newspaper article: new trade theory, government intervention",n:6,tier:1,mk:100,why:"Q1 compulsory · apply theories to an article on a developed country",q:[
+ {id:"LR:n:q1a",w:"Q1a: what your notes say it asks",ctx:"Your notes",pts:[
+  "Q1 is compulsory and has three parts: a, b, c",
+  "Q1a: a newspaper article from September 2026 about a developed country",
+  "Apply new trade theory and trade policies (including FDI)",
+  "Apply government intervention: how it affects firms",
+  "Apply the theories and explain the trade policies the country would like to adopt according to the article, then evaluate",
+  "Use: economies of scale, competitive advantage, first-mover advantage, natural factor endowment",
+  "Method: name the country, the industry and the product, then match each theory to a fact in the article, then evaluate"]},
+ {id:"LR:prof:2",w:"EU basics (check against your notes)",ctx:"In case the article is about an EU country",pts:[
   "The EU is a political and economic union of European countries (27 members)",
   "Single market: free movement of goods, services, capital and people between members",
   "Customs union: no tariffs inside, a common external tariff and a common trade policy toward outsiders",
@@ -58,109 +57,13 @@ LMLAST.BUS2108=[
   "Common rules on competition, product standards and state aid",
   "Effects on firms: a large market with scale economies, easier supply chains inside, trade barriers for outsiders (trade creation and diversion)",
   "Apply it to the country in the article: its place in the EU, which tariffs and rules its exporters face"]},
- {w:"Q2A: FDI in a command economy (totalitarian state)",ctx:"Her briefing · Q2",pts:[
-  "Command form of political economy means totalitarianism; her example was North Korea",
-  "Question: your firm wants to do FDI there, what difficulties would it face? Three aspects",
-  "1 High-level political system: total control by the state, no independent courts, no property rights, risk of expropriation",
-  "2 Centralisation: the government controls everything: supply chain, logistics, transportation and even the quantities produced",
-  "3 Monetary system: fully controlled, the currency is not freely convertible and the exchange rate is set by the state, so profits cannot be sent home",
-  "Add: forced local partner, control of prices and wages, corruption, sanctions and reputation risk",
-  "Conclude: the risks are far higher than the benefits, so choose another market or a low-commitment mode"]},
- {w:"Q2B: deglobalisation, from Donald Trump's position",ctx:"Her briefing · Q2",pts:[
-  "She calls it the same as deglobalisation (the notes wrote slow polarization, probably slowbalisation)",
-  "The question: evaluate the disadvantages of globalisation, which are the advantages of deglobalisation",
-  "Her tip: put yourself in Donald Trump's position",
-  "Use course concepts: GDP (C + I + G + exports − imports: a trade deficit reduces GDP) and purchasing power",
-  "Reasons: protect domestic jobs and industry, bring factories back, cut the trade deficit",
-  "Reasons: do not rely on foreign supply chains, national security, tense relations between countries",
-  "Give a conclusion: the gains for some groups, the losses (prices, growth, retaliation) for others"]},
- {w:"Q3A: Porter's diamond with your own example",ctx:"Her briefing · Q3",pts:[
-  "The question highlights one element, but use all six together",
-  "Six: demand conditions; firm strategy, structure and rivalry; factor conditions; related and supporting industries; government policy; chance",
-  "Do not reuse her own example (Northern Lights, Canada): that is memory, not application",
-  "Choose your own industry. She suggested South Korean plastic surgery tourism",
-  "For each element give one concrete fact from your example, then say how they reinforce each other",
-  "Finish with what it means for a firm from that country or for a foreign entrant"]},
- {w:"Q3B: comparative advantage with a short calculation",ctx:"Her briefing · Q3",pts:[
-  "The question gives a case with figures: do a very simple calculation",
-  "Compute each country's opportunity cost of each good",
-  "The country with the lower opportunity cost has the comparative advantage in that good",
-  "Specialise, trade, and show a before and after table",
-  "Say who gains and why trade is positive-sum (mercantilism is zero-sum)",
-  "Practise with the textbook examples (the Ireland and Italy table on the trade theory page)"]},
- {w:"Q4A: one Hofstede dimension in a factory you set up",ctx:"Her briefing · Q4 · called relatively easier",pts:[
-  "The question names one dimension (she would not say which)",
-  "You are a business person: how does it affect your company's policies, management or procedures?",
-  "Her image: you set up a factory, so how do you run it under the influence of this dimension?",
-  "Structure: define the dimension, high against low, then policies: decision-making, communication, supervision, rewards, HR",
-  "End with the risks of stereotypes and what you would adapt first"]},
- {w:"Q4B: universalism and relativism, codes of ethics, CSR",ctx:"Her briefing · Q4",pts:[
-  "The focus is ethical duties",
-  "Explain both theories with examples",
-  "Add codes of ethics and CSR (corporate social responsibility)",
-  "Conclude with what a multinational should do when local and home standards differ"]},
- {w:"Q5A: the ICAC talk: three areas of harm from corruption",ctx:"Her briefing · Q5",pts:[
-  "It tests whether you attended the ICAC talk (Hong Kong's Independent Commission Against Corruption)",
-  "Explain three areas of harm: which stakeholder groups, which economic systems and which legal systems may be harmed",
-  "The focus is multinational corporations: think as an international company or brand",
-  "Link to the course: corruption raises costs, distorts competition and discourages FDI",
-  "Give an example of a bribery law (US FCPA) and the risk for the firm's reputation"]},
- {w:"Q5B: the law of one price, exchange rate and arbitrage",ctx:"Her briefing · Q5",pts:[
-  "Link the exchange rate and arbitrage to explain the law of one price",
-  "She personally thinks the law is not feasible in practice: say why",
-  "See the foreign exchange topic for the full explanation"]}]},
-
-{id:"tp",t:"Trade policy: tariffs, dumping, local content, strategic trade",n:7,tier:1,mk:120,why:"5 of 5 papers · section A compulsory in 4 · tariffs, antidumping, local content, strategic trade policy",q:[
- {w:"The six instruments of trade policy",ctx:"Asked 5 of 5",pts:[
-  "Tariff: a tax on imports. Specific = fixed amount per unit. Ad valorem = a percentage of the value",
-  "Subsidy: a government payment to a domestic producer so it competes with imports or exports more",
-  "Import quota: a limit on the quantity imported. Voluntary export restraint: the exporter limits its own exports at the importer's request",
-  "Local content requirement: a set share of a product must be made or sourced locally",
-  "Administrative policies: rules and red tape that make imports slow or costly without a formal barrier",
-  "Antidumping duties: extra duties on imports sold below cost or below fair value",
-  "Winners: local producers and the government (revenue). Losers: consumers (higher prices) and exporters facing retaliation"]},
- {w:"Tariffs: who pays, effects, and what a firm can do",ctx:"Asked 25-26 T1 Q1a, T2 Q1a",pts:[
-  "The importer pays the tariff first to the customs authority of the importing country (not the exporter, not the foreign government)",
-  "Then it is shared along the chain: the importer, the retailer and the final consumer, and sometimes the exporter through lower prices",
-  "Effects: higher local price, lower demand for the import, protection for local producers, revenue for the government",
-  "Advice 1: shift production to countries with lower tariffs or trade agreements (mind rules of origin)",
-  "Advice 2: diversify markets to reduce dependence on the tariff country",
-  "Advice 3: raise prices if demand is inelastic, or absorb part to protect volume and margin",
-  "Advice 4: negotiate with buyers to share the cost, cut costs, and lobby for exemptions",
-  "Advice 5: produce inside the destination only if scale and cost justify it"]},
- {w:"Why not simply produce in the US? (reasons it is hard)",ctx:"Asked 25-26 T1 Q1b",pts:[
-  "Comparative advantage: clothing is labour-intensive, and Thailand and Bangladesh have low-cost labour, the US does not",
-  "Factor endowments (Heckscher-Ohlin): countries make what uses their abundant factors; the US has capital and skills, not cheap labour",
-  "Location economies: place each activity where it is done best and cheapest",
-  "A new US factory means a big sunk investment and loss of scale and supplier networks",
-  "US wages and rules would raise the price, and buyers like Walmart and GAP may switch supplier",
-  "Tariff policy is uncertain: a policy change could strand the investment",
-  "FDI is risky: liability of foreignness, time to build, skills, regulation"]},
- {w:"Dumping and antidumping policy",ctx:"Asked 24-25 T1 Q1a (15 marks)",pts:[
-  "Dumping: selling abroad below the cost of production or below the fair price in the home market",
-  "Why firms dump: use extra capacity, gain market share, drive out rivals (predatory), or because a government subsidises them",
-  "Harm: local producers lose, jobs go, resources are misallocated if less efficient dumpers displace efficient firms",
-  "Antidumping policy: duties (countervailing duties if the cause is a subsidy), after an investigation, within WTO rules",
-  "Why governments use it: protect local firms and jobs, stop predatory pricing, restore fair competition",
-  "Criticisms: often disguised protectionism, raises prices for consumers, invites retaliation",
-  "Example: EU duties on Chinese TVs were overturned by the WTO; EU and US concerns about subsidised Chinese EVs"]},
- {w:"Local content requirements: benefits, costs and the balance of payments",ctx:"Asked 24-25 T2 Q1a, b (25 marks)",pts:[
-  "Definition: a set fraction of a good must be produced or sourced in the country",
-  "Balance of payments: fewer imported parts means a lower import bill, a better current account, and local sourcing boosts local output",
-  "Other benefits: jobs, skills and technology transfer, industrial development, local supply chains, FDI attracted to meet the rule",
-  "Negative effects: higher costs and prices (comparative advantage ignored), lower quality, inefficiency",
-  "Risk of retaliation and a WTO dispute because it is seen as protectionism",
-  "Firms may refuse to invest or withdraw products, so consumers lose choice (the iPhone ban)",
-  "Less FDI and slower technology access if investors judge the rules too costly"]},
- {w:"Why a firm is reluctant to produce in a country (the iPhone and Indonesia)",ctx:"Asked 24-25 T2 Q1c (15 marks)",pts:[
-  "Small market against a large investment: little scale",
-  "Weak local supplier base and skills: quality control is hard for a complex product",
-  "Location economies: its supply chain in China and India is cheaper and more efficient",
-  "Risk of technology and know-how leaking to local firms",
-  "Precedent: other governments could demand the same",
-  "Political and regulatory risk: rules can change",
-  "A simple product like an AirTag is easier to make locally than a complex phone"]},
- {w:"Strategic trade policy and new trade theory",ctx:"Asked 24-25 T1 Q1b, T3 Q3 (40 marks)",pts:[
+ {id:"LR:tt:2",w:"Heckscher-Ohlin and new trade theory",ctx:"Core · 24-25 T1 Q1b",pts:[
+  "Heckscher-Ohlin: countries export goods that use their abundant factors intensively and import those using scarce factors",
+  "New trade theory: economies of scale and first-mover advantage explain trade between similar countries",
+  "In industries with big scale economies only a few firms can survive, and the first mover gets a lasting advantage",
+  "Implication: governments may help firms become first movers (strategic trade policy)",
+  "Chance and early advantage, not only endowments, can decide who wins"]},
+ {id:"LR:tp:6",w:"Strategic trade policy and new trade theory",ctx:"Asked 24-25 T1 Q1b, T3 Q3 (40 marks)",pts:[
   "New trade theory: in industries with large economies of scale only a few firms survive, and the first movers gain a lasting advantage",
   "Strategic trade policy: governments help domestic firms become first movers in such industries",
   "Component 1: help domestic firms win first-mover advantage in an emerging industry",
@@ -168,26 +71,7 @@ LMLAST.BUS2108=[
   "Tools: subsidies, loans, tax incentives, R&D support, local content rules (Country Z and Chinese EVs)",
   "Why: scale, jobs, innovation, national competitiveness",
   "Risks: invites retaliation, costly for taxpayers, governments pick the wrong winners, interest groups capture the policy"]},
- {w:"Why governments intervene, and three drawbacks",ctx:"Core",pts:[
-  "Political: protect jobs and industries (the most common), national security, retaliation, protect consumers, foreign policy, human rights",
-  "Economic: infant industry argument (temporary protection) and strategic trade policy",
-  "Infant industry criticism: protection often becomes permanent and does not make the industry efficient",
-  "Drawback 1: self-defeating, it protects the inefficient",
-  "Drawback 2: dangerous, retaliation leads to trade wars",
-  "Drawback 3: hard to execute, captured by special interest groups",
-  "Managers: map the barriers on each trade route, consider re-shoring, lobby for or against protection"]}]},
-
-{id:"em",t:"Market entry: selection, timing, entry modes",n:13,tier:1,mk:110,why:"5 of 5 papers · first mover, market selection, joint ventures, licensing, entry mode choice",q:[
- {w:"Which market to enter: the process and the criteria",ctx:"Asked 25-26 T1 Q1c (20 marks)",pts:[
-  "Decision 1: which markets. Decision 2: when to enter. Decision 3: on what scale",
-  "Step 1: screen countries on broad indicators and drop unsuitable ones",
-  "Step 2: estimate long-run profit potential: benefits minus costs minus risks",
-  "Benefits: market size, income per head (purchasing power), growth, demand for your product, unmet needs",
-  "Costs: tariffs and trade agreements, transport and logistics, competition, cost of doing business",
-  "Risks: political stability, legal system and property rights, inflation and currency risk, corruption",
-  "Cultural distance and language: closer markets first",
-  "Step 3: shortlist, collect detailed data, test with a low-commitment mode (export or agent), then scale up"]},
- {w:"First-mover advantages and disadvantages",ctx:"Asked 24-25 T1 Q5a, b, T3 Q2a (30 marks)",pts:[
+ {id:"LR:em:1",w:"First-mover advantages and disadvantages",ctx:"Asked 24-25 T1 Q5a, b, T3 Q2a (30 marks)",pts:[
   "Advantage 1: pre-empt rivals and take scarce resources (best locations, partners, distribution, content)",
   "Advantage 2: build brand awareness and customer loyalty before rivals arrive",
   "Advantage 3: ride the experience curve and reach scale: lower unit cost than later entrants",
@@ -196,49 +80,119 @@ LMLAST.BUS2108=[
   "Disadvantage 2: costs of educating customers, and fighting piracy, which later entrants avoid",
   "Disadvantage 3: regulations and rules may change, or the pioneer builds the infrastructure rivals will use",
   "Disadvantage 4: later entrants copy and improve the technology"]},
- {w:"The eight entry modes in one line each",ctx:"Core",pts:[
-  "Exporting: low cost and risk, builds experience. Limits: transport costs, tariffs, agents not loyal",
-  "Turnkey project: build a ready-to-run facility for a client. Limit: no long-term presence, creates a rival",
-  "Licensing: rights to intangible property for a royalty. Limit: little control, licensee may become a rival",
-  "Franchising: licensing plus strict operating rules. Limit: quality control and conflicts",
-  "Joint venture: a firm owned by two or more partners. Shares cost and risk, but loses control",
-  "Wholly owned subsidiary: full ownership, greenfield or acquisition. Full control, highest cost and risk",
-  "Acquisition: buy an existing firm. Fast, with customers and brand, but expensive and hard to integrate",
-  "Strategic alliance: cooperation toward a goal without a new company, for example an equity alliance"]},
- {w:"Joint ventures against licensing: benefits, costs and risks",ctx:"Asked 25-26 T2 Q1b (20 marks)",pts:[
-  "JV benefits: local knowledge, shared capital and risk, easier government approval, faster entry",
-  "JV costs: profit is shared, slower decisions, high coordination costs",
-  "JV risks: loss of control over brand and quality, conflicts between partners, leakage of know-how, partner becomes a rival",
-  "Licensing benefits: fast, cheap, no capital, the licensee carries the cost and risk, a royalty from sales",
-  "Licensing costs: only a fee, not the full profit, and little say over pricing, store experience, strategy",
-  "Licensing risks: damaged brand and uneven quality, the licensee learns and competes, counterfeits, disputes over fees",
-  "Versus full ownership: ownership keeps full control and profit but needs the most capital and carries the most risk"]},
- {w:"Licensing and franchising: the risks to the owner",ctx:"Asked 24-25 T1 Q5c (10 marks)",pts:[
-  "Loss of control of quality and customer experience",
-  "Brand damage if the licensee performs poorly",
-  "The licensee learns the know-how and may become a competitor",
-  "Intellectual property leaks or is pirated, especially in weak legal systems",
-  "Cannot use profits from one country to compete in another, and cannot coordinate globally",
-  "Limited upside: only a royalty",
-  "Contract disputes and dependence on one local partner"]},
- {w:"Choosing an entry mode and making a recommendation",ctx:"Asked 24-25 T2 Q4 (30 marks, Lingnan in Malaysia)",pts:[
-  "Factors: cost and capital, control over quality and brand, risk, speed, cultural distance, host government rules, local knowledge, competition",
-  "Options for a university: recruit students and teach from Hong Kong (exporting), licensing or franchising programmes to a local college",
-  "More options: a joint venture or twinning programme, a branch campus (wholly owned greenfield), or buying a local college (acquisition)",
-  "Compare each option against the factors, with a short pro and con",
-  "Recommendation: start with a partner mode (twinning or JV with an established local college): shared cost and risk, local knowledge, approvals",
-  "Keep academic quality control to protect the brand",
-  "Move to a branch campus later if enrolments justify it"]},
- {w:"Acquisition against greenfield",ctx:"Core",pts:[
-  "Acquisition: quick entry, existing customers, brand, staff and distribution",
-  "Acquisition risks: overpaying, culture clash, hard integration, hidden problems",
-  "Greenfield: full control of design, culture and technology",
-  "Greenfield costs: slower, higher risk, must build a customer base from scratch",
-  "Choose acquisition for speed, and greenfield when you need your own culture or the right target does not exist",
-  "Both are wholly owned subsidiaries"]}]},
+ {id:"LR:n:scale",w:"Economies of scale, competitive advantage, natural factor endowment",ctx:"Your notes",pts:[
+  "Economies of scale: unit cost falls as output rises (fixed costs spread, bulk buying, specialisation, learning)",
+  "Experience curve: costs fall as cumulative output grows",
+  "In industries with big scale economies only a few firms survive (new trade theory)",
+  "Competitive advantage: what lets a firm or country beat rivals: low cost or differentiation, from skills, technology, resources, location",
+  "Natural factor endowment: land, climate, minerals, energy, labour or capital a country has by nature",
+  "Link: a country with an endowment or scale in an industry exports it; government support can help a firm reach scale",
+  "Apply: say which of these the article industry has, and which policy protects or builds it"]},
+ {id:"LR:tp:7",w:"Why governments intervene, and three drawbacks",ctx:"Core",pts:[
+  "Political: protect jobs and industries (the most common), national security, retaliation, protect consumers, foreign policy, human rights",
+  "Economic: infant industry argument (temporary protection) and strategic trade policy",
+  "Infant industry criticism: protection often becomes permanent and does not make the industry efficient",
+  "Drawback 1: self-defeating, it protects the inefficient",
+  "Drawback 2: dangerous, retaliation leads to trade wars",
+  "Drawback 3: hard to execute, captured by special interest groups",
+  "Managers: map the barriers on each trade route, consider re-shoring, lobby for or against protection"]},
+ {id:"LR:tp:0",w:"The six instruments of trade policy",ctx:"Asked 5 of 5",pts:[
+  "Tariff: a tax on imports. Specific = fixed amount per unit. Ad valorem = a percentage of the value",
+  "Subsidy: a government payment to a domestic producer so it competes with imports or exports more",
+  "Import quota: a limit on the quantity imported. Voluntary export restraint: the exporter limits its own exports at the importer's request",
+  "Local content requirement: a set share of a product must be made or sourced locally",
+  "Administrative policies: rules and red tape that make imports slow or costly without a formal barrier",
+  "Antidumping duties: extra duties on imports sold below cost or below fair value",
+  "Winners: local producers and the government (revenue). Losers: consumers (higher prices) and exporters facing retaliation"]}]},
 
-{id:"fdi",t:"Foreign direct investment",n:8,tier:2,mk:70,why:"5 of 5 papers · why FDI, host and home benefits and costs, policy, ranking projects",q:[
- {w:"What FDI is and why firms choose it over exporting and licensing",ctx:"Asked 24-25 T3 Q4a (20 marks)",pts:[
+{id:"q1b",t:"Q1b · the trade policy chosen (VER), impact on manufacturers",n:7,tier:1,mk:80,why:"Q1 compulsory · explain the policy, pros and cons, exports, imports, balance of payments",q:[
+ {id:"LR:n:q1b",w:"Q1b: what your notes say it asks",ctx:"Your notes",pts:[
+  "Explain the trade policies chosen in Q1a: the VER (see the Japan example)",
+  "Impact on the industrial manufacturers (their business process): pros and cons, advantages against disadvantages",
+  "Exports and imports (your note says \"label\"), and the balance of payments",
+  "Structure: the policy, who gains, who loses, the effect on exports, imports and the balance of payments"]},
+ {id:"LR:n:ver",w:"Voluntary export restraint (VER) and the Japanese cars example",ctx:"Your notes",pts:[
+  "VER: the exporting country limits its own exports to the importer at the importer's request, to avoid tariffs or worse",
+  "Example: in 1981 Japan agreed to limit its car exports to the US",
+  "For the importing country's producers: breathing space, less competition, jobs protected in the short run",
+  "Against: higher prices and less choice for consumers, less pressure on local producers to improve",
+  "Effect on the Japanese firms: higher price and profit per car, a move to larger, dearer models, and building plants in the US (FDI) to get round the limit",
+  "So the main winners can be the foreign exporters; the cost falls on consumers",
+  "Difference from a tariff: the importing government earns no tariff revenue"]},
+ {id:"LR:n:impact",w:"Impact of a trade policy on manufacturers: checklist",ctx:"Your notes",pts:[
+  "Name the policy and who set it (tariff, VER, quota, local content, subsidy)",
+  "Manufacturers that import: pros: less foreign competition; cons: dearer parts and materials, retaliation, less pressure to improve",
+  "Manufacturers that export: pros: a higher price per unit if exports are limited; cons: lost volume and market share",
+  "Business process: sourcing, production location, pricing, distribution, product mix",
+  "Exports and imports: volumes and prices of both change",
+  "Balance of payments: the current account (exports minus imports) improves for the protecting country in the short run; the capital account changes if firms invest abroad (FDI)",
+  "Conclude with the net effect: who wins and who loses"]},
+ {id:"LR:tp:1",w:"Tariffs: who pays, effects, and what a firm can do",ctx:"Asked 25-26 T1 Q1a, T2 Q1a",pts:[
+  "The importer pays the tariff first to the customs authority of the importing country (not the exporter, not the foreign government)",
+  "Then it is shared along the chain: the importer, the retailer and the final consumer, and sometimes the exporter through lower prices",
+  "Effects: higher local price, lower demand for the import, protection for local producers, revenue for the government",
+  "Advice 1: shift production to countries with lower tariffs or trade agreements (mind rules of origin)",
+  "Advice 2: diversify markets to reduce dependence on the tariff country",
+  "Advice 3: raise prices if demand is inelastic, or absorb part to protect volume and margin",
+  "Advice 4: negotiate with buyers to share the cost, cut costs, and lobby for exemptions",
+  "Advice 5: produce inside the destination only if scale and cost justify it"]},
+ {id:"LR:tp:3",w:"Dumping and antidumping policy",ctx:"Asked 24-25 T1 Q1a (15 marks)",pts:[
+  "Dumping: selling abroad below the cost of production or below the fair price in the home market",
+  "Why firms dump: use extra capacity, gain market share, drive out rivals (predatory), or because a government subsidises them",
+  "Harm: local producers lose, jobs go, resources are misallocated if less efficient dumpers displace efficient firms",
+  "Antidumping policy: duties (countervailing duties if the cause is a subsidy), after an investigation, within WTO rules",
+  "Why governments use it: protect local firms and jobs, stop predatory pricing, restore fair competition",
+  "Criticisms: often disguised protectionism, raises prices for consumers, invites retaliation",
+  "Example: EU duties on Chinese TVs were overturned by the WTO; EU and US concerns about subsidised Chinese EVs"]},
+ {id:"LR:tp:4",w:"Local content requirements: benefits, costs and the balance of payments",ctx:"Asked 24-25 T2 Q1a, b (25 marks)",pts:[
+  "Definition: a set fraction of a good must be produced or sourced in the country",
+  "Balance of payments: fewer imported parts means a lower import bill, a better current account, and local sourcing boosts local output",
+  "Other benefits: jobs, skills and technology transfer, industrial development, local supply chains, FDI attracted to meet the rule",
+  "Negative effects: higher costs and prices (comparative advantage ignored), lower quality, inefficiency",
+  "Risk of retaliation and a WTO dispute because it is seen as protectionism",
+  "Firms may refuse to invest or withdraw products, so consumers lose choice (the iPhone ban)",
+  "Less FDI and slower technology access if investors judge the rules too costly"]},
+ {id:"LR:tp:5",w:"Why a firm is reluctant to produce in a country (the iPhone and Indonesia)",ctx:"Asked 24-25 T2 Q1c (15 marks)",pts:[
+  "Small market against a large investment: little scale",
+  "Weak local supplier base and skills: quality control is hard for a complex product",
+  "Location economies: its supply chain in China and India is cheaper and more efficient",
+  "Risk of technology and know-how leaking to local firms",
+  "Precedent: other governments could demand the same",
+  "Political and regulatory risk: rules can change",
+  "A simple product like an AirTag is easier to make locally than a complex phone"]}]},
+
+{id:"q1c",t:"Q1c · 4 to 5 solutions: advice to the companies",n:13,tier:1,mk:100,why:"Q1 compulsory · greenfield FDI, move from country A to B, suppliers, other entry modes (EU, FTA)",q:[
+ {id:"LR:n:q1c",w:"Q1c: what your notes say it asks",ctx:"Your notes",pts:[
+  "Q1c: give 4 to 5 solutions",
+  "Give advice to those companies: greenfield FDI",
+  "Transition from country A to country B (move production)",
+  "Source of the suppliers",
+  "Other market entry modes (EU, FTA: your note reads \"FDA\", a new way of cooperating)",
+  "Each solution: what to do, why (a fact from the article), the risk"]},
+ {id:"LR:n:advice",w:"Advice: how to write 4 to 5 solutions",ctx:"Method",pts:[
+  "Number the solutions 1 to 5 and write one short paragraph each",
+  "Solution 1: greenfield FDI in the market (full control, avoids tariffs, high cost)",
+  "Solution 2: move production from country A to country B (lower cost or tariff)",
+  "Solution 3: change the suppliers (nearer, cheaper, duty-free, more reliable)",
+  "Solution 4: another entry mode (joint venture, licensing, acquisition)",
+  "Solution 5: use a trade agreement or the EU (free trade, a new way of cooperating)",
+  "Close by ranking: which first and why"]},
+ {id:"LR:n:move",w:"Moving production or sourcing from country A to country B",ctx:"Your notes",pts:[
+  "Location economies: place each activity where it is done best and cheapest",
+  "Compare wages, tariffs and trade agreements (rules of origin), infrastructure, skills, political risk, exchange rate and lead time",
+  "Costs of moving: sunk investment, retraining, broken contracts, disruption",
+  "Phased move: test one product line, then scale",
+  "Nearshoring and friend-shoring cut risk but may cost more",
+  "Link to the policy in Q1a and Q1b: choose the country that the VER or tariff does not hit"]},
+ {id:"LR:tp:2",w:"Why not simply produce in the US? (reasons it is hard)",ctx:"Asked 25-26 T1 Q1b",pts:[
+  "Comparative advantage: clothing is labour-intensive, and Thailand and Bangladesh have low-cost labour, the US does not",
+  "Factor endowments (Heckscher-Ohlin): countries make what uses their abundant factors; the US has capital and skills, not cheap labour",
+  "Location economies: place each activity where it is done best and cheapest",
+  "A new US factory means a big sunk investment and loss of scale and supplier networks",
+  "US wages and rules would raise the price, and buyers like Walmart and GAP may switch supplier",
+  "Tariff policy is uncertain: a policy change could strand the investment",
+  "FDI is risky: liability of foreignness, time to build, skills, regulation"]},
+ {id:"LR:fdi:0",w:"What FDI is and why firms choose it over exporting and licensing",ctx:"Asked 24-25 T3 Q4a (20 marks)",pts:[
   "FDI: investing to establish or control operations abroad, with management control (a 10% interest is counted as FDI). Greenfield or acquisition",
   "Against exporting: transport costs, tariffs and other barriers, and a local presence serves customers better",
   "Against licensing: keeps control of know-how and quality, avoids creating a rival",
@@ -247,190 +201,128 @@ LMLAST.BUS2108=[
   "Internalisation: avoid leaking technology that licensing would create",
   "Other reasons: first-mover advantage, follow rivals or customers, access resources and markets",
   "Costs of FDI: capital, risk, liability of foreignness, so many firms start with exporting or licensing"]},
- {w:"Benefits and costs of FDI for the host country",ctx:"Asked 25-26 T2 Q2, 24-25 T1 Q4",pts:[
-  "Benefit: resource transfer: capital, technology, management skills",
-  "Benefit: employment effects: direct jobs and indirect jobs through suppliers",
-  "Benefit: balance of payments: import substitution, exports, inflow of capital",
-  "Benefit: more competition, lower prices, productivity and growth",
-  "Cost: adverse effect on competition: a big subsidiary can crowd out local firms",
-  "Cost: balance of payments: profit repatriation and imports of inputs",
-  "Cost: loss of sovereignty and autonomy over key decisions"]},
- {w:"Benefits and costs of FDI for the home country",ctx:"Asked 24-25 T1 Q4b, 25-26 T1 Q4",pts:[
-  "Benefit: the capital account gains from the inflow of foreign earnings",
-  "Benefit: employment effects of foreign expansion, and exports of parts and equipment",
-  "Benefit: skills learned abroad are transferred back home",
-  "Cost: the capital outflow hurts the balance of payments at first",
-  "Cost: the current account suffers if the FDI replaces exports or supplies the home market from abroad",
-  "Cost: export of jobs, especially with high home unemployment",
-  "Cost: risk of transferring strategic technology to rivals"]},
- {w:"Government attitudes and policy instruments, host and home",ctx:"Asked 24-25 T1 Q4 (30 marks), 25-26 T1 Q4b",pts:[
+ {id:"LR:em:6",w:"Acquisition against greenfield",ctx:"Core",pts:[
+  "Acquisition: quick entry, existing customers, brand, staff and distribution",
+  "Acquisition risks: overpaying, culture clash, hard integration, hidden problems",
+  "Greenfield: full control of design, culture and technology",
+  "Greenfield costs: slower, higher risk, must build a customer base from scratch",
+  "Choose acquisition for speed, and greenfield when you need your own culture or the right target does not exist",
+  "Both are wholly owned subsidiaries"]},
+ {id:"LR:em:2",w:"The eight entry modes in one line each",ctx:"Core",pts:[
+  "Exporting: low cost and risk, builds experience. Limits: transport costs, tariffs, agents not loyal",
+  "Turnkey project: build a ready-to-run facility for a client. Limit: no long-term presence, creates a rival",
+  "Licensing: rights to intangible property for a royalty. Limit: little control, licensee may become a rival",
+  "Franchising: licensing plus strict operating rules. Limit: quality control and conflicts",
+  "Joint venture: a firm owned by two or more partners. Shares cost and risk, but loses control",
+  "Wholly owned subsidiary: full ownership, greenfield or acquisition. Full control, highest cost and risk",
+  "Acquisition: buy an existing firm. Fast, with customers and brand, but expensive and hard to integrate",
+  "Strategic alliance: cooperation toward a goal without a new company, for example an equity alliance"]},
+ {id:"LR:em:3",w:"Joint ventures against licensing: benefits, costs and risks",ctx:"Asked 25-26 T2 Q1b (20 marks)",pts:[
+  "JV benefits: local knowledge, shared capital and risk, easier government approval, faster entry",
+  "JV costs: profit is shared, slower decisions, high coordination costs",
+  "JV risks: loss of control over brand and quality, conflicts between partners, leakage of know-how, partner becomes a rival",
+  "Licensing benefits: fast, cheap, no capital, the licensee carries the cost and risk, a royalty from sales",
+  "Licensing costs: only a fee, not the full profit, and little say over pricing, store experience, strategy",
+  "Licensing risks: damaged brand and uneven quality, the licensee learns and competes, counterfeits, disputes over fees",
+  "Versus full ownership: ownership keeps full control and profit but needs the most capital and carries the most risk"]},
+ {id:"LR:em:4",w:"Licensing and franchising: the risks to the owner",ctx:"Asked 24-25 T1 Q5c (10 marks)",pts:[
+  "Loss of control of quality and customer experience",
+  "Brand damage if the licensee performs poorly",
+  "The licensee learns the know-how and may become a competitor",
+  "Intellectual property leaks or is pirated, especially in weak legal systems",
+  "Cannot use profits from one country to compete in another, and cannot coordinate globally",
+  "Limited upside: only a royalty",
+  "Contract disputes and dependence on one local partner"]},
+ {id:"LR:em:5",w:"Choosing an entry mode and making a recommendation",ctx:"Asked 24-25 T2 Q4 (30 marks, Lingnan in Malaysia)",pts:[
+  "Factors: cost and capital, control over quality and brand, risk, speed, cultural distance, host government rules, local knowledge, competition",
+  "Options for a university: recruit students and teach from Hong Kong (exporting), licensing or franchising programmes to a local college",
+  "More options: a joint venture or twinning programme, a branch campus (wholly owned greenfield), or buying a local college (acquisition)",
+  "Compare each option against the factors, with a short pro and con",
+  "Recommendation: start with a partner mode (twinning or JV with an established local college): shared cost and risk, local knowledge, approvals",
+  "Keep academic quality control to protect the brand",
+  "Move to a branch campus later if enrolments justify it"]},
+ {id:"LR:em:0",w:"Which market to enter: the process and the criteria",ctx:"Asked 25-26 T1 Q1c (20 marks)",pts:[
+  "Decision 1: which markets. Decision 2: when to enter. Decision 3: on what scale",
+  "Step 1: screen countries on broad indicators and drop unsuitable ones",
+  "Step 2: estimate long-run profit potential: benefits minus costs minus risks",
+  "Benefits: market size, income per head (purchasing power), growth, demand for your product, unmet needs",
+  "Costs: tariffs and trade agreements, transport and logistics, competition, cost of doing business",
+  "Risks: political stability, legal system and property rights, inflation and currency risk, corruption",
+  "Cultural distance and language: closer markets first",
+  "Step 3: shortlist, collect detailed data, test with a low-commitment mode (export or agent), then scale up"]},
+ {id:"LR:rei:0",w:"Levels of integration",ctx:"Core · Asked 24-25 T3 Q5",pts:[
+  "Free trade area: no tariffs between members, each sets its own external tariffs",
+  "Customs union: free trade area plus a common external tariff",
+  "Common market: customs union plus free movement of labour and capital",
+  "Economic union: common market plus a common currency or harmonised policies",
+  "Political union: economic union plus shared political institutions and policies",
+  "Each level means more loss of sovereignty"]},
+ {id:"LR:rei:2",w:"Opportunities and threats for business",ctx:"Asked 24-25 T3 Q5b (10 marks)",pts:[
+  "Opportunity: a larger market with harmonised rules, lower costs, scale",
+  "Opportunity: a regional base for production and a pan-regional strategy",
+  "Threat: more competition from firms within the area",
+  "Threat: external barriers (fortress) against outsiders, and trade diversion",
+  "Threat: rules and standards change, and exposure to regional downturns",
+  "Trade creation: low-cost members replace domestic producers (gain). Trade diversion: efficient outsiders replaced by less efficient members (loss)"]}]},
+
+{id:"q2a",t:"Q2a · FDI in a command economy (totalitarianism)",n:2,tier:1,mk:50,why:"Q2 or Q3 · difficulties for a firm investing in North Korea type of country",q:[
+ {id:"LR:prof:3",w:"Q2a: the question and the three difficulties",ctx:"Your notes",pts:[
+  "Command form of political economy means totalitarianism (example: North Korea)",
+  "Make it more neutral: would you invest as a firm (FDI) in this kind of country, and what are the difficulties and problems?",
+  "1 High-level political system: total control by the state, no independent courts, risk of seizure",
+  "2 Centralisation of the supply chain by the country: logistics and transportation are state-controlled",
+  "3 Monetary system control: currencies are controlled and not freely convertible, the exchange rate is set by the state, profits cannot be sent home",
+  "Add: forced local partner, price and wage control, corruption, sanctions, reputation risk",
+  "Conclude: the risks outweigh the benefits, so choose another market or a low-commitment mode"]},
+ {id:"LR:pol:3",w:"Command economy and totalitarianism: difficulties for FDI (Q2A)",ctx:"Her briefing",pts:[
+  "Command economy: the state owns resources and decides what is produced and at what price",
+  "Totalitarianism: one party or leader controls political, economic and social life; no free press or independent courts",
+  "Difficulty 1: political system: total state control, no property rights, risk of seizure",
+  "Difficulty 2: centralisation: the state controls the supply chain, logistics, transport and quantities",
+  "Difficulty 3: monetary system: currency not convertible, state-set exchange rate, profits locked in",
+  "Further: forced partners, price and wage control, corruption, sanctions, reputation, lack of information",
+  "Compare with a free market economy: private property, prices from supply and demand, rule of law"]},
+ {id:"LR:pol:2",w:"Political and legal systems",ctx:"Core",pts:[
+  "Collectivism against individualism, and democracy against totalitarianism",
+  "Economic systems: command, free-market, mixed",
+  "Legal systems: common law (precedent, long contracts), civil law (codified), theocratic law",
+  "Contract law, product safety, product liability and intellectual property protection",
+  "Corruption lowers FDI, trade and growth",
+  "Companies prefer free-market systems with strong property rights, but those markets are also very competitive"]},
+ {id:"LR:pol:0",w:"Property rights: why they matter for growth and for foreign investors",ctx:"Asked 24-25 T1 Q1c (15 marks), 25-26 T1 Q2b (15 marks)",pts:[
+  "Property rights: the legal rights over a resource and the income from it",
+  "Strong rights give an incentive to invest, innovate and save because the return is secure",
+  "They support contract enforcement, credit (assets as collateral) and a larger tax base",
+  "They protect intellectual property (patents, copyrights, trademarks), encouraging R&D",
+  "They reduce corruption and the risk of expropriation, so growth is higher",
+  "Investors fear seizure of assets, leakage of technology, piracy, and unenforced contracts",
+  "Effect on the firm: location, entry mode (licensing is risky in weak systems) and willingness to invest at all"]},
+ {id:"LR:pol:1",w:"How to judge strong or weak property rights",ctx:"Asked 24-25 T1 Q1c",pts:[
+  "Strength of the legal system: independent courts, enforcement of contracts",
+  "Rankings: property rights indices, rule of law scores and corruption perception index",
+  "Level of corruption and extortion by officials",
+  "Intellectual property laws and enforcement: patents, copyrights, trademarks, and rates of piracy and counterfeits",
+  "History of nationalisation or expropriation",
+  "Threats from private action (theft, piracy, blackmail) and public action (excessive licences, taxation, seizure)"]},
+ {id:"LR:fdi:3",w:"Government attitudes and policy instruments, host and home",ctx:"Asked 24-25 T1 Q4 (30 marks), 25-26 T1 Q4b",pts:[
   "Three views: free market (always good), radical (exploits the host), pragmatic nationalism (judge each case on net benefit)",
   "Host encourages inward FDI with tax holidays, subsidies, free land, infrastructure and investment-promotion agencies (Country X)",
   "Host restricts inward FDI with ownership limits and sectors closed to foreigners (retail and services in Country Y)",
   "Host performance requirements: local content, exports, local hiring and technology transfer",
   "Home encourages outward FDI with insurance against foreign risk, loans, tax relief and no double taxation",
   "Home restricts outward FDI when it exports jobs, uses scarce capital or sends sensitive technology to rivals",
-  "Why promote outward FDI: growth, access to markets and resources. Why restrict it: jobs, capital, security. Sanctions are an example"]},
- {w:"Ranking FDI projects: criteria, incentives and conditions",ctx:"Asked 25-26 T2 Q2 (30 marks), class case Taiwan",pts:[
-  "Criteria: jobs created and their quality, technology and know-how transfer, exports and balance of payments, use of local suppliers, effect on local competition, sovereignty",
-  "Rank each project against the criteria, then justify the order",
-  "R&D lab: few jobs but top technology and skills, no pollution: very favourable",
-  "Export-oriented factory with local sales and many jobs, but imported inputs: moderately favourable",
-  "Resource extraction mostly exported with foreign labour: least favourable (few local jobs, resources leave)",
-  "Incentives for the best project: tax holiday, subsidies, land, infrastructure, fast-track approval",
-  "Changes for the worst: hire and train locals, local content, a joint venture with a local firm, local processing, revenue sharing"]},
- {w:"Bargaining power in negotiations with host governments (textbook)",ctx:"Asked 24-25 T3 Q4b (10 marks) · outside your notes",b:1,pts:[
-  "Outcome depends on the relative bargaining power of the firm and the host government",
-  "Factor 1: the value each side places on what the other can offer (capital, technology, jobs, market access)",
-  "Factor 2: the number of comparable alternatives each side has (other host countries, other investors)",
-  "Factor 3: each side's time horizon (who can wait longer)",
-  "A firm with scarce technology and many alternatives has strong power; a host with a big market has strong power",
-  "Applies before entry (approval, incentives) and after entry (local content, taxes, profit repatriation)"]}]},
+  "Why promote outward FDI: growth, access to markets and resources. Why restrict it: jobs, capital, security. Sanctions are an example"]}]},
 
-{id:"cul",t:"Culture: Hofstede, cultural distance, cultural literacy",n:4,tier:1,mk:115,why:"4 of 5 papers · Hofstede applied to a manager, cultural distance, cultural literacy",q:[
- {w:"Hofstede's dimensions: what each means and how it shows at work",ctx:"Asked 4 of 5",pts:[
-  "Power distance: acceptance of unequal power. High: hierarchy, orders from the top, staff rarely challenge. Low: flat, consultative",
-  "Individualism against collectivism: I against We. Individualist: personal achievement, direct talk. Collectivist: group loyalty, harmony, face",
-  "Uncertainty avoidance: tolerance of ambiguity. High: strict rules and clarity. Low: flexible, comfortable with change",
-  "Masculinity against femininity: masculine values competition, assertiveness and achievement. Feminine values cooperation, quality of life, modesty",
-  "Long-term against short-term orientation: thrift and persistence against quick results and tradition",
-  "Indulgence against restraint: free gratification of desires against strict social norms",
-  "Based on an IBM survey of 100,000 employees in 40 or more countries in the 1960s and 70s"]},
- {w:"Applying Hofstede: staff obey but never challenge, refuse overtime, promotion and skip nothing (Jim Evans)",ctx:"Asked 24-25 T2 Q2 (30 marks)",pts:[
-  "Respect, obedience and silence in meetings point to high power distance",
-  "Jim should seek input directly, in small groups or privately, and invite disagreement openly",
-  "Delegate gradually, reward initiative, and avoid public criticism",
-  "Refusing overtime even for double pay, taking all holidays and turning down promotion point to a feminine culture (low masculinity)",
-  "In a feminine culture quality of life and relationships come before money and career",
-  "Jim should adapt: reward with flexibility, recognition and team goals, not only pay and promotion",
-  "Redefine commitment: it shows through quality and cooperation, not long hours",
-  "Do not stereotype: use Hofstede as a guide, then observe individuals"]},
- {w:"Adapting a Hong Kong manager to Denmark (scores given)",ctx:"Asked 25-26 T1 Q5b (20 marks)",pts:[
-  "Power distance 68 to 18: be consultative, flatten the hierarchy, delegate, expect staff to challenge you",
-  "Individualism 25 to 74: give personal responsibility, individual goals, recognition and rewards, direct communication",
-  "Uncertainty avoidance 29 to 23: both low, so little change, keep flexibility",
-  "Masculinity 57 to 16: more cooperation and consensus, less aggressive competition, respect work-life balance",
-  "Quality of life and equality count: avoid pressure for overtime and status symbols",
-  "Also: learn local norms and language, use local managers, avoid stereotyping",
-  "Conclude: the biggest changes are power distance, individualism and masculinity"]},
- {w:"Cultural distance and its effect on investment decisions",ctx:"Asked 25-26 T1 Q4a (15 marks)",pts:[
-  "Cultural distance: how different the home and host cultures are",
-  "Greater distance means more difficulty and a larger liability of foreignness: less knowledge, more misunderstanding, higher cost",
-  "Firms usually enter culturally close markets first and move to distant ones as they gain experience",
-  "It affects location choice: a close market can win unless a distant one offers much better profit potential",
-  "It affects entry mode and control: a joint venture with a local partner, or a wholly owned subsidiary for tight control (studies disagree)",
-  "It affects management: more training, local managers, adapting products and HR practices",
-  "It raises perceived risk, so the firm demands a higher return or invests in steps"]},
- {w:"Cultural literacy: risks of being ill-informed and strategies",ctx:"Asked 24-25 T3 Q1b (20 marks)",pts:[
-  "Implications of cultural differences: marketing, negotiation, management and motivation, ethics, business practices",
-  "Risks: offend customers or partners, mis-targeted products and slogans, failed negotiations",
-  "Risks: low morale, high turnover, poor leadership, loss of reputation",
-  "Risk: legal or ethical breaches, such as gifts and bribery",
-  "Strategy: cross-cultural and language training for managers",
-  "Strategy: hire local managers, partners and advisers, or enter through a joint venture",
-  "Strategy: research the market, pilot first, adapt products and practices, avoid stereotyping",
-  "Cross-cultural literacy: understand and respect other cultures without stereotyping"]},
- {w:"Purpose and criticisms of Hofstede's framework",ctx:"Asked 25-26 T2 Q4 (30 marks)",pts:[
-  "Purpose: compare national cultures along dimensions that predict work-related values",
-  "Helps a businessperson adapt leadership, motivation, communication and negotiation, and choose markets",
-  "Criticism 1: one company only (IBM), one type of employee, so not representative",
-  "Criticism 2: data from the 1960s and 70s: culture changes, but the scores are static",
-  "Criticism 3: assumes one nation equals one culture, ignoring subcultures and diversity within a country",
-  "Criticism 4: averages hide individuals and invite stereotypes",
-  "Criticism 5: limited dimensions, a Western bias in the questionnaire and little explanation of causes",
-  "Conclusion: useful as a guide, not a rule"]},
- {w:"What shapes a culture, and values and norms",ctx:"Core",pts:[
-  "Culture: a system of values and norms shared by a group, a design for living",
-  "Values: beliefs about what is good or bad. Norms: the rules of behaviour",
-  "Norms split into folkways (etiquette) and mores (core rules)",
-  "Determinants: social structure, religion, language, education, political and economic philosophy",
-  "Culture is learned, not genetic, and it changes over time",
-  "Why it matters: marketing, negotiation, management and leadership"]},
- {w:"Running a factory under one Hofstede dimension (Q4A)",ctx:"Her briefing",pts:[
-  "Power distance: high means top-down decisions, formal titles, clear supervision; low means consultation and empowered workers",
-  "Individualism: individual pay, targets and promotion; collectivism: team bonuses, group loyalty, hiring by recommendation",
-  "Uncertainty avoidance: high means detailed rules, written procedures, job security, slow change; low means flexibility and risk-taking",
-  "Masculinity: competition, performance pay, clear career ladder; femininity: cooperation, work-life balance, quality of life",
-  "Long-term orientation: training, savings and investment in the future; short-term: quick results, respect for tradition",
-  "Indulgence: leisure, breaks and perks matter; restraint: strict norms, discipline",
-  "Structure: define, say what it means for the plant, give two or three policies (decision-making, rewards, HR), then the limits"]}]},
-
-{id:"eth",t:"Ethics, CSR and supply chain",n:5,tier:1,mk:100,why:"3 of 5 papers · ethical dilemmas abroad, human rights, pollution, supplier behaviour",q:[
- {w:"Why ethical dilemmas are more common and harder to solve in international business",ctx:"Asked 24-25 T1 Q2a, 25-26 T2 Q3a",pts:[
-  "Countries differ in laws, culture, economic development and political systems, so what is acceptable differs",
-  "Weak or different local laws and enforcement leave no clear rule",
-  "Home and host standards conflict: which standard applies?",
-  "Cultural relativism against universal values",
-  "Distance and decentralised operations make behaviour hard to monitor",
-  "Long supply chains: abuses by subcontractors can damage the brand",
-  "Pressure from cost competition: a race to the bottom",
-  "Greater scrutiny: media and the internet spread any scandal, and the stakes are higher"]},
- {w:"Defending multinationals against pollution criticism",ctx:"Asked 24-25 T1 Q2b (15 marks)",pts:[
-  "Most firms choose locations for costs, markets and resources, not lax rules: evidence of pollution havens is limited",
-  "Multinationals bring cleaner technology and global standards (for example ISO 14001)",
-  "FDI raises income and tax revenue, which lets countries tighten regulation later",
-  "They follow host law: setting standards is the government's role and its trade-off between growth and environment",
-  "Consumers, investors and NGOs punish polluters, so reputation pushes firms to higher standards",
-  "Local firms often pollute more, and consumers in rich countries share the responsibility",
-  "Admit the truth in part: some firms exploit weak rules (the tragedy of the commons)"]},
- {w:"Should firms operate where human rights are not protected?",ctx:"Asked 25-26 T1 Q2a (15 marks)",pts:[
-  "Against operating: complicity, legitimises the regime, reputational risk, consumer boycotts, moral duty",
-  "Precedent: companies leaving apartheid South Africa added pressure for change",
-  "For operating: jobs and income help people, engagement spreads standards, withdrawal hurts the poor",
-  "A competitor with lower standards would take the market",
-  "Investors expect the firm to protect shareholder value",
-  "Middle path: stay with a strict code of conduct, supplier audits and refusal to take part in abuses",
-  "Leave as the last resort when the firm cannot avoid complicity"]},
- {w:"Responsibility for suppliers and subcontractors; actions to ensure ethical behaviour",ctx:"Asked 25-26 T2 Q3b (20 marks)",pts:[
-  "Agree: stakeholders blame the brand (Nike, Rana Plaza), reputation, laws on due diligence, the firm profits from the supplier's low costs",
-  "Disagree: suppliers are independent firms, control is costly, higher costs lose price competitiveness, local law governs",
-  "A balanced answer: responsibility for what the firm can influence",
-  "Action: a supplier code of conduct written into the contract",
-  "Action: supplier selection criteria and audits, announced and unannounced, by third parties",
-  "Action: certification (Fairtrade, SA8000, ISO), training and help to improve",
-  "Action: traceability with IT, long-term relationships and fair prices, and a hotline for whistleblowers",
-  "Action: penalties and ending contracts after breaches, and cooperation with NGOs and industry bodies"]},
- {w:"Seven managerial actions, CSR and sustainability",ctx:"Core",pts:[
-  "1 Hire and promote people with strong ethics",
-  "2 Build an ethical culture and leadership, with a code of conduct",
-  "3 Put ethical criteria in decision-making",
-  "4 Appoint ethics officers (ombudsperson)",
-  "5 Moral courage: walk away from profitable but unethical deals and protect those who speak up",
-  "6 Make CSR a cornerstone of enterprise policy",
-  "7 Pursue sustainable strategies",
-  "CSR: a firm is accountable for its impact on all stakeholders. Sustainability: meet today's needs without compromising future generations"]},
- {w:"Four ethical issue areas",ctx:"Core",pts:[
-  "Employment practices: wages, conditions, discrimination, child labour",
-  "Human rights: freedom of association, speech and movement",
-  "Environmental pollution: the tragedy of the commons, a shared resource used up with no one paying",
-  "Corruption: bribes to public officials or private side payments. US law bans bribing foreign officials",
-  "Sourcing terms: outsourcing, offshoring, nearshoring, insourcing"]},
- {w:"Universalism and relativism (Q4B)",ctx:"Her briefing",pts:[
-  "Cultural or ethical relativism: right and wrong depend on the local culture, so when in Rome do as the Romans do",
-  "Relativism criticism: it allows practices that harm people (child labour, bribery) and gives no way to judge",
-  "Universalism: some moral principles apply to everyone in every culture, such as basic human rights",
-  "Universalism criticism: it can impose one culture's values on others",
-  "In practice: a multinational sets a firm-wide minimum (code of conduct) and adapts the details to local culture",
-  "Example: a firm refuses child labour everywhere (universal) but adapts working hours and holidays to local custom",
-  "Say which you favour and why"]},
- {w:"Codes of ethics and CSR in a multinational (Q4B)",ctx:"Her briefing",pts:[
-  "A code of ethics: written rules on conduct, applied to employees and often to suppliers",
-  "To work it needs leadership example, training, reporting channels and consequences",
-  "CSR: the firm is accountable to all stakeholders, not only shareholders",
-  "CSR links: sustainability, fair labour, anti-corruption, community",
-  "Benefits: reputation, trust, fewer scandals; costs: money and slower decisions",
-  "A code on paper without enforcement is just public relations"]},
- {w:"Corruption and its harm to multinationals (Q5A: the ICAC talk)",ctx:"Her briefing",pts:[
-  "Corruption: abuse of public or private power for private gain (bribes, favours, facilitation payments)",
-  "Stakeholders harmed: honest competitors, employees pushed to break rules, customers paying more, shareholders, the local community and government",
-  "Economic systems harmed: markets stop rewarding the best firm, costs and uncertainty rise, FDI and growth fall",
-  "Legal systems harmed: contracts and property rights are not enforced, courts lose trust, the rule of law is weakened",
-  "For the multinational: bribery law exposure at home (US Foreign Corrupt Practices Act, UK Bribery Act), fines, reputation damage",
-  "Hong Kong example: the ICAC and the Prevention of Bribery Ordinance, strong enforcement is part of the city's business appeal",
-  "Protection: code of conduct, due diligence on agents, training, whistleblowing line"]}]},
-
-{id:"glo",t:"Globalisation, technology and de-globalisation",n:1,tier:2,mk:80,why:"3 of 5 papers · technology as a driver, benefits and drawbacks, de-globalisation",q:[
- {w:"Globalisation: definition, two facets, two drivers",ctx:"Asked 24-25 T2 Q5a (10 marks)",pts:[
+{id:"q2b",t:"Q2b · trends and advantages of globalisation, with examples",n:1,tier:1,mk:60,why:"Q2 or Q3 · examples (countries), GDP, purchasing power, protectionism from foreign supply chains",q:[
+ {id:"LR:prof:4",w:"Q2b: the question and how to answer",ctx:"Your notes",pts:[
+  "Explain the trends and advantages of globalisation, and use examples (countries)",
+  "Use course concepts: GDP, purchasing power (PP), protectionism and reliance on foreign supply chains",
+  "Trend: trade and investment grew faster than world output; supply chains spread across countries",
+  "Advantages: higher GDP, cheaper goods raise purchasing power, scale, jobs in exporting industries (China, Vietnam, Germany)",
+  "Reverse trend: deglobalisation: tariffs, reshoring, protection from foreign supply chains, national security",
+  "The earlier class briefing adds: think as Donald Trump (trade deficit lowers GDP, protect jobs); the disadvantages of globalisation are the arguments for deglobalisation",
+  "Conclude: who gains, who loses, and what a firm should do"]},
+ {id:"LR:glo:0",w:"Globalisation: definition, two facets, two drivers",ctx:"Asked 24-25 T2 Q5a (10 marks)",pts:[
   "Globalisation: a more integrated and interdependent world economy, with lower barriers to flows of goods, services, capital, people and ideas",
   "Globalisation of markets: national markets merge into one global marketplace as tastes converge (Coca-Cola, McDonald's, Apple)",
   "Globalisation of production: source goods and services from wherever cost and quality are best (the Boeing Dreamliner)",
@@ -438,7 +330,7 @@ LMLAST.BUS2108=[
   "Driver 2: technological change in communications and transportation",
   "Institutions: WTO, IMF, World Bank, UN, G20",
   "Evidence: trade and FDI have grown faster than world output for 50 years"]},
- {w:"How technology drives globalisation of markets and of production",ctx:"Asked 24-25 T3 Q1a (20 marks), 25-26 T2 Q5a (15 marks)",pts:[
+ {id:"LR:glo:1",w:"How technology drives globalisation of markets and of production",ctx:"Asked 24-25 T3 Q1a (20 marks), 25-26 T2 Q5a (15 marks)",pts:[
   "Communications: microprocessor and Moore's law, the internet, social media, e-commerce",
   "Transport: jets, containerisation, superfreighters, which lower cost and time",
   "Markets: firms reach consumers worldwide directly online without traditional retail, and tastes converge",
@@ -446,7 +338,7 @@ LMLAST.BUS2108=[
   "Automation and AI cut labour costs, improve efficiency and inventory control, and lower cost per unit",
   "Implications for the firm: lower cost, wider reach, more competition, dependence on technology, cyber risk",
   "Apply it to the company in the case: automation, dispersed plants, direct online selling"]},
- {w:"Benefits and drawbacks of globalisation",ctx:"Asked 24-25 T2 Q5b, c (20 marks)",pts:[
+ {id:"LR:glo:2",w:"Benefits and drawbacks of globalisation",ctx:"Asked 24-25 T2 Q5b, c (20 marks)",pts:[
   "Benefit: specialisation and comparative advantage raise efficiency",
   "Benefit: lower prices, more choice and quality for consumers",
   "Benefit: millions lifted out of poverty, faster diffusion of technology and capital",
@@ -455,7 +347,7 @@ LMLAST.BUS2108=[
   "Drawback: environmental harm and a race to the bottom, loss of sovereignty to supranational bodies",
   "Drawback: cultural homogenisation, tax avoidance, and fast spread of crises and disease",
   "Conclusion: neither wholly good nor bad, it depends on the stakeholder"]},
- {w:"De-globalisation: causes and consequences",ctx:"Asked 25-26 T2 Q5b (15 marks)",pts:[
+ {id:"LR:glo:3",w:"De-globalisation: causes and consequences",ctx:"Asked 25-26 T2 Q5b (15 marks)",pts:[
   "Cause: backlash after the 2008 crisis, inequality and job losses in manufacturing",
   "Cause: nationalism and populism (Brexit, Trump's tariffs)",
   "Cause: rivalry and security concerns (US and China, Huawei, export controls)",
@@ -465,31 +357,15 @@ LMLAST.BUS2108=[
   "Consequence: re-shoring, nearshoring and friend-shoring, regional blocs",
   "Consequence: developing exporters lose jobs, trade wars through retaliation, and fewer gains from competition and innovation"]}]},
 
-{id:"tt",t:"Trade theory, new trade theory and Porter's diamond",n:6,tier:1,mk:110,why:"3 of 5 papers · comparative advantage numerical question, Porter's diamond, first mover",q:[
- {w:"Mercantilism, absolute advantage, comparative advantage",ctx:"Asked 24-25 T2 Q3 (30 marks)",pts:[
-  "Mercantilism: build a trade surplus, exports good and imports bad: trade as a zero-sum game",
-  "Absolute advantage (Smith): a country makes a good more efficiently than any other, so specialise and trade",
-  "Comparative advantage (Ricardo): specialise in what you make relatively better, even if another country is better at everything",
-  "Opportunity cost decides: the country with the lower opportunity cost specialises in that good",
-  "Trade is a positive-sum game: world output rises and all can gain",
-  "Assumptions: two countries and two goods, no transport costs, resources mobile within a country, constant returns",
-  "Qualification: real jobs are lost in some sectors (Samuelson)"]},
- {w:"The Ireland and Italy question: how to answer",ctx:"Asked 24-25 T2 Q3",pts:[
-  "Step 1: before trade. Ireland: 200 units each, 20 tonnes potatoes and 5 cases wine. Italy: 8 tonnes potatoes and 10 cases wine",
-  "Step 2: opportunity costs. Ireland: 1 tonne potatoes costs 0.25 case of wine. Italy: 1 tonne costs 1.25 cases",
-  "Step 3: Ireland has the comparative advantage in potatoes, Italy in wine",
-  "Step 4: specialise. Ireland: 400 ÷ 10 = 40 tonnes. Italy: 400 ÷ 20 = 20 cases of wine",
-  "Step 5: trade 18 tonnes for 18 cases. Ireland: 22 tonnes and 18 cases (more of both). Italy: 18 tonnes and 2 cases",
-  "World output rises: from 28 tonnes and 15 cases to 40 tonnes and 20 cases",
-  "Ireland gains both goods. Italy gains 10 tonnes but loses 8 cases; at home 8 cases would free only 6.4 tonnes, so Italy still gains",
-  "Present it in a before and after table and say who benefits"]},
- {w:"Heckscher-Ohlin and new trade theory",ctx:"Core · 24-25 T1 Q1b",pts:[
-  "Heckscher-Ohlin: countries export goods that use their abundant factors intensively and import those using scarce factors",
-  "New trade theory: economies of scale and first-mover advantage explain trade between similar countries",
-  "In industries with big scale economies only a few firms can survive, and the first mover gets a lasting advantage",
-  "Implication: governments may help firms become first movers (strategic trade policy)",
-  "Chance and early advantage, not only endowments, can decide who wins"]},
- {w:"Porter's diamond",ctx:"Asked 24-25 T3 Q2b (20 marks)",pts:[
+{id:"q3a",t:"Q3a · Porter's diamond with your own example",n:6,tier:1,mk:70,why:"Q3 · all six elements, example not Canada (South Korean plastic surgery tourism)",q:[
+ {id:"LR:prof:5",w:"Q3a: what your notes say it asks",ctx:"Your notes",pts:[
+  "Porter's diamond theory of national competitive advantage",
+  "You must use the six elements to explain the whole theory better",
+  "Use an example, not Canada: South Korean plastic surgery tourism",
+  "Six: demand conditions; firm strategy, structure and rivalry; factor conditions; related and supporting industries; government policy; chance",
+  "For each element give one concrete fact from your example, then show how they reinforce each other",
+  "Finish with what it means for a firm from that country or for a foreign entrant"]},
+ {id:"LR:tt:3",w:"Porter's diamond",ctx:"Asked 24-25 T3 Q2b (20 marks)",pts:[
   "Factor conditions: skilled labour, technology, infrastructure, resources",
   "Demand conditions: sophisticated, demanding home customers push firms to innovate",
   "Related and supporting industries: strong suppliers and clusters",
@@ -497,13 +373,7 @@ LMLAST.BUS2108=[
   "Two outside forces: government (policy, regulation, subsidies) and chance (shocks, new technology)",
   "The attributes reinforce each other: a nation's firms win where the diamond is strong",
   "Apply each attribute to the company in the case, then say what it means for new entrants"]},
- {w:"The case for free trade and its limits",ctx:"Core",pts:[
-  "Free trade: no quotas or duties on what citizens buy and sell abroad",
-  "Gains: more output, lower prices, more variety, faster growth (compare China before and after opening)",
-  "Costs: job losses in protected sectors, adjustment pain, dependence on imports",
-  "Free trade is rarely complete: governments still intervene",
-  "No theory is perfect: each has assumptions that fail in real life"]},
- {w:"Porter's diamond applied: a worked example (South Korean plastic surgery tourism)",ctx:"Her suggestion for Q3A · adapt it",pts:[
+ {id:"LR:tt:5",w:"Porter's diamond applied: a worked example (South Korean plastic surgery tourism)",ctx:"Her suggestion for Q3A · adapt it",pts:[
   "Factor conditions: highly trained surgeons, modern clinics and hospitals clustered in Gangnam, strong digital and transport infrastructure",
   "Demand conditions: very demanding home customers with high beauty standards push clinics to innovate",
   "Related and supporting industries: cosmetics, K-beauty, medical tourism agencies, hotels, interpreters, airlines",
@@ -512,53 +382,231 @@ LMLAST.BUS2108=[
   "Chance: the global rise of K-pop and Korean dramas (Hallyu) raised demand abroad; COVID closed the borders",
   "Link: the attributes reinforce each other, so a country wins where the whole diamond is strong"]}]},
 
-{id:"pol",t:"Political economy and property rights",n:2,tier:2,mk:60,why:"2 of 5 papers · property rights, legal systems and foreign investors",q:[
- {w:"Property rights: why they matter for growth and for foreign investors",ctx:"Asked 24-25 T1 Q1c (15 marks), 25-26 T1 Q2b (15 marks)",pts:[
-  "Property rights: the legal rights over a resource and the income from it",
-  "Strong rights give an incentive to invest, innovate and save because the return is secure",
-  "They support contract enforcement, credit (assets as collateral) and a larger tax base",
-  "They protect intellectual property (patents, copyrights, trademarks), encouraging R&D",
-  "They reduce corruption and the risk of expropriation, so growth is higher",
-  "Investors fear seizure of assets, leakage of technology, piracy, and unenforced contracts",
-  "Effect on the firm: location, entry mode (licensing is risky in weak systems) and willingness to invest at all"]},
- {w:"How to judge strong or weak property rights",ctx:"Asked 24-25 T1 Q1c",pts:[
-  "Strength of the legal system: independent courts, enforcement of contracts",
-  "Rankings: property rights indices, rule of law scores and corruption perception index",
-  "Level of corruption and extortion by officials",
-  "Intellectual property laws and enforcement: patents, copyrights, trademarks, and rates of piracy and counterfeits",
-  "History of nationalisation or expropriation",
-  "Threats from private action (theft, piracy, blackmail) and public action (excessive licences, taxation, seizure)"]},
- {w:"Political and legal systems",ctx:"Core",pts:[
-  "Collectivism against individualism, and democracy against totalitarianism",
-  "Economic systems: command, free-market, mixed",
-  "Legal systems: common law (precedent, long contracts), civil law (codified), theocratic law",
-  "Contract law, product safety, product liability and intellectual property protection",
-  "Corruption lowers FDI, trade and growth",
-  "Companies prefer free-market systems with strong property rights, but those markets are also very competitive"]},
- {w:"Command economy and totalitarianism: difficulties for FDI (Q2A)",ctx:"Her briefing",pts:[
-  "Command economy: the state owns resources and decides what is produced and at what price",
-  "Totalitarianism: one party or leader controls political, economic and social life; no free press or independent courts",
-  "Difficulty 1: political system: total state control, no property rights, risk of seizure",
-  "Difficulty 2: centralisation: the state controls the supply chain, logistics, transport and quantities",
-  "Difficulty 3: monetary system: currency not convertible, state-set exchange rate, profits locked in",
-  "Further: forced partners, price and wage control, corruption, sanctions, reputation, lack of information",
-  "Compare with a free market economy: private property, prices from supply and demand, rule of law"]}]},
+{id:"q3b",t:"Q3b · comparative advantage with a calculation",n:6,tier:1,mk:50,why:"Q3 · base yourself on the data of the case, calculate, textbook examples",q:[
+ {id:"LR:prof:6",w:"Q3b: what your notes say it asks",ctx:"Your notes",pts:[
+  "Comparative advantage: base yourself on the data of the case",
+  "Do the calculations (opportunity cost of each good in each country)",
+  "The country with the lower opportunity cost has the comparative advantage",
+  "Show a before and after table and say who gains",
+  "She recommends the textbook examples to practise"]},
+ {id:"LR:tt:0",w:"Mercantilism, absolute advantage, comparative advantage",ctx:"Asked 24-25 T2 Q3 (30 marks)",pts:[
+  "Mercantilism: build a trade surplus, exports good and imports bad: trade as a zero-sum game",
+  "Absolute advantage (Smith): a country makes a good more efficiently than any other, so specialise and trade",
+  "Comparative advantage (Ricardo): specialise in what you make relatively better, even if another country is better at everything",
+  "Opportunity cost decides: the country with the lower opportunity cost specialises in that good",
+  "Trade is a positive-sum game: world output rises and all can gain",
+  "Assumptions: two countries and two goods, no transport costs, resources mobile within a country, constant returns",
+  "Qualification: real jobs are lost in some sectors (Samuelson)"]},
+ {id:"LR:tt:1",w:"The Ireland and Italy question: how to answer",ctx:"Asked 24-25 T2 Q3",pts:[
+  "Step 1: before trade. Ireland: 200 units each, 20 tonnes potatoes and 5 cases wine. Italy: 8 tonnes potatoes and 10 cases wine",
+  "Step 2: opportunity costs. Ireland: 1 tonne potatoes costs 0.25 case of wine. Italy: 1 tonne costs 1.25 cases",
+  "Step 3: Ireland has the comparative advantage in potatoes, Italy in wine",
+  "Step 4: specialise. Ireland: 400 ÷ 10 = 40 tonnes. Italy: 400 ÷ 20 = 20 cases of wine",
+  "Step 5: trade 18 tonnes for 18 cases. Ireland: 22 tonnes and 18 cases (more of both). Italy: 18 tonnes and 2 cases",
+  "World output rises: from 28 tonnes and 15 cases to 40 tonnes and 20 cases",
+  "Ireland gains both goods. Italy gains 10 tonnes but loses 8 cases; at home 8 cases would free only 6.4 tonnes, so Italy still gains",
+  "Present it in a before and after table and say who benefits"]},
+ {id:"LR:tt:4",w:"The case for free trade and its limits",ctx:"Core",pts:[
+  "Free trade: no quotas or duties on what citizens buy and sell abroad",
+  "Gains: more output, lower prices, more variety, faster growth (compare China before and after opening)",
+  "Costs: job losses in protected sectors, adjustment pain, dependence on imports",
+  "Free trade is rarely complete: governments still intervene",
+  "No theory is perfect: each has assumptions that fail in real life"]}]},
 
-{id:"fx",t:"Foreign exchange: inflation, PPP, hedging",n:10,tier:2,mk:60,why:"2 of 5 papers · one numerical question: PPP or a forward contract",q:[
- {w:"Inflation and the exchange rate",ctx:"Asked 24-25 T1 Q3a (10 marks)",pts:[
+{id:"q4a",t:"Q4a · one Hofstede dimension in your company",n:4,tier:1,mk:90,why:"Q4 · scenario: how one dimension affects policies, management, procedures, your role",q:[
+ {id:"LR:prof:7",w:"Q4a: what your notes say it asks",ctx:"Your notes",pts:[
+  "One Hofstede dimension: a scenario of how this dimension will affect your company's policies, management and procedures",
+  "Your role as a business person: you set up a factory, how do you run it under this dimension?",
+  "Structure: define the dimension, high against low, then two or three policies (decision-making, rewards, HR), then the limits",
+  "End with the risk of stereotypes and what you would adapt first"]},
+ {id:"LR:cul:0",w:"Hofstede's dimensions: what each means and how it shows at work",ctx:"Asked 4 of 5",pts:[
+  "Power distance: acceptance of unequal power. High: hierarchy, orders from the top, staff rarely challenge. Low: flat, consultative",
+  "Individualism against collectivism: I against We. Individualist: personal achievement, direct talk. Collectivist: group loyalty, harmony, face",
+  "Uncertainty avoidance: tolerance of ambiguity. High: strict rules and clarity. Low: flexible, comfortable with change",
+  "Masculinity against femininity: masculine values competition, assertiveness and achievement. Feminine values cooperation, quality of life, modesty",
+  "Long-term against short-term orientation: thrift and persistence against quick results and tradition",
+  "Indulgence against restraint: free gratification of desires against strict social norms",
+  "Based on an IBM survey of 100,000 employees in 40 or more countries in the 1960s and 70s"]},
+ {id:"LR:cul:7",w:"Running a factory under one Hofstede dimension (Q4A)",ctx:"Her briefing",pts:[
+  "Power distance: high means top-down decisions, formal titles, clear supervision; low means consultation and empowered workers",
+  "Individualism: individual pay, targets and promotion; collectivism: team bonuses, group loyalty, hiring by recommendation",
+  "Uncertainty avoidance: high means detailed rules, written procedures, job security, slow change; low means flexibility and risk-taking",
+  "Masculinity: competition, performance pay, clear career ladder; femininity: cooperation, work-life balance, quality of life",
+  "Long-term orientation: training, savings and investment in the future; short-term: quick results, respect for tradition",
+  "Indulgence: leisure, breaks and perks matter; restraint: strict norms, discipline",
+  "Structure: define, say what it means for the plant, give two or three policies (decision-making, rewards, HR), then the limits"]},
+ {id:"LR:cul:1",w:"Applying Hofstede: staff obey but never challenge, refuse overtime, promotion and skip nothing (Jim Evans)",ctx:"Asked 24-25 T2 Q2 (30 marks)",pts:[
+  "Respect, obedience and silence in meetings point to high power distance",
+  "Jim should seek input directly, in small groups or privately, and invite disagreement openly",
+  "Delegate gradually, reward initiative, and avoid public criticism",
+  "Refusing overtime even for double pay, taking all holidays and turning down promotion point to a feminine culture (low masculinity)",
+  "In a feminine culture quality of life and relationships come before money and career",
+  "Jim should adapt: reward with flexibility, recognition and team goals, not only pay and promotion",
+  "Redefine commitment: it shows through quality and cooperation, not long hours",
+  "Do not stereotype: use Hofstede as a guide, then observe individuals"]},
+ {id:"LR:cul:2",w:"Adapting a Hong Kong manager to Denmark (scores given)",ctx:"Asked 25-26 T1 Q5b (20 marks)",pts:[
+  "Power distance 68 to 18: be consultative, flatten the hierarchy, delegate, expect staff to challenge you",
+  "Individualism 25 to 74: give personal responsibility, individual goals, recognition and rewards, direct communication",
+  "Uncertainty avoidance 29 to 23: both low, so little change, keep flexibility",
+  "Masculinity 57 to 16: more cooperation and consensus, less aggressive competition, respect work-life balance",
+  "Quality of life and equality count: avoid pressure for overtime and status symbols",
+  "Also: learn local norms and language, use local managers, avoid stereotyping",
+  "Conclude: the biggest changes are power distance, individualism and masculinity"]},
+ {id:"LR:cul:3",w:"Cultural distance and its effect on investment decisions",ctx:"Asked 25-26 T1 Q4a (15 marks)",pts:[
+  "Cultural distance: how different the home and host cultures are",
+  "Greater distance means more difficulty and a larger liability of foreignness: less knowledge, more misunderstanding, higher cost",
+  "Firms usually enter culturally close markets first and move to distant ones as they gain experience",
+  "It affects location choice: a close market can win unless a distant one offers much better profit potential",
+  "It affects entry mode and control: a joint venture with a local partner, or a wholly owned subsidiary for tight control (studies disagree)",
+  "It affects management: more training, local managers, adapting products and HR practices",
+  "It raises perceived risk, so the firm demands a higher return or invests in steps"]},
+ {id:"LR:cul:5",w:"Purpose and criticisms of Hofstede's framework",ctx:"Asked 25-26 T2 Q4 (30 marks)",pts:[
+  "Purpose: compare national cultures along dimensions that predict work-related values",
+  "Helps a businessperson adapt leadership, motivation, communication and negotiation, and choose markets",
+  "Criticism 1: one company only (IBM), one type of employee, so not representative",
+  "Criticism 2: data from the 1960s and 70s: culture changes, but the scores are static",
+  "Criticism 3: assumes one nation equals one culture, ignoring subcultures and diversity within a country",
+  "Criticism 4: averages hide individuals and invite stereotypes",
+  "Criticism 5: limited dimensions, a Western bias in the questionnaire and little explanation of causes",
+  "Conclusion: useful as a guide, not a rule"]},
+ {id:"LR:cul:4",w:"Cultural literacy: risks of being ill-informed and strategies",ctx:"Asked 24-25 T3 Q1b (20 marks)",pts:[
+  "Implications of cultural differences: marketing, negotiation, management and motivation, ethics, business practices",
+  "Risks: offend customers or partners, mis-targeted products and slogans, failed negotiations",
+  "Risks: low morale, high turnover, poor leadership, loss of reputation",
+  "Risk: legal or ethical breaches, such as gifts and bribery",
+  "Strategy: cross-cultural and language training for managers",
+  "Strategy: hire local managers, partners and advisers, or enter through a joint venture",
+  "Strategy: research the market, pilot first, adapt products and practices, avoid stereotyping",
+  "Cross-cultural literacy: understand and respect other cultures without stereotyping"]},
+ {id:"LR:cul:6",w:"What shapes a culture, and values and norms",ctx:"Core",pts:[
+  "Culture: a system of values and norms shared by a group, a design for living",
+  "Values: beliefs about what is good or bad. Norms: the rules of behaviour",
+  "Norms split into folkways (etiquette) and mores (core rules)",
+  "Determinants: social structure, religion, language, education, political and economic philosophy",
+  "Culture is learned, not genetic, and it changes over time",
+  "Why it matters: marketing, negotiation, management and leadership"]}]},
+
+{id:"q4b",t:"Q4b · universalism and relativism, ethical duties, CSR",n:5,tier:1,mk:80,why:"Q4 · explain both theories, plus the cost of ethical behaviour and CSR",q:[
+ {id:"LR:prof:8",w:"Q4b: what your notes say it asks",ctx:"Your notes",pts:[
+  "Universalism and relativism = ethical duties: explain the theories",
+  "Also talk about the cost of ethical behaviour (your note reads \"cost of average\", check) and CSR",
+  "Give an example for each theory",
+  "Conclude with what a multinational should do when local and home standards differ"]},
+ {id:"LR:eth:6",w:"Universalism and relativism (Q4B)",ctx:"Her briefing",pts:[
+  "Cultural or ethical relativism: right and wrong depend on the local culture, so when in Rome do as the Romans do",
+  "Relativism criticism: it allows practices that harm people (child labour, bribery) and gives no way to judge",
+  "Universalism: some moral principles apply to everyone in every culture, such as basic human rights",
+  "Universalism criticism: it can impose one culture's values on others",
+  "In practice: a multinational sets a firm-wide minimum (code of conduct) and adapts the details to local culture",
+  "Example: a firm refuses child labour everywhere (universal) but adapts working hours and holidays to local custom",
+  "Say which you favour and why"]},
+ {id:"LR:eth:7",w:"Codes of ethics and CSR in a multinational (Q4B)",ctx:"Her briefing",pts:[
+  "A code of ethics: written rules on conduct, applied to employees and often to suppliers",
+  "To work it needs leadership example, training, reporting channels and consequences",
+  "CSR: the firm is accountable to all stakeholders, not only shareholders",
+  "CSR links: sustainability, fair labour, anti-corruption, community",
+  "Benefits: reputation, trust, fewer scandals; costs: money and slower decisions",
+  "A code on paper without enforcement is just public relations"]},
+ {id:"LR:eth:4",w:"Seven managerial actions, CSR and sustainability",ctx:"Core",pts:[
+  "1 Hire and promote people with strong ethics",
+  "2 Build an ethical culture and leadership, with a code of conduct",
+  "3 Put ethical criteria in decision-making",
+  "4 Appoint ethics officers (ombudsperson)",
+  "5 Moral courage: walk away from profitable but unethical deals and protect those who speak up",
+  "6 Make CSR a cornerstone of enterprise policy",
+  "7 Pursue sustainable strategies",
+  "CSR: a firm is accountable for its impact on all stakeholders. Sustainability: meet today's needs without compromising future generations"]},
+ {id:"LR:eth:5",w:"Four ethical issue areas",ctx:"Core",pts:[
+  "Employment practices: wages, conditions, discrimination, child labour",
+  "Human rights: freedom of association, speech and movement",
+  "Environmental pollution: the tragedy of the commons, a shared resource used up with no one paying",
+  "Corruption: bribes to public officials or private side payments. US law bans bribing foreign officials",
+  "Sourcing terms: outsourcing, offshoring, nearshoring, insourcing"]},
+ {id:"LR:eth:0",w:"Why ethical dilemmas are more common and harder to solve in international business",ctx:"Asked 24-25 T1 Q2a, 25-26 T2 Q3a",pts:[
+  "Countries differ in laws, culture, economic development and political systems, so what is acceptable differs",
+  "Weak or different local laws and enforcement leave no clear rule",
+  "Home and host standards conflict: which standard applies?",
+  "Cultural relativism against universal values",
+  "Distance and decentralised operations make behaviour hard to monitor",
+  "Long supply chains: abuses by subcontractors can damage the brand",
+  "Pressure from cost competition: a race to the bottom",
+  "Greater scrutiny: media and the internet spread any scandal, and the stakes are higher"]},
+ {id:"LR:eth:2",w:"Should firms operate where human rights are not protected?",ctx:"Asked 25-26 T1 Q2a (15 marks)",pts:[
+  "Against operating: complicity, legitimises the regime, reputational risk, consumer boycotts, moral duty",
+  "Precedent: companies leaving apartheid South Africa added pressure for change",
+  "For operating: jobs and income help people, engagement spreads standards, withdrawal hurts the poor",
+  "A competitor with lower standards would take the market",
+  "Investors expect the firm to protect shareholder value",
+  "Middle path: stay with a strict code of conduct, supplier audits and refusal to take part in abuses",
+  "Leave as the last resort when the firm cannot avoid complicity"]},
+ {id:"LR:eth:1",w:"Defending multinationals against pollution criticism",ctx:"Asked 24-25 T1 Q2b (15 marks)",pts:[
+  "Most firms choose locations for costs, markets and resources, not lax rules: evidence of pollution havens is limited",
+  "Multinationals bring cleaner technology and global standards (for example ISO 14001)",
+  "FDI raises income and tax revenue, which lets countries tighten regulation later",
+  "They follow host law: setting standards is the government's role and its trade-off between growth and environment",
+  "Consumers, investors and NGOs punish polluters, so reputation pushes firms to higher standards",
+  "Local firms often pollute more, and consumers in rich countries share the responsibility",
+  "Admit the truth in part: some firms exploit weak rules (the tragedy of the commons)"]},
+ {id:"LR:eth:3",w:"Responsibility for suppliers and subcontractors; actions to ensure ethical behaviour",ctx:"Asked 25-26 T2 Q3b (20 marks)",pts:[
+  "Agree: stakeholders blame the brand (Nike, Rana Plaza), reputation, laws on due diligence, the firm profits from the supplier's low costs",
+  "Disagree: suppliers are independent firms, control is costly, higher costs lose price competitiveness, local law governs",
+  "A balanced answer: responsibility for what the firm can influence",
+  "Action: a supplier code of conduct written into the contract",
+  "Action: supplier selection criteria and audits, announced and unannounced, by third parties",
+  "Action: certification (Fairtrade, SA8000, ISO), training and help to improve",
+  "Action: traceability with IT, long-term relationships and fair prices, and a hotline for whistleblowers",
+  "Action: penalties and ending contracts after breaches, and cooperation with NGOs and industry bodies"]}]},
+
+{id:"q5a",t:"Q5a · corruption: three areas of harm",n:5,tier:1,mk:40,why:"Q5 · economic system, legal system, multinationals and international brands",q:[
+ {id:"LR:prof:9",w:"Q5a: what your notes say it asks",ctx:"Your notes",pts:[
+  "Explain three areas: which economic system and legal system may be harmed if there is corruption",
+  "The focus is multinational corporations (MNEs), international companies and brands",
+  "It tests whether you attended the ICAC talk (Hong Kong's Independent Commission Against Corruption)",
+  "Also name the stakeholder groups harmed",
+  "Link to the course: corruption raises costs, distorts competition and discourages FDI",
+  "Give an example of a bribery law (US FCPA) and the reputation risk for the firm"]},
+ {id:"LR:eth:8",w:"Corruption and its harm to multinationals (Q5A: the ICAC talk)",ctx:"Her briefing",pts:[
+  "Corruption: abuse of public or private power for private gain (bribes, favours, facilitation payments)",
+  "Stakeholders harmed: honest competitors, employees pushed to break rules, customers paying more, shareholders, the local community and government",
+  "Economic systems harmed: markets stop rewarding the best firm, costs and uncertainty rise, FDI and growth fall",
+  "Legal systems harmed: contracts and property rights are not enforced, courts lose trust, the rule of law is weakened",
+  "For the multinational: bribery law exposure at home (US Foreign Corrupt Practices Act, UK Bribery Act), fines, reputation damage",
+  "Hong Kong example: the ICAC and the Prevention of Bribery Ordinance, strong enforcement is part of the city's business appeal",
+  "Protection: code of conduct, due diligence on agents, training, whistleblowing line"]}]},
+
+{id:"q5b",t:"Q5b · law of one price, exchange rate, arbitrage",n:10,tier:1,mk:60,why:"Q5 · compare the exchange rate and other aspects, explain how it is feasible",q:[
+ {id:"LR:prof:10",w:"Q5b: what your notes say it asks",ctx:"Your notes",pts:[
+  "Law of one price: explain it",
+  "The exchange rate and other aspects should be compared",
+  "Explain how it is feasible (when it holds, and what stops it)",
+  "See the next page for the full explanation"]},
+ {id:"LR:fx:5",w:"The law of one price and arbitrage (Q5B)",ctx:"Her briefing",pts:[
+  "Law of one price: in competitive markets with no transport costs or trade barriers, an identical good sells for the same price everywhere when prices are in one currency",
+  "Arbitrage: buy where it is cheap and sell where it is dear for a risk-free profit",
+  "Arbitrage raises the price in the cheap market and lowers it in the dear one, until the prices are equal",
+  "Link to the exchange rate: price at home = foreign price × exchange rate, so the exchange rate adjusts when the prices differ (the basis of PPP)",
+  "Example: a Big Mac or an iPhone priced differently across countries",
+  "Compare the other aspects: transport costs, tariffs and taxes, non-traded goods, differences in quality and brand, price discrimination, information",
+  "Feasible when: easily traded standard goods, low trade costs, free capital and goods movement, in the long run"]},
+ {id:"LR:fx:0",w:"Inflation and the exchange rate",ctx:"Asked 24-25 T1 Q3a (10 marks)",pts:[
   "A country with higher inflation than its partners should see its currency depreciate",
   "Reason: purchasing power parity: the same basket should cost the same everywhere after conversion",
   "Domestic goods become relatively more expensive, so exports fall and imports rise, which weakens demand for the currency",
   "Interest rates: high inflation usually means high interest rates (Fisher effect), a proxy for expected inflation",
   "Other drivers: growth, confidence, capital flows, central bank action",
   "Implication for a firm: expect the currency to fall and manage the risk"]},
- {w:"PPP: the calculation and what it predicts",ctx:"Asked 25-26 T1 Q3a, b (15 marks)",pts:[
+ {id:"LR:fx:1",w:"PPP: the calculation and what it predicts",ctx:"Asked 25-26 T1 Q3a, b (15 marks)",pts:[
   "PPP rate = price of the basket in the local currency ÷ its price in the US, so pesos per dollar = 1,800 ÷ 40 = 45",
   "The market rate is 53 pesos per dollar, so the peso is undervalued by about 15% against PPP",
   "In the long run the peso should appreciate toward 45 as prices equalise through trade and arbitrage",
   "Big Mac index: the same idea with one product",
   "Limits: transport costs, trade barriers, non-traded goods, differences in quality, so PPP holds only in the long run"]},
- {w:"Hedging with a forward contract: method and a numerical example",ctx:"Asked 24-25 T1 Q3b (20 marks)",pts:[
+ {id:"LR:fx:4",w:"Three types of exchange rate risk",ctx:"Core",pts:[
+  "Transaction risk: the rate moves between agreeing a deal and settling it",
+  "Translation risk: foreign profits converted to the home currency in the accounts change in value",
+  "Economic risk: a currency move changes demand and competitiveness over the long run",
+  "Tools: forward contracts, lead and lag payments, matching currencies of costs and revenues"]},
+ {id:"LR:fx:2",w:"Hedging with a forward contract: method and a numerical example",ctx:"Asked 24-25 T1 Q3b (20 marks)",pts:[
   "Risk: transaction risk, the rate moves between the deal and the payment",
   "Forward contract: lock today a rate for an exchange at a future date, with the bank taking the risk for a margin",
   "Example: a Hong Kong importer must pay US$1,000,000 in 6 months. Spot 7.80. The 6-month forward rate is 7.85",
@@ -566,51 +614,55 @@ LMLAST.BUS2108=[
   "With the forward: it pays HK$7,850,000 whatever happens: certainty, a cost of HK$50,000 against today's spot",
   "Hedging removes the gain from favourable moves as well, which is the price of certainty",
   "Show each calculation and state the conclusion"]},
- {w:"Can short-term exchange rate movements be forecast?",ctx:"Asked 25-26 T1 Q3c (15 marks)",pts:[
+ {id:"LR:fx:3",w:"Can short-term exchange rate movements be forecast?",ctx:"Asked 25-26 T1 Q3c (15 marks)",pts:[
   "Efficient market view: today's rate already reflects all public information, so changes are unpredictable (a random walk)",
   "Inefficient market view: fundamental analysis (macro models) and technical analysis (charts) claim to forecast",
   "Fundamental models rely on past data and correlation is not causation",
   "Technical analysis has little theoretical basis",
   "Evidence: even specialists fail to beat the market consistently",
   "Conclusion: short-term moves cannot be forecast accurately, but long-run direction follows PPP and interest rates",
-  "Implication: hedge exposure, do not speculate"]},
- {w:"Three types of exchange rate risk",ctx:"Core",pts:[
-  "Transaction risk: the rate moves between agreeing a deal and settling it",
-  "Translation risk: foreign profits converted to the home currency in the accounts change in value",
-  "Economic risk: a currency move changes demand and competitiveness over the long run",
-  "Tools: forward contracts, lead and lag payments, matching currencies of costs and revenues"]},
- {w:"The law of one price and arbitrage (Q5B)",ctx:"Her briefing",pts:[
-  "Law of one price: in competitive markets with no transport costs or trade barriers, an identical good sells for the same price everywhere when prices are in one currency",
-  "Arbitrage: buy where it is cheap and sell where it is dear for a risk-free profit",
-  "Arbitrage raises the price in the cheap market and lowers it in the dear one, until the prices are equal",
-  "Link to the exchange rate: price at home = foreign price × exchange rate, so the exchange rate adjusts when the prices differ (the basis of PPP)",
-  "Example: a Big Mac or an iPhone priced differently across countries",
-  "Why it often fails (her view): transport costs, tariffs and taxes, non-traded goods, differences in quality and brand, price discrimination, slow information",
-  "Conclusion: it holds only roughly and in the long run for easily traded standard goods"]}]},
+  "Implication: hedge exposure, do not speculate"]}]},
 
-{id:"rei",t:"Regional economic integration",n:9,tier:3,mk:20,why:"2 of 5 papers · rationale, impediments, opportunities and threats",q:[
- {w:"Levels of integration",ctx:"Core · Asked 24-25 T3 Q5",pts:[
-  "Free trade area: no tariffs between members, each sets its own external tariffs",
-  "Customs union: free trade area plus a common external tariff",
-  "Common market: customs union plus free movement of labour and capital",
-  "Economic union: common market plus a common currency or harmonised policies",
-  "Political union: economic union plus shared political institutions and policies",
-  "Each level means more loss of sovereignty"]},
- {w:"Economic and political rationale, and impediments to integration",ctx:"Asked 24-25 T3 Q5a (20 marks), 25-26 T1 Q5a (10 marks)",pts:[
+{id:"x",t:"Extras · past-paper points not announced",n:8,tier:2,mk:70,why:"Only after Q1 to Q5 · FDI details, ranking projects, integration",q:[
+ {id:"LR:fdi:1",w:"Benefits and costs of FDI for the host country",ctx:"Asked 25-26 T2 Q2, 24-25 T1 Q4",pts:[
+  "Benefit: resource transfer: capital, technology, management skills",
+  "Benefit: employment effects: direct jobs and indirect jobs through suppliers",
+  "Benefit: balance of payments: import substitution, exports, inflow of capital",
+  "Benefit: more competition, lower prices, productivity and growth",
+  "Cost: adverse effect on competition: a big subsidiary can crowd out local firms",
+  "Cost: balance of payments: profit repatriation and imports of inputs",
+  "Cost: loss of sovereignty and autonomy over key decisions"]},
+ {id:"LR:fdi:2",w:"Benefits and costs of FDI for the home country",ctx:"Asked 24-25 T1 Q4b, 25-26 T1 Q4",pts:[
+  "Benefit: the capital account gains from the inflow of foreign earnings",
+  "Benefit: employment effects of foreign expansion, and exports of parts and equipment",
+  "Benefit: skills learned abroad are transferred back home",
+  "Cost: the capital outflow hurts the balance of payments at first",
+  "Cost: the current account suffers if the FDI replaces exports or supplies the home market from abroad",
+  "Cost: export of jobs, especially with high home unemployment",
+  "Cost: risk of transferring strategic technology to rivals"]},
+ {id:"LR:fdi:4",w:"Ranking FDI projects: criteria, incentives and conditions",ctx:"Asked 25-26 T2 Q2 (30 marks), class case Taiwan",pts:[
+  "Criteria: jobs created and their quality, technology and know-how transfer, exports and balance of payments, use of local suppliers, effect on local competition, sovereignty",
+  "Rank each project against the criteria, then justify the order",
+  "R&D lab: few jobs but top technology and skills, no pollution: very favourable",
+  "Export-oriented factory with local sales and many jobs, but imported inputs: moderately favourable",
+  "Resource extraction mostly exported with foreign labour: least favourable (few local jobs, resources leave)",
+  "Incentives for the best project: tax holiday, subsidies, land, infrastructure, fast-track approval",
+  "Changes for the worst: hire and train locals, local content, a joint venture with a local firm, local processing, revenue sharing"]},
+ {id:"LR:fdi:5",w:"Bargaining power in negotiations with host governments (textbook)",ctx:"Asked 24-25 T3 Q4b (10 marks) · outside your notes",b:1,pts:[
+  "Outcome depends on the relative bargaining power of the firm and the host government",
+  "Factor 1: the value each side places on what the other can offer (capital, technology, jobs, market access)",
+  "Factor 2: the number of comparable alternatives each side has (other host countries, other investors)",
+  "Factor 3: each side's time horizon (who can wait longer)",
+  "A firm with scarce technology and many alternatives has strong power; a host with a big market has strong power",
+  "Applies before entry (approval, incentives) and after entry (local content, taxes, profit repatriation)"]},
+ {id:"LR:rei:1",w:"Economic and political rationale, and impediments to integration",ctx:"Asked 24-25 T3 Q5a (20 marks), 25-26 T1 Q5a (10 marks)",pts:[
   "Economic: specialisation, trade creation, lower prices, economies of scale, more competition, more FDI",
   "Political: peace between rivals, stronger bargaining power for small countries, security and cooperation",
   "Impediments: loss of sovereignty (Brexit)",
   "Impediments: job losses and adjustment costs for some sectors and regions",
   "Impediments: national identity and nationalism, differences in size and development, weak political will",
   "Why not more integration: costs are immediate and concentrated, benefits spread out and long term"]},
- {w:"Opportunities and threats for business",ctx:"Asked 24-25 T3 Q5b (10 marks)",pts:[
-  "Opportunity: a larger market with harmonised rules, lower costs, scale",
-  "Opportunity: a regional base for production and a pan-regional strategy",
-  "Threat: more competition from firms within the area",
-  "Threat: external barriers (fortress) against outsiders, and trade diversion",
-  "Threat: rules and standards change, and exposure to regional downturns",
-  "Trade creation: low-cost members replace domestic producers (gain). Trade diversion: efficient outsiders replaced by less efficient members (loss)"]},
- {w:"Common currency: benefits and costs",ctx:"Bonus",b:1,pts:[
+ {id:"LR:rei:3",w:"Common currency: benefits and costs",ctx:"Bonus",b:1,pts:[
   "Benefits: no transaction costs and no exchange rate risk, more price transparency",
   "Costs: loss of independent monetary policy",
   "Works best in an optimum currency area"]}]}

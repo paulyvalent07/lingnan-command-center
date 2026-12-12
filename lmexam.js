@@ -32,27 +32,27 @@ window.LMT=Object.assign(window.LMT||{},{BUS2105:{
 ]}});
 /* Day-by-day programmes. go: topic = one Last-resort topic, tier = a run on that tier, drill = next exam problem, type = list of one drill type, text = no button. */
 window.LMPROG=Object.assign(window.LMPROG||{},{
- BUS2108:{note:'Exam Mon 14 Dec, 14:00-16:00. Three questions in 2 hours: Q1 compulsory (40), then Q2 or Q3 (30), then Q4 or Q5 (30). Your professor announced every question, so the plan prepares Q1, Q3 and Q4 completely (always pickable), then Q2 and Q5 as backups. 50 minutes of work, 10 off. Suggestion only.',days:[
+ BUS2108:{note:'Exam Mon 14 Dec, 14:00-16:00. Built on your own notes of the professor\'s briefing, in exam order: Q1 compulsory (a, b, c), then Q2 or Q3, then Q4 or Q5. You revise every question in order and choose the strongest on the day. 50 minutes of work, 10 off. Suggestion only.',days:[
   {date:'2026-12-12',d:'Sat 12 Dec',note:'+ about 1 h Micro',b:[
-   {t:'Her briefing, question by question',s:'Q1 to Q5 exactly as she described them, and which to choose',min:30,go:'topic',k:'prof'},
-   {t:'Exam method: time, structure, command words',s:'about 1.2 minutes per mark; point, explain, case, so what',min:15,go:'topic',k:'mth'},
-   {t:'Q1: trade policy, tariffs, VER, balance of payments',s:'tier 1 · compulsory question on an EU country article',min:50,go:'topic',k:'tp'},
-   {t:'Q1 and Q3: trade theory, Porter with your own example, comparative advantage',s:'tier 1 · redo the Ireland and Italy table by hand',min:50,go:'topic',k:'tt'},
-   {t:'Q1B: entry modes, first mover, suppliers',s:'tier 1 · "other market entry modes" and 4 to 5 recommendations',min:40,go:'topic',k:'em'},
-   {t:'Q4A: Hofstede, one dimension in a factory',s:'tier 1 · she called it the easier question',min:45,go:'topic',k:'cul'}]},
+   {t:'Method and exam structure',s:'time per mark, structure, command words, which questions to choose',min:15,go:'topic',k:'mth'},
+   {t:'Q1a · the newspaper article: new trade theory, government intervention',s:'economies of scale, competitive advantage, first mover, natural factor endowment',min:45,go:'topic',k:'q1a'},
+   {t:'Q1b · the VER (Japan example), impact on manufacturers, balance of payments',s:'tariffs, dumping, local content',min:45,go:'topic',k:'q1b'},
+   {t:'Q1c · 4 to 5 solutions',s:'greenfield FDI, move from country A to B, suppliers, other entry modes',min:45,go:'topic',k:'q1c'},
+   {t:'Q2a · FDI in a command economy',s:'political system, supply chain, currency',min:35,go:'topic',k:'q2a'},
+   {t:'Q2b · trends and advantages of globalisation',s:'examples, GDP, purchasing power, protectionism',min:35,go:'topic',k:'q2b'}]},
   {date:'2026-12-13',d:'Sun 13 Dec',note:'+ about 1.5 h Micro',b:[
-   {t:'Q4B: universalism and relativism, codes of ethics, CSR',s:'tier 1 · plus the supply-chain and human-rights pages',min:45,go:'topic',k:'eth'},
-   {t:'Tier 1 second pass: weakest pages first',s:'Q1, Q3 and Q4 again, from blank',min:45,go:'tier',k:'1'},
-   {t:'Backup Q2: command economy FDI and deglobalisation',s:'tier 2 · political economy and globalisation pages',min:40,go:'topic',k:'pol'},
-   {t:'Backup Q2B: deglobalisation from Trump\'s position',s:'tier 2',min:30,go:'topic',k:'glo'},
-   {t:'Backup Q5B: law of one price, PPP, forward contracts',s:'tier 2 · foreign exchange pages',min:35,go:'topic',k:'fx'},
-   {t:'FDI',s:'tier 2 · why FDI, host and home, ranking projects (in all 5 past papers)',min:35,go:'topic',k:'fdi'},
-   {t:'Q1 under exam conditions',s:'One 40-mark answer in 48 minutes on paper (an article on an EU industry, your own example), then check it against the Q1 pages',min:50}]},
+   {t:'Q3a · Porter\'s diamond with your own example',s:'six elements, South Korean plastic surgery tourism',min:40,go:'topic',k:'q3a'},
+   {t:'Q3b · comparative advantage calculation',s:'redo the Ireland and Italy table by hand',min:35,go:'topic',k:'q3b'},
+   {t:'Q4a · one Hofstede dimension in your company',s:'she called it the easier question',min:40,go:'topic',k:'q4a'},
+   {t:'Q4b · universalism and relativism, ethical duties, CSR',s:'',min:40,go:'topic',k:'q4b'},
+   {t:'Q5a · corruption: three areas of harm',s:'economic system, legal system, multinationals',min:30,go:'topic',k:'q5a'},
+   {t:'Q5b · law of one price, exchange rate',s:'how it is feasible, PPP calculation',min:35,go:'topic',k:'q5b'},
+   {t:'Whole exam, second pass',s:'weakest pages first, from Q1a to Q5b',min:40,go:'tier',k:'1'},
+   {t:'Q1 under exam conditions',s:'One 40-mark answer in 48 minutes on paper (an article on a developed country, your own example), then check it against the Q1a, Q1b and Q1c pages',min:50}]},
   {date:'2026-12-14',d:'Mon 14 Dec · exam 14:00',note:'morning only',b:[
-   {t:'Tier 1 final sweep',s:'blank pages on the weakest topics, no new material',min:45,go:'tier',k:'1'},
-   {t:'Her briefing, last read',s:'',min:15,go:'topic',k:'prof'},
-   {t:'Tier 2 quick pass',s:'only if you have time',min:30,go:'tier',k:'2'},
-   {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read every line of the questions, choose Q3 or Q2 and Q4 or Q5, 3 minutes of planning per question, answer every part (A and B), label (a), (b), (c)'}]}
+   {t:'Whole exam final sweep',s:'blank pages on the weakest questions, no new material',min:60,go:'tier',k:'1'},
+   {t:'Extras from the past papers',s:'only if you have time: FDI details, integration',min:30,go:'topic',k:'x'},
+   {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read every line of the questions, choose Q2 or Q3 and Q4 or Q5, 3 minutes of planning per question, answer every part (a and b), label (a), (b), (c)'}]}
  ]},
  BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30. You answer any 3 of 5 questions, so the types that came back every year come first. Each round = one problem per type, highest marks first (the "Next problem" button does that). Suggestion only.',days:[
   {date:'2026-12-12',d:'Sat 12 Dec',note:'after GBE, about 1 h',b:[
