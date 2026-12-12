@@ -880,6 +880,7 @@ const A={
   a.endTs=a.pausedAt||Date.now();save();renderSession();renderMini();
  },
  cancel(){if(confirm('Discard this session?')){S.active=null;sessOpen=false;keepAwake(false);save();syncUI()}},
+ rdpause(){if(rd.paused)rdResume();else{rd.paused=true;rd.pa=Date.now();rdPill(true)}},
  spause(){const a=S.active;if(!a||a.endTs)return;if(a.pausedAt){a.pms=(a.pms||0)+Date.now()-a.pausedAt;a.pausedAt=null}else a.pausedAt=Date.now();save();renderSession();renderMini()},
  skipbrk(){S.brk=null;save();render()},
  freeopen(){freeModal()},
@@ -950,12 +951,21 @@ document.addEventListener('change',e=>{
 /* ---------- reading time (automatic, separate from focus sessions) ---------- */
 let rd={act:Date.now(),carry:0};
 ['scroll','click','touchstart','keydown','mousemove'].forEach(ev=>document.addEventListener(ev,()=>{rd.act=Date.now()},{passive:true}));
+function rdCtx(){const st=view==='study'&&STUDY&&STUDY.queue.length?cardById(STUDY.queue[0]):null,rl=rdRush();return {st,rl,on:!!(st||rl||(view==='lesson'&&param))}}
+/* the pill: Pause / Resume, only visible while review time is really counting (never in the menus) */
+function rdPill(on){let p=document.getElementById('rdpill');
+ if(!on&&!rd.paused){if(p)p.remove();document.body.classList.remove('rdpaused');return}
+ if(!p){p=document.createElement('button');p.id='rdpill';p.setAttribute('data-act','rdpause');document.body.appendChild(p)}
+ const t=rd.paused?'Paused · tap to resume':'Pause';if(p.textContent!==t)p.textContent=t;p.className='rdpill'+(rd.paused?' on':'');document.body.classList.toggle('rdpaused',!!rd.paused)}
+function rdResume(){const d=Date.now()-(rd.pa||Date.now());if(typeof LMS!=='undefined'&&LMS.lrxT0)LMS.lrxT0+=d;rd.paused=false;rd.act=Date.now();rdPill(false)}
 function readTick(){
- if(S.active||document.hidden)return;
- const st=view==='study'&&STUDY&&STUDY.queue.length?cardById(STUDY.queue[0]):null,rl=rdRush();
- if(!st&&!rl&&(view!=='lesson'||!param))return;
+ if(S.active||document.hidden){rdPill(false);return}
+ const c=rdCtx();
+ if(!c.on){if(rd.paused)rdResume();rdPill(false);return}
+ rdPill(true);
+ if(rd.paused)return;
  if(Date.now()-rd.act>120000)return;
- rd.carry++;rd.lid=st?st.c+':cards':rl||String(param);
+ rd.carry++;rd.lid=c.st?c.st.c+':cards':c.rl||String(param);
  if(rd.carry>=30){addRead(rd.lid,rd.carry);rd.carry=0}
 }
 function addRead(lid,sec){
@@ -964,7 +974,10 @@ function addRead(lid,sec){
  r.sec+=sec;save();
 }
 /* the rush (Final exam rush, English and franglais) and the review sheets / blank pages count as review time for their course */
-function rdRush(){try{if(view==='lm'||view==='lmfr')return LMS.course+':rush';if(view==='fl')return (FLS.tab==='bp'?FLS.bpc:FLS.course)+':sheets'}catch(e){}return null}
+function rdRush(){try{
+ if(view==='lm'||view==='lmfr'){const R=FLS.run;if(R&&R.lm)return R.done?null:LMS.course+':rush';if(LMS.quiz)return LMS.quiz.done?null:LMS.course+':rush';if(LMS.lrx&&LMS.lrx!=='list')return LMS.course+':rush';return null}
+ if(view==='fl'){const R=FLS.run;if(R)return R.done?null:(FLS.tab==='bp'?FLS.bpc:FLS.course)+':sheets';if(FLS.tab==='sheets'&&FLS.open&&Object.values(FLS.open).some(Boolean))return FLS.course+':sheets';return null}
+}catch(e){}return null}
 function flushRead(){if(rd.carry>=5&&rd.lid&&(view==='lesson'||view==='study'||rdRush()))addRead(rd.lid,rd.carry);rd.carry=0}
 
 /* ---------- ticking ---------- */

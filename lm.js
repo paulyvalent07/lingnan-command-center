@@ -153,7 +153,7 @@ function lrExView(){const cid=lmCur(),L=lrxList(cid),T=lrxT(cid),back=`<div clas
  const card=bCard(f.ex,{course:cid,num:Number(f.ch)||0,lt:'Exam drills',sec:f.ex.title});
  const tm=`<div class="mute small" style="margin:0 2px 8px">Target ${f.ex.min||'?'} min · <b id="lrxt">0:00</b> elapsed</div>`;
  return `<div class="view">${navbar('Hub')}${title(it?it.ty.t:'Exam problem',it?(it.ty.q!=='?'?it.ty.q+' · ':'')+it.ty.marks+' marks · problem '+pos+' of '+np:'')}${back}${tm}${card}<div class="card" style="margin-top:12px"><button class="btn" data-act="lrxnext" data-c="${cid}" style="width:100%">Next problem ›</button></div></div>`}
-setInterval(()=>{const e=document.getElementById('lrxt');if(e&&LMS.lrxT0){const s=Math.floor((Date.now()-LMS.lrxT0)/1000);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},1000);
+setInterval(()=>{const e=document.getElementById('lrxt');if(e&&LMS.lrxT0){const s=Math.floor(((rd.paused?rd.pa:Date.now())-LMS.lrxT0)/1000);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},1000);
 function lrHubView(){
  const cid=lmCur(),T=lrTopics(cid),B=flT().bp,col=C(cid).color,{all,tiers,act}=lrTiers(cid);
  const tried=all.filter(x=>B[x.id]),nh=Object.keys(lrHid()).filter(k=>lrIsHid(k)).length;
