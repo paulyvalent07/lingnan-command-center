@@ -3,8 +3,8 @@
    Each page is now a model answer to learn by heart: the prompt says what to recite or write, the tick boxes are the full sentences of the answer (v192).
    Chapters 5 (philosophical approaches to ethics) and 9 (details of specific agreements) are excluded by the course, Chapter 11 is not examined. */
 window.LMLASTM=window.LMLASTM||{};
-LMLASTM.BUS2108={tiers:{1:"Your exam, in order: Q1a to Q5b",2:"Extras from the past papers",3:"Rare",4:"In 1 of the 5 papers",5:"Bonus · textbook points outside your notes, last"},unit:"of the revision weight",central:1,
- note:"Built from your own notes of the professor's briefing, in exam order. New pages come in this order (Q1a first, Q5b last); after that the weakest come first. Q2 or Q3 and Q4 or Q5 are your choice on the day, so every question is covered."};
+LMLASTM.BUS2108={tiers:{1:"Priority: Q1, Q3 and Q4 (the questions to learn first)",2:"The rest of your fiche: Q2 and Q5",3:"Everything else: extras from past papers and bonus points"},unit:"of the revision weight",central:1,
+ note:"Built from your own notes of the professor's briefing, in exam order. Tier 1 = Q1 (compulsory) + Q3 + Q4, the two questions to choose. When all of them are at 85 %, tier 2 opens (Q2 and Q5), then tier 3 (everything else). Inside a tier, new pages come in exam order, then the weakest. Q2 or Q3 and Q4 or Q5 are your choice on the day, so every question is covered."};
 LMLAST.BUS2108=[
 {id:"mth",t:"Method and exam structure",n:0,tier:1,mk:0,why:"How you will spend the 2 hours and how every answer is built",q:[
  {id:"LR:mth:0",w:"Recite: my game plan for the exam (rules, timing, order)",ctx:"Your fiche · section 1 and 8",pts:[
@@ -278,7 +278,7 @@ LMLAST.BUS2108=[
   "Trade creation: more efficient, low-cost producers within the new trade area replace less efficient domestic producers, a net welfare gain.",
   "Trade diversion: more efficient producers outside the area are replaced by less efficient producers inside it because of the area's preferential tariffs, a net welfare loss.",
   "A regional agreement benefits the world economy only when the trade creation exceeds the trade diversion."]}]},
-{id:"q2a",t:"Q2a · FDI in a command economy (totalitarianism)",n:0,tier:1,mk:50,why:"Q2 (choice) · would you invest in a totalitarian command economy, and what are the difficulties",q:[
+{id:"q2a",t:"Q2a · FDI in a command economy (totalitarianism)",n:0,tier:2,mk:50,why:"Q2 (choice) · would you invest in a totalitarian command economy, and what are the difficulties",q:[
  {id:"LR:prof:3",w:"Write the answer: Q2a, would a firm invest in a command economy (North Korea), and what are the difficulties",ctx:"Q2a model answer · your fiche section 3",pts:[
   "The question is worded neutrally: it will not say totalitarian. I recall the systems: political (democracy, totalitarianism), economic (market, mixed, command economy, where the state plans, owns the firms and sets the prices) and legal (common law, civil law, theocratic law). Property rights are weak.",
   "Difficulty 1 (the professor's), the political system of total control: political risk, expropriation, changing rules and no legal recourse.",
@@ -327,7 +327,7 @@ LMLAST.BUS2108=[
   "Home country, to restrain outward FDI: capital controls and national security.",
   "Why: the host weighs jobs, technology and sovereignty; the home weighs jobs, capital and security.",
   "Pragmatic nationalism: judge each case on its net benefit."]}]},
-{id:"q2b",t:"Q2b · trends and advantages of globalisation, with examples",n:0,tier:1,mk:60,why:"Q2 (choice) · explain trends and advantages of globalisation with examples: GDP, purchasing power, protectionism",q:[
+{id:"q2b",t:"Q2b · trends and advantages of globalisation, with examples",n:0,tier:2,mk:60,why:"Q2 (choice) · explain trends and advantages of globalisation with examples: GDP, purchasing power, protectionism",q:[
  {id:"LR:prof:4",w:"Write the answer: Q2b, globalisation and de-globalisation (prepare both sides)",ctx:"Q2b model answer · your fiche section 3",pts:[
   "The notes diverge: one speaks about the advantages of globalisation, the other about de-globalisation (slowbalisation), with the advice to put yourself in Donald Trump's place. I prepare both sides.",
   "Drivers of globalisation: the fall in trade barriers (GATT, WTO) and technological progress (the internet, containers, air transport).",
@@ -608,7 +608,7 @@ LMLAST.BUS2108=[
   "Action 3: certification (Fairtrade, SA8000, ISO), training and help to improve.",
   "Action 4: traceability with IT, long-term relationships and fair prices, and a hotline for whistleblowers.",
   "Action 5: penalties and the end of contracts after breaches, and cooperation with NGOs and industry bodies."]}]},
-{id:"q5a",t:"Q5a · corruption: three areas of harm",n:0,tier:1,mk:40,why:"Q5 (choice) · three areas harmed by corruption: economic system, legal system, multinationals (the ICAC talk)",q:[
+{id:"q5a",t:"Q5a · corruption: three areas of harm",n:0,tier:2,mk:40,why:"Q5 (choice) · three areas harmed by corruption: economic system, legal system, multinationals (the ICAC talk)",q:[
  {id:"LR:prof:9",w:"Write the answer: Q5a, three areas harmed by corruption (stakeholders, economic system, legal system), with a focus on multinationals",ctx:"Q5a model answer · your fiche section 6",pts:[
   "Introduction: the question asks for three areas affected by corruption, with a focus on the multinationals and the international brands (the ICAC conference). Hong Kong's ICAC prevents, enforces and educates, under the Prevention of Bribery Ordinance.",
   "1 The stakeholders: consumers (higher prices, dangerous products), employees, shareholders (fines, loss of value), honest competitors, and citizens and the state (tax losses).",
@@ -628,7 +628,7 @@ LMLAST.BUS2108=[
   "Course: public-level corruption (bribes for licences or market access) and private-level (side payments to win a contract). Higher corruption is associated with lower FDI, lower trade and lower growth.",
   "ICAC: founded in 1974, with three purposes: to prevent corruption, to enforce the anti-corruption laws and to educate the community.",
   "Course example: the head of Samsung was jailed for bribery. It is illegal for Americans to bribe foreign officials."]}]},
-{id:"q5b",t:"Q5b · law of one price, exchange rate, arbitrage",n:0,tier:1,mk:60,why:"Q5 (choice) · explain the law of one price, compare with the exchange rate and other aspects, and say how it is feasible",q:[
+{id:"q5b",t:"Q5b · law of one price, exchange rate, arbitrage",n:0,tier:2,mk:60,why:"Q5 (choice) · explain the law of one price, compare with the exchange rate and other aspects, and say how it is feasible",q:[
  {id:"LR:prof:10",w:"Write the answer: Q5b, the law of one price, why it is not realistic, and the PPP calculation",ctx:"Q5b model answer · your fiche section 6",pts:[
   "Definition: on competitive markets, without transport costs or trade barriers, the same product must have the same price in all countries once converted into the same currency.",
   "Mechanism: arbitrage (buy where it is cheaper, resell where it is dearer) brings the prices back to equality. This is the basis of purchasing power parity (example: the Big Mac index).",
@@ -680,7 +680,7 @@ LMLAST.BUS2108=[
   "Technical analysis uses chart patterns and trend-following. It has little logical or theoretical grounding, but it remains popular among some traders.",
   "Course conclusion: short-term currency speculation and day-trading is not recommended for individuals or non-specialist firms, because many participants lose money.",
   "Managerial implication: recognise which of the three risks applies, hedge with forward contracts or lead and lag, and rely on PPP and the Fisher effect for the longer term."]}]},
-{id:"x",t:"Extras · past-paper points not announced",n:0,tier:2,mk:70,why:"Not in your notes of the briefing but asked in past finals: FDI details, integration, common currency",q:[
+{id:"x",t:"Extras · past-paper points not announced",n:0,tier:3,mk:70,why:"Not in your notes of the briefing but asked in past finals: FDI details, integration, common currency",q:[
  {id:"LR:fdi:1",w:"Recite: the benefits and costs of FDI for the host country",ctx:"Asked 25-26 T2 Q2, 24-25 T1 Q4",pts:[
   "Benefit, resource transfer: capital, technology and management skills.",
   "Benefit, employment: direct jobs, and indirect jobs through suppliers.",

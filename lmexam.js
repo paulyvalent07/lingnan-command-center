@@ -47,10 +47,11 @@ window.LMPROG=Object.assign(window.LMPROG||{},{
    {t:'Q4b · universalism and relativism, ethical duties, CSR',s:'',min:40,go:'topic',k:'q4b'},
    {t:'Q5a · corruption: three areas of harm',s:'economic system, legal system, multinationals',min:30,go:'topic',k:'q5a'},
    {t:'Q5b · law of one price, exchange rate',s:'how it is feasible, PPP calculation',min:35,go:'topic',k:'q5b'},
-   {t:'Whole exam, second pass',s:'weakest pages first, from Q1a to Q5b',min:40,go:'tier',k:'1'},
+   {t:'Priority tier, second pass',s:'Q1, Q3 and Q4: weakest pages first',min:40,go:'tier',k:'1'},
    {t:'Q1 under exam conditions',s:'One 40-mark answer in 48 minutes on paper (an article on a developed country, your own example), then check it against the Q1a, Q1b and Q1c pages',min:50}]},
   {date:'2026-12-14',d:'Mon 14 Dec · exam 14:00',note:'morning only',b:[
-   {t:'Whole exam final sweep',s:'blank pages on the weakest questions, no new material',min:60,go:'tier',k:'1'},
+   {t:'Priority tier, final sweep',s:'Q1, Q3 and Q4 blank pages, weakest first, no new material',min:40,go:'tier',k:'1'},
+   {t:'Tier 2 sweep',s:'Q2 and Q5, only once tier 1 is solid',min:20,go:'tier',k:'2'},
    {t:'Extras from the past papers',s:'only if you have time: FDI details, integration',min:30,go:'topic',k:'x'},
    {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read every line of the questions, choose Q2 or Q3 and Q4 or Q5, 3 minutes of planning per question, answer every part (a and b), label (a), (b), (c)'}]}
  ]},
