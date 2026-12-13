@@ -46,6 +46,9 @@ LMLAST.BUS2108=[
   "Other theories to use: absolute advantage (Smith), comparative advantage (Ricardo), factor endowment (Heckscher-Ohlin: a country exports the goods that use a lot of the factors it has in large amounts) and competitive advantage (Porter).",
   "Instruments of trade policy: tariffs (specific or ad valorem), subsidies, import quotas, VER, local content requirements, administrative policies and antidumping measures.",
   "Arguments for intervention. Political: protect jobs, national security, retaliation, protect consumers, foreign policy, human rights. Economic: the infant industry and strategic trade policy.",
+  "Course: new trade theory (Krugman) says that which country dominates a product is often down to luck, because the firms that started first win. Economies of scale mean that the cost per unit falls when output is large.",
+  "Course: the three drawbacks of intervention. It is self-defeating (it protects the firms that are not efficient). It is dangerous (retaliation and trade wars). It is badly done (special interest groups take control of it).",
+  "Course: managers should map the barriers on each trade route, think about re-shoring, and lobby: exporters ask for free trade, firms that compete with imports ask for protection.",
   "Arguments against: the risk of retaliation and trade war, capture by special interests, loss of efficiency and higher prices for consumers. The WTO is the body that sets the rules and settles disputes. Conclusion: [what the article's policy will do for the firms of the sector]."]},
  {id:"LR:prof:2",w:"Recite: the EU basics for Q1a (probably the article's country)",ctx:"Q1a backup · your fiche section 2",pts:[
   "The European Union has 27 member states.",
@@ -110,6 +113,8 @@ LMLAST.BUS2108=[
   "Disadvantages: less pressure to innovate, higher prices and rising input costs, and a risk of retaliation that hits their own exports.",
   "Exports, imports, labelling: the rules of origin, the labels and the standards determine which product counts and where it can enter.",
   "Balance of payments: the current account (goods, services, income) improves in the short term if imports fall. But the rise in the price of inputs and the retaliation may reduce exports.",
+  "Course: a quota is a limit on the quantity imported. The producers who are allowed to sell earn a quota rent, which is the extra profit made when supply is limited. The winners are the local producers. The losers are the public, who pay more.",
+  "Course: quotas may stop a firm from serving a country at all, so the firm must know which barriers apply on each route and may lobby against them.",
   "Conclusion: a VER protects the local manufacturers for a time and costs the consumers; the exporting firms may even gain a rent, so it is a short-term tool."]},
  {id:"LR:n:ver",w:"Recite: the VER, the Japan 1981 example, and the quota rent",ctx:"Q1b theory · your fiche and Chapter 7",pts:[
   "VER (voluntary export restraint): a quota on trade imposed by the exporting country, at the request of the importing country (usually under pressure).",
@@ -174,6 +179,10 @@ LMLAST.BUS2108=[
   "Solution 4: diversify the markets, using free trade agreements (EU, ASEAN, RCEP), which are new forms of cooperation.",
   "Solution 5: other entry modes: a licence (low risk, little investment, but loss of control of the know-how), a franchise (fast, low-cost expansion, but quality is hard to control) or a joint venture with a local partner (local knowledge and shared risk, but conflicts and loss of control of the technology).",
   "Who pays the tariff? The importer of record (for example GAP or Walmart) pays it to the US customs before the goods enter, unless the contract makes the exporter bear everything (DDP).",
+  "Course: greenfield means a new wholly owned operation. The firm keeps full control of its technology, but it is slow to build and the firm pays all the cost and carries all the risk.",
+  "Course: location economies means putting each activity where it is done best and cheapest. This is the reason for solution 2.",
+  "Course: sourcing words. Outsourcing: buy from a supplier somewhere else. Offshoring: buy from a supplier outside the home country. Nearshoring: move work to a nearby country. Insourcing: do it inside the firm again.",
+  "Course: FDI costs a lot of money and management time, so many firms start with exporting or licensing and move to FDI when the market is proven.",
   "Ranking: I recommend [solution] first, because [it removes the barrier at the lowest risk]."]},
  {id:"LR:n:advice",w:"Recite: how I write 4 to 5 solutions (the template)",ctx:"Q1c method",pts:[
   "I number the solutions 1 to 5 and write one short paragraph for each.",
@@ -276,6 +285,9 @@ LMLAST.BUS2108=[
   "Difficulty 2, centralisation: the state controls the suppliers, the logistics, the transport and even the quantities produced.",
   "Difficulty 3, the controlled monetary system: a non-convertible currency, an exchange rate fixed by the state, no possibility of repatriating the profits, and recourse to barter (countertrade).",
   "Other difficulties: international sanctions (UN), weak protection of intellectual property, corruption, and the risk for the reputation of the firm.",
+  "Course: totalitarianism means that one person, party or group has absolute control over all parts of life: no free elections, censored media, no civil liberties. North Korea is a very centralised communist state.",
+  "Course: property rights are threatened by public action: officials forcing payments, high taxes, forced licence costs, and taking assets without payment. Higher corruption means less FDI, less trade and less growth.",
+  "Course: companies prefer free-market systems with strong property rights and a working legal system. Countries with more state control may offer growth, but they raise ethical problems, for example human rights.",
   "Conclusion: in general, do not invest, or only under strict conditions: a joint venture with the state, a special economic zone, or a limited investment."]},
  {id:"LR:pol:3",w:"Recite: command economy, totalitarianism and the three difficulties for FDI",ctx:"Q2a theory · Chapter 2 and your fiche",pts:[
   "Command economy: the state plans, owns the firms (all factors of production) and sets the prices.",
@@ -322,6 +334,10 @@ LMLAST.BUS2108=[
   "Advantages: lower prices, specialisation according to comparative advantage, GDP growth, a rise in purchasing power, diffusion of technologies and more choice.",
   "Disadvantages, which are the arguments for de-globalisation: industrial job losses, inequality, dependence on foreign supply chains (masks during Covid, semiconductors), national security, bad relations between countries (US-China, Russia) and loss of sovereignty.",
   "Consequences of reduced trade: higher prices and inflation, a loss of efficiency, retaliation and slower growth. But also more resilience and some relocated jobs.",
+  "Course: globalisation is a more integrated and interdependent world economy, with lower barriers to the flow of goods, services, capital, people and ideas. For over 50 years trade and foreign investment have grown faster than world output.",
+  "Course: globalisation of markets (tastes become the same: Coca-Cola, McDonald's, Apple) and globalisation of production (the Boeing Dreamliner is built from parts made all over the world).",
+  "Course, for: China grew fast after it opened to trade, and millions of people came out of poverty. Against: environmental harm, a race to the bottom on labour and environmental standards, lost jobs and pressure on pay in rich countries, more inequality, and loss of sovereignty to bodies like the WTO and the IMF.",
+  "Course, protectionism: the Smoot-Hawley tariffs of the 1930s made world trade collapse. Today Brexit and the US tariffs show a return to protectionism.",
   "Conclusion: a recommendation for the firm: diversify the suppliers and the markets, balancing efficiency and resilience."]},
  {id:"LR:glo:0",w:"Recite: globalisation, the definition, the two facets and the two drivers",ctx:"Asked 24-25 T2 Q5a (10 marks) · Chapter 1",pts:[
   "Globalisation is the shift toward a more integrated and interdependent world economy, with far lower barriers to the cross-border flow of goods, services, capital, people and ideas.",
@@ -366,6 +382,9 @@ LMLAST.BUS2108=[
   "Firm strategy, structure and rivalry: hundreds of clinics in intense competition on price, quality and innovation.",
   "Government: promotion of medical tourism: medical visas, approved support agencies, and tax advantages for foreign patients for several years.",
   "Chance: the Korean wave (K-pop, K-dramas), which spreads the Korean beauty standards in the world.",
+  "Course: factor conditions are the natural factors of Heckscher-Ohlin plus advanced factors such as infrastructure and the education system.",
+  "Course: related and supporting industries must be internationally competitive and give good inputs. Rivalry means many domestic competitors and none that is dominant.",
+  "Course: Porter warns that government experiments often hurt competitiveness. There is little empirical testing, but it is the most complete framework, and managers use it to decide where to locate a plant.",
   "Conclusion: the elements reinforce one another as a system, which creates a lasting national advantage."]},
  {id:"LR:tt:3",w:"Recite: Porter's diamond, the theory in the course's words",ctx:"Asked 24-25 T3 Q2b (20 marks) · Chapter 6",pts:[
   "Porter's diamond is a framework explaining why a nation succeeds internationally in a given industry. It rests on four attributes: factor endowment, demand conditions, related and supporting industries, and firm strategy, structure and rivalry. Government policy and chance act on them.",
@@ -393,6 +412,9 @@ LMLAST.BUS2108=[
   "A has the comparative advantage in wheat (0.5 < 1), and B in cloth (1 < 2).",
   "Any exchange price between 1 and 2 tonnes of wheat for 1 tonne of cloth benefits both countries.",
   "If the data are given as resources needed per unit (as in the textbook, with Ghana and South Korea), the opportunity cost is the ratio of the resources. I redo the textbook examples.",
+  "Course: comparative advantage means producing the good where you are at less of a disadvantage, that is, where the opportunity cost is lowest. Assumptions: two countries, two goods, no transport costs, resources can move inside the country, constant returns to scale.",
+  "Course: Samuelson's warning. A rich country that trades with a poor country may lose more jobs than it gains from lower prices.",
+  "Past exam (Ireland and Italy): each country has 400 units of resources. Ireland needs 10 per tonne of potatoes and 40 per case of wine. Italy needs 25 and 20. The full calculation is on the page after this one.",
   "I present a labelled table of opportunity costs, and conclude: trade is a positive-sum game, and both countries gain by specialising."]},
  {id:"LR:n:q3bt",w:"Recite: the opportunity cost method and the table (wheat and cloth, with the Ghana and Korea textbook type)",ctx:"Q3b method · your fiche",pts:[
   "Opportunity cost of good X = the amount of good Y given up to make one unit of X.",
@@ -434,6 +456,8 @@ LMLAST.BUS2108=[
   "Masculinity. High: competition and success (Hong Kong 57). Low: quality of life and consensus (Denmark 16). Consequences: high means ambitious targets and competition; low means a work-life balance.",
   "Long-term orientation. High: perseverance and saving. Low: quick results and traditions. Consequences: long-term planning or short-term targets.",
   "Indulgence. High: freedom and pleasure. Low: restraint and strict norms. Consequences: social benefits, atmosphere and code-of-conduct rules.",
+  "Course: the Hofstede survey was made on IBM employees in the 1960s and 70s: about 100,000 people in 40 to 50 countries. Power distance: less powerful people accept unequal power. High example: Malaysia 100.",
+  "Course: criticisms of Hofstede. One company only. One nation is treated as one culture. The scores do not change over time. They are averages, not individuals.",
   "For the dimension asked, I explain the high and the low pole, give the policies (decisions, rewards, HR), the procedures, and my role as a manager, then the limits of Hofstede (national averages, IBM survey)."]},
  {id:"LR:cul:0",w:"Recite: Hofstede's six dimensions, in the course's words",ctx:"Asked 4 of 5 · Chapter 4",pts:[
   "Power distance: the extent to which less-powerful members accept and expect unequal power. High: hierarchy accepted, higher-ups decide without input, centralised, large status gaps (Malaysia 100). Low: flatter organisations, managers consult.",
@@ -509,6 +533,9 @@ LMLAST.BUS2108=[
   "Requested by the professor: codes of ethics (the \"cost of average\" of the note was \"codes of ethics\") and CSR, corporate social responsibility, with sustainable development.",
   "To promote ethical behaviour: recruitment, a code of ethics, a culture and the example of the leaders, decision-making processes, ethics officers and moral courage.",
   "Example from the course: HSBC adapts its opening hours in Vietnam (nap time) but not the standards of conduct.",
+  "Course: ethics are accepted principles of right and wrong. A universalist company uses the same standards in every country. A relativist company fits in with the local culture. The instructor says that pure universalism is rare in practice.",
+  "Course: the consequences of unethical behaviour are worry about the share price and even bankruptcy, a bad image, fines for the company, and personal penalties for executives (the US Sarbanes-Oxley Act).",
+  "Course: CSR (Dahlsrud) means the firm is accountable to all its stakeholders: a lasting commitment to behave responsibly and to help economic development, while improving life for workers, their families, the local society and the environment.",
   "Conclusion: a firm-wide code with universal minimum standards, adapted in the details to local culture."]},
  {id:"LR:eth:6",w:"Recite: universalism and relativism (the fiche and the course)",ctx:"Q4b theory · your fiche and Chapter 4",pts:[
   "Universalism: some ethical principles apply everywhere: human rights, the Universal Declaration. It is close to the righteous moralist: the home country's norms apply abroad.",
@@ -589,6 +616,9 @@ LMLAST.BUS2108=[
   "3 The legal system: a weakened rule of law, contracts and property rights badly protected, and a justice that is not independent.",
   "For a multinational: anti-corruption laws (the US FCPA, the UK Bribery Act, the Prevention of Bribery Ordinance in Hong Kong, the OECD convention), fines, executives prosecuted, damage to the reputation, and exclusion from public contracts.",
   "Protection: zero tolerance, a code of ethics, ethics officers, and moral courage to walk away from a profitable but unethical deal.",
+  "Course: there are two levels of corruption. Public: bribes for licences or market access. Private: side payments to win a contract.",
+  "Course: the ICAC was founded in 1974 and has three jobs: prevent corruption, enforce the law, and educate the community.",
+  "Course: higher corruption means less FDI, less trade and less growth. A weak legal system and weak property rights go with corruption. The head of Samsung was jailed for bribery. It is illegal for Americans to bribe foreign officials.",
   "Conclusion: corruption harms all three areas, and the multinational risks both its legal position and its brand."]},
  {id:"LR:eth:8",w:"Recite: corruption, the ICAC and the harm to multinationals",ctx:"Q5a theory · your fiche and Chapters 2 and 5",pts:[
   "Three areas harmed. 1 Stakeholders: consumers (higher prices, dangerous products), employees, shareholders (fines, loss of value), honest competitors, citizens and the state (tax losses).",
@@ -606,6 +636,9 @@ LMLAST.BUS2108=[
   "PPP calculation (exam 2025-26): a basket costs 40 dollars in the United States and 1,800 pesos in the Philippines, so the PPP rate is 1,800 / 40 = 45 pesos for 1 dollar.",
   "The market rate is 53 pesos per dollar, so the peso is undervalued (about 15% by 45 / 53, or 18% by 53 / 45 depending on the base, I state my base), and it should appreciate in the long term toward 45.",
   "Other exchange rate notions: high inflation makes a currency depreciate, and short-term changes cannot be predicted (efficient market, speculation).",
+  "Course: a unit of currency is a measure of value. When prices differ, the exchange rate should change until prices are equal. The rate where prices are equal is the PPP rate. Undervalued means the basket costs fewer dollars than in the US.",
+  "Course: the price gap comes from relative inflation. A country with higher inflation sees its currency fall. Interest rates are a sign of expected inflation (the International Fisher Effect).",
+  "Course: PPP is most useful for the medium and long term. In the short term, market mood and the bandwagon effect also move exchange rates.",
   "Hedging with a forward contract: an importer must pay 100,000 euros in 90 days. It fixes today the forward rate, for example 8.50 HKD per euro, so a cost of 850,000 HKD. If the euro rises to 8.90, it saves 40,000 HKD."]},
  {id:"LR:fx:5",w:"Recite: the law of one price, arbitrage, PPP and why it fails",ctx:"Q5b theory · your fiche and Chapter 10",pts:[
   "Definition: on competitive markets, without transport costs or trade barriers, the same product must have the same price in all countries once converted into the same currency.",
