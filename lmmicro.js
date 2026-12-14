@@ -1,11 +1,120 @@
 /* BUS2105 Microeconomics · Last resort: theory blank pages for the exam (answer 3 of 5 questions, ~33 marks each).
    Weights come from the 4 past finals (20 questions, 666 marks): supply and demand, elasticity, taxes, subsidies, price controls 198;
    perfect competition 132; oligopoly and game theory 113; monopoly 70; "do you agree" statements 66 (utility, externalities, welfare); monopolistic competition 48; cost tables 39.
-   Tier 1 = in 4 of 4 papers, 2 = 3 of 4, 3 = 2 of 4. The numerical side lives in the Exam drills (19 problems from the real papers). */
+   Tier 1 = the three types in every paper (supply, demand and government; perfect competition; game theory) + the recipe pages, 2 = monopoly and statements, 3 = costs and monopolistic competition (v197). The numerical side lives in the Exam drills (19 problems from the real papers). */
 window.LMLASTM=window.LMLASTM||{};
-LMLASTM.BUS2105={tiers:{1:"In 4 of the 4 papers",2:"In 3 of the 4 papers",3:"In 2 of the 4 papers",4:"In 1 of the 4 papers",5:"Bonus · rare points, last"},unit:"of the marks on offer",
- note:"These are the explain and draw parts that sit next to the calculations. Do them after a drill round, so the formulas and the words come together."};
+LMLASTM.BUS2105={tiers:{1:"Lock three questions: supply and demand with government, perfect competition, game theory",2:"Monopoly, then the 'do you agree?' statements (utility, externalities)",3:"Costs and monopolistic competition"},unit:"of the marks on offer",model:1,
+ note:"Start with the recipe pages: they are the steps, formulas and sentences to recite for each type. The other pages are the explain and draw parts that sit next to the calculations. Do a drill right after a recipe, so the method and the numbers come together. Tier 1 = the three types that came back in every paper, so you can always answer three questions. At 85 % on tier 1, tier 2 opens, then tier 3."};
 LMLAST.BUS2105=[
+{id:"rec",t:"Recipes: how I solve each type, step by step",n:0,tier:1,mk:0,why:"The steps, formulas, diagram and sentence that earn the marks, for the types that come back every year",q:[
+ {id:"LR:rec:0",w:"Recite: my game plan for the exam (choice, time, layout)",ctx:"Exam · Wed 16 Dec, 09:30-11:30",pts:[
+  "The exam lasts 2 hours and has 5 questions of about 33 marks each. I answer any 3. A calculator is allowed. I check on the paper whether it is closed book.",
+  "In the 4 past papers three themes came back every time: supply, demand, elasticity and government (tax, subsidy, price control); perfect competition; oligopoly and game theory. If I master these three, I can always answer three full questions.",
+  "Next come monopoly (3 of 4 papers) and the 'do you agree?' statements on utility, externalities and welfare (2 of 4). Cost tables and monopolistic competition came in 2 of 4.",
+  "I spend about 36 minutes per question, which is about 1 minute per mark. I read all 5 questions first and choose the 3 where I can start at once.",
+  "I draw every diagram, label both axes and every curve, and mark the equilibrium. I write the formula first, then the numbers, then the unit ($, units, %).",
+  "I show every step. A wrong number with the right method still earns marks.",
+  "For 'explain' and 'do you agree?' parts: verdict first, then the reason, then one sentence on the other side.",
+  "I keep 5 minutes at the end to check that every part (a), (b), (c) has an answer."]},
+ {id:"LR:rec:1",w:"Recite: how I find equilibrium, shortage and surplus (table or equations)",ctx:"Supply and demand · every paper",pts:[
+  "From a table: I look for the price where quantity demanded equals quantity supplied. That row gives the equilibrium price and quantity.",
+  "From equations: I set Qd = Qs, collect the P terms on one side, solve for P, then put P back in one equation to get Q. I check with the other equation.",
+  "From inverse equations (P = a − bQ and P = c + dQ): I set the two prices equal to find Q, then find P.",
+  "At a price above equilibrium there is a surplus: surplus = Qs − Qd, both read at that price. The price falls.",
+  "At a price below equilibrium there is a shortage: shortage = Qd − Qs. The price rises.",
+  "For an event (Mother's Day for roses, a cost rise), I say which curve shifts, in which direction, and what happens to the new price and quantity.",
+  "Diagram: demand down, supply up, equilibrium point E with P* and Q* on the axes. For a shift I draw the new curve and the new point."]},
+ {id:"LR:rec:2",w:"Recite: how I calculate and read elasticity",ctx:"Elasticity · every paper",pts:[
+  "Midpoint method: %ΔQ = (Q2 − Q1) ÷ average of Q1 and Q2. %ΔP = (P2 − P1) ÷ average of P1 and P2. E = |%ΔQ ÷ %ΔP|.",
+  "Example (Coca-Cola question): price from 8 to 10, quantity from 18 to 16. %ΔQ = 2 ÷ 17 = 11.8%. %ΔP = 2 ÷ 9 = 22.2%. E = 0.53, so demand is inelastic.",
+  "E above 1 is elastic. E below 1 is inelastic. E = 1 is unit elastic.",
+  "Total revenue test: TR = P × Q. If demand is elastic, a price rise lowers TR. If it is inelastic, a price rise raises TR. TR is highest at unit elasticity.",
+  "Income elasticity: above 1 is a luxury, between 0 and 1 is a normal good (a necessity), below 0 is an inferior good.",
+  "Cross-price elasticity: positive means substitutes, negative means complements.",
+  "Along a straight demand line, demand is elastic at the top and inelastic at the bottom.",
+  "I always end with a sentence: 'E = 0.53 is below 1, so demand is inelastic: a price rise increases total revenue.'"]},
+ {id:"LR:rec:3",w:"Recite: how I solve a tax question (price, quantity, incidence, revenue, deadweight loss)",ctx:"Government · 24-25 T2, 25-26 T2",pts:[
+  "Step 1: find the equilibrium without the tax: Qd = Qs gives P0 and Q0.",
+  "Step 2: a tax on sellers shifts supply up by the tax t. Sellers keep P − t, so I write Qs = c(P − t) − d.",
+  "Step 3: set Qd = new Qs. The solution is the price buyers pay, Pb, and the new quantity Q1.",
+  "Step 4: the price sellers receive is Ps = Pb − t.",
+  "Step 5: tax revenue = t × Q1.",
+  "Step 6: buyers pay Pb − P0 of the tax and sellers pay P0 − Ps. The two shares add up to t. The less elastic side pays more.",
+  "Step 7: deadweight loss = ½ × t × (Q0 − Q1). It is the trades that no longer happen although buyers value them above their cost.",
+  "Example, imported cotton: Qd = 600 − 120P, Qs = 240P − 480, tax 0.75. No tax: P = 3, Q = 240. With tax: buyers pay 3.50, sellers get 2.75, Q = 180. Revenue = 135. Buyers pay 0.50, sellers 0.25. DWL = ½ × 0.75 × 60 = 22.5.",
+  "Diagram: D and S, the shifted S, the wedge t between Pb and Ps at Q1, and the small triangle for the deadweight loss between Q1 and Q0."]},
+ {id:"LR:rec:4",w:"Recite: how I solve a subsidy question",ctx:"Government · 25-26 T2, T1",pts:[
+  "Step 1: find the equilibrium without the subsidy, P0 and Q0.",
+  "Step 2: a subsidy s shifts supply down by s. Sellers receive P + s, so I write Qs = c(P + s) − d.",
+  "Step 3: set Qd = new Qs. The solution is the price buyers pay and the new quantity Q1. Buyers pay less than before.",
+  "Step 4: the price sellers receive = price paid + s.",
+  "Step 5: cost to the government = s × Q1.",
+  "Step 6: deadweight loss = ½ × s × (Q1 − Q0). With no externality the market was already efficient, so the subsidy causes overproduction: marginal social cost (price sellers receive) is above marginal social benefit (price buyers pay).",
+  "Example, imported cotton with a $1 subsidy: buyers pay 2.33, sellers receive 3.33, Q = 320. MSB = 2.33 and MSC = 3.33. DWL = ½ × 1 × (320 − 240) = 40.",
+  "A subsidy is justified only if there is a positive externality: then it moves output to where MSB = MSC."]},
+ {id:"LR:rec:5",w:"Recite: how I solve a price ceiling, price floor or minimum wage question",ctx:"Government · 24-25 T2, 25-26 T2",pts:[
+  "Step 1: find the free-market price and quantity. Then compare the control with it.",
+  "Step 2: a ceiling only matters if it is below equilibrium. A floor only matters if it is above equilibrium. Otherwise it has no effect.",
+  "Step 3: with a binding ceiling, quantity traded = quantity supplied at the ceiling (the short side). Shortage = Qd − Qs at the ceiling.",
+  "Step 4: with a binding floor, quantity traded = quantity demanded at the floor. Surplus = Qs − Qd. For the labour market the surplus is unemployment.",
+  "Step 5: deadweight loss = ½ × (Q0 − Q traded) × the gap between the demand price and the supply price at Q traded.",
+  "Example, minimum wage $6, hours demanded 1,000, supplied 2,000, free wage $5 at 1,500 hours: employment = 1,000 hours, unemployment = 1,000 hours. At 1,000 hours demand price = 6 and supply price = 4. DWL = ½ × (1,500 − 1,000) × (6 − 4) = 500.",
+  "Who gains and loses: employed workers gain (higher wage). Firms and the unemployed lose. Total surplus falls.",
+  "A ceiling causes shortages, queues, black markets and lower quality."]},
+ {id:"LR:rec:6",w:"Recite: how I calculate consumer, producer and total surplus",ctx:"Government · 25-26 T1, T2",pts:[
+  "Consumer surplus (CS) = what buyers are willing to pay minus what they pay. It is the area below demand and above the price.",
+  "Producer surplus (PS) = the price sellers get minus their cost. It is the area above supply and below the price.",
+  "With straight lines each surplus is a triangle: ½ × base × height.",
+  "CS = ½ × (choke price − P) × Q. The choke price is the price where quantity demanded is zero.",
+  "PS = ½ × (P − the lowest price on the supply curve) × Q.",
+  "Total surplus = CS + PS. It is highest at the competitive equilibrium.",
+  "After a tax, a floor, a ceiling or a quota, I recompute each triangle at the new price and quantity. The fall in total surplus is the deadweight loss.",
+  "Example, Coca-Cola: demand Q = 26 − P, supply Q = P − 2, equilibrium P = 14, Q = 12. CS = ½ × (26 − 14) × 12 = 72. PS = ½ × (14 − 2) × 12 = 72.",
+  "A transfer between buyers, sellers or the government is not a loss. Only the trades that disappear are lost."]},
+ {id:"LR:rec:7",w:"Recite: how I solve a perfect competition cost table (MC, AVC, shutdown, profit)",ctx:"Perfect competition · 24-25 T2, 25-26 T1, T2",pts:[
+  "Step 1: marginal cost of each unit = the change in total cost = the change in variable cost. Example: VC 0, 11, 20, 32, 48, 70 gives MC 11, 9, 12, 16, 22.",
+  "Step 2: AVC = VC ÷ Q. ATC = (FC + VC) ÷ Q. Example, fixed cost 16: AVC at 1 to 5 pizzas = 11, 10, 10.67, 12, 14.",
+  "Step 3: the shutdown price = the minimum of AVC (MC cuts AVC at its minimum). Example: $10, at 2 pizzas.",
+  "Step 4: at the market price P, the firm produces the quantity where P = MC (in a table, the last unit with MC at or below P). It is a price taker, so MR = P.",
+  "Step 5: if P is below minimum AVC, it shuts down: output 0 and profit = −fixed cost. Example: at $9 the loss is 16.",
+  "Step 6: profit = P × Q − (FC + VC). If P is above AVC but below ATC, it keeps producing in the short run because the loss is smaller than the fixed cost.",
+  "Step 7: in the long run, firms leave if P is below minimum ATC and enter if P is above it. Long-run economic profit is zero and P = minimum ATC.",
+  "Diagram: horizontal price line, MC rising and cutting AVC and ATC at their minimums, a rectangle for profit or loss."]},
+ {id:"LR:rec:8",w:"Recite: how I solve a payoff matrix (dominant strategy, Nash equilibrium)",ctx:"Game theory · every paper",pts:[
+  "First I read the matrix: in each cell the first number is the payoff of the row player and the second is the payoff of the column player. I check the note under the matrix.",
+  "Step 1: for each choice of the column player, I underline the best payoff of the row player.",
+  "Step 2: for each choice of the row player, I underline the best payoff of the column player.",
+  "Step 3: a cell with both numbers underlined is a Nash equilibrium: neither player gains by changing alone.",
+  "Step 4: a dominant strategy is the best choice whatever the rival does. A player has one if the same row (or column) is underlined against every rival choice.",
+  "Step 5: I compare the Nash cell with the cooperative cell. If both players are better off in another cell that is not stable, it is a prisoners' dilemma.",
+  "Example, Trick and Treat: comply 10 each, cheater 15 and complier −5, both cheat 0. Cheat is dominant for both, so the Nash outcome is 0 each, although both would earn 10 by complying.",
+  "If the question changes a payoff (a fine, a grant), I redo every best response before answering.",
+  "Repeated game: cooperation can hold if cheating is punished later (tit-for-tat or a trigger strategy), the game has no known last round and the future matters."]},
+ {id:"LR:rec:9",w:"Recite: how I solve a monopoly question (table or straight-line demand)",ctx:"Monopoly · 3 of 4 papers",pts:[
+  "From a table: TR = P × Q for each row. MR between two rows = change in TR ÷ change in Q. MC = change in TC ÷ change in Q.",
+  "From a straight line P = a − bQ: MR = a − 2bQ. Same intercept, twice the slope.",
+  "Step 1: the monopolist chooses the output where MR = MC.",
+  "Step 2: the price comes from the demand curve at that output, not from MR.",
+  "Step 3: profit = (P − ATC) × Q, or TR − TC.",
+  "Step 4: the competitive benchmark is P = MC. Competitive output Qc is found by setting the demand price equal to MC.",
+  "Step 5: deadweight loss = ½ × (P − MC) × (Qc − Qm). At the monopoly output P is above MC, so some trades that are worth more than their cost do not happen.",
+  "Example: P = 60 − Q, MC = 10. MR = 60 − 2Q = 10 gives Q = 25, price 35, profit 625. Competition: Q = 50. DWL = ½ × 25 × 25 = 312.5.",
+  "Price discrimination needs market power, buyers that can be separated, and no resale. A perfect discriminator produces where P = MC and there is no deadweight loss."]},
+ {id:"LR:rec:10",w:"Recite: how I solve a cost table (AFC, AVC, ATC, MC)",ctx:"Costs · 25-26 T1, 2 of 4 papers",pts:[
+  "TC = TFC + TVC. TFC does not change with output.",
+  "AFC = TFC ÷ Q. AVC = TVC ÷ Q. ATC = TC ÷ Q = AFC + AVC. MC = change in TC ÷ change in Q.",
+  "MC cuts AVC and ATC at their minimum points. When MC is below an average, the average falls. When MC is above, it rises.",
+  "AFC always falls as Q rises. AVC and ATC are U-shaped.",
+  "I fill the table column by column, and check that MC is above AVC to the right of the minimum.",
+  "Sunk costs are ignored in decisions. Economic profit counts implicit costs too, accounting profit does not."]},
+ {id:"LR:rec:11",w:"Recite: how I answer a 'Do you agree?' statement",ctx:"Statements · 24-25 T1, 25-26 T1",pts:[
+  "Marks are given only with the reason, so the verdict alone earns nothing.",
+  "Line 1: verdict. 'I agree', 'I disagree' or 'I partly agree'. Never leave it open.",
+  "Line 2: the definition or rule I use. Examples: MU per dollar must be equal across goods; revenue is highest at unit elasticity; MRS is a rate of substitution along one indifference curve.",
+  "Line 3: the reason, with a number or a short diagram if it helps.",
+  "Line 4: the other side or the exception. Example: intervention can correct a market failure but may create a deadweight loss elsewhere.",
+  "I watch for extreme words in the statement ('must', 'essential', 'exact', 'zero'). They are often the reason to disagree.",
+  "Examples I know: a tax on elastic goods gives a big deadweight loss, so tax inelastic goods. Income elasticity between 0 and 1 is a normal good, not an inferior one. A subsidy does not remove a positive externality, it moves output to where MSB = MSC."]}]},
 {id:"pc",t:"Perfect competition: profit, shutdown, long run",n:12,tier:1,mk:132,why:"4 of 4 papers · profit-maximising output, shutdown rule, long-run equilibrium",q:[
  {w:"The four conditions and why the firm is a price taker",ctx:"Core",pts:[
   "Many buyers and sellers, each too small to move the price",
@@ -211,7 +320,7 @@ LMLAST.BUS2105=[
   "Monopoly: P > MC, profit can last, barriers to entry",
   "The more differentiated the product, the steeper the firm's demand curve"]}]},
 
-{id:"ut",t:"Consumer choice and utility",n:6,tier:3,mk:33,why:"2 of 4 papers · inside 'do you agree' statements: marginal utility, MU per dollar, budget",q:[
+{id:"ut",t:"Consumer choice and utility",n:6,tier:2,mk:33,why:"2 of 4 papers · inside 'do you agree' statements: marginal utility, MU per dollar, budget",q:[
  {w:"Marginal utility and the consumer's optimum",ctx:"Asked in statements",pts:[
   "Total utility rises with consumption, marginal utility falls (diminishing marginal utility)",
   "The consumer maximises utility when MU per dollar is equal across goods: MUx/Px = MUy/Py",
@@ -221,7 +330,7 @@ LMLAST.BUS2105=[
   "Indifference curves: higher is better, they do not cross, they slope down and are convex",
   "The optimum is where the budget line is tangent: MRS = Px/Py"]}]},
 
-{id:"ex",t:"Externalities and public goods",n:5,tier:3,mk:33,why:"2 of 4 papers · inside 'do you agree' statements: externalities, welfare",q:[
+{id:"ex",t:"Externalities and public goods",n:5,tier:2,mk:33,why:"2 of 4 papers · inside 'do you agree' statements: externalities, welfare",q:[
  {w:"Externalities and how to correct them",ctx:"Asked in statements",pts:[
   "Externality: a cost or benefit that falls on a third party",
   "Negative externality: social cost above private cost, the market produces too much",

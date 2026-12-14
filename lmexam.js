@@ -20,15 +20,15 @@ window.LMT=Object.assign(window.LMT||{},{BUS1103:{
    Types ranked by marks x likelihood over 20 questions (666 marks). Format: 2 h, any 3 of 5 equal questions, calculator allowed. */
 window.LMT=Object.assign(window.LMT||{},{BUS2105:{
  src:'Built from your 4 real finals (24-25 T1 and T2, 25-26 T1 and T2): 20 questions, 666 marks. You answer any 3 of 5 questions of about 33 marks, so about 36 minutes each. The longer problems are the real questions (or exam-style versions of them); the shorter ones are chapter exercises.',
- foot:'Order = marks on offer × how often the type came back. Do a full round (one problem per type), then another. A problem counts as done at half the marks or more. Utility, externalities and welfare appear mostly inside the "do you agree" statements; the theory pages cover them.',
+ foot:'Tier 1 = the three types that came back in every paper: any 3 of 5 questions, so these give you three safe questions. The next-problem button stays on tier 1 until each type has its goal of solved problems, then moves to tier 2, then tier 3. Inside a tier: one problem per type, then another round. A problem counts as done at half the marks or more. Utility, externalities and welfare appear mostly inside the "do you agree" statements; the theory pages cover them.',
  types:[
- {id:'sd',t:'Supply, demand, elasticity, tax, subsidy, price controls',q:'Q1-5',marks:'~198',like:'Every paper (4 of 4)',why:'The largest block: equilibrium, shortage and surplus, elasticity, consumer and producer surplus, tax and subsidy incidence with deadweight loss, minimum wage.',ids:['me-sd5','me-sd4','me-sd1','me-sd3','me-sd6','me-sd2','mi4-a','mi3-c','mi6-a','mi6-b','mi5-a']},
- {id:'pc',t:'Perfect competition and shutdown',q:'Q1-3',marks:'~132',like:'Every paper (4 of 4)',why:'MC and price, profit, shutdown price, long-run equilibrium, demand shift in the long run.',ids:['me-pc1','me-pc2','me-pc3','me-pc4','mi12-a','mi12-b','mi12-c','mi12-d','mi12-e','mi12-f']},
- {id:'gt',t:'Oligopoly and game theory',q:'Q2-5',marks:'~113',like:'Every paper (4 of 4)',why:'Payoff matrix, dominant strategy, Nash equilibrium, cartel, repeated game, concepts.',ids:['me-gt2','me-gt1','me-gt3','mi15-b','mi15-c','mi15-d','mi15-e','mi15-f','mi15-g']},
- {id:'mo',t:'Monopoly',q:'Q3-4',marks:'~70',like:'3 of 4 papers',why:'MR, MC and price, profit, deadweight loss, comparison with competition.',ids:['me-mo1','me-mo2','mi13-b','mi13-c','mi13-e','mi13-g']},
- {id:'ag',t:'"Do you agree?" statements',q:'Q2 and Q4',marks:'~66',like:'2 of 4 papers',why:'Short true-or-false style arguments on utility, MU per dollar, externalities and welfare. Take a side, justify, show the other side.',ids:['me-ag1','me-ag2']},
- {id:'mc',t:'Monopolistic competition',q:'Q',marks:'~48',like:'2 of 4 papers',why:'Differentiated product, zero profit in the long run, excess capacity, comparison with the other structures.',ids:['me-mcp1','mi14-c','mi14-d','mi14-f']},
- {id:'co',t:'Cost tables',q:'Q1',marks:'~39',like:'2 of 4 papers',why:'AFC, AVC, ATC, MC, where ATC is at its minimum, the link with MC.',ids:['me-co1','mi11-b']}
+ {id:'sd',tier:1,need:4,t:'Supply, demand, elasticity, tax, subsidy, price controls',q:'Q1-5',marks:'~198',like:'Every paper (4 of 4)',why:'The largest block: equilibrium, shortage and surplus, elasticity, consumer and producer surplus, tax and subsidy incidence with deadweight loss, minimum wage.',ids:['me-sd5','me-sd4','me-sd1','me-sd3','me-sd6','me-sd2','mi4-a','mi3-c','mi6-a','mi6-b','mi5-a']},
+ {id:'pc',tier:1,need:3,t:'Perfect competition and shutdown',q:'Q1-3',marks:'~132',like:'Every paper (4 of 4)',why:'MC and price, profit, shutdown price, long-run equilibrium, demand shift in the long run.',ids:['me-pc1','me-pc2','me-pc3','me-pc4','mi12-a','mi12-b','mi12-c','mi12-d','mi12-e','mi12-f']},
+ {id:'gt',tier:1,need:3,t:'Oligopoly and game theory',q:'Q2-5',marks:'~113',like:'Every paper (4 of 4)',why:'Payoff matrix, dominant strategy, Nash equilibrium, cartel, repeated game, concepts.',ids:['me-gt2','me-gt1','me-gt3','mi15-b','mi15-c','mi15-d','mi15-e','mi15-f','mi15-g']},
+ {id:'mo',tier:2,need:3,t:'Monopoly',q:'Q3-4',marks:'~70',like:'3 of 4 papers',why:'MR, MC and price, profit, deadweight loss, comparison with competition.',ids:['me-mo1','me-mo2','mi13-b','mi13-c','mi13-e','mi13-g']},
+ {id:'ag',tier:2,need:2,t:'"Do you agree?" statements',q:'Q2 and Q4',marks:'~66',like:'2 of 4 papers',why:'Short true-or-false style arguments on utility, MU per dollar, externalities and welfare. Take a side, justify, show the other side.',ids:['me-ag1','me-ag2']},
+ {id:'mc',tier:3,need:1,t:'Monopolistic competition',q:'Q',marks:'~48',like:'2 of 4 papers',why:'Differentiated product, zero profit in the long run, excess capacity, comparison with the other structures.',ids:['me-mcp1','mi14-c','mi14-d','mi14-f']},
+ {id:'co',tier:3,need:2,t:'Cost tables',q:'Q1',marks:'~39',like:'2 of 4 papers',why:'AFC, AVC, ATC, MC, where ATC is at its minimum, the link with MC.',ids:['me-co1','mi11-b']}
 ]}});
 /* Day-by-day programmes. go: topic = one Last-resort topic, tier = a run on that tier, drill = next exam problem, type = list of one drill type, text = no button. */
 window.LMPROG=Object.assign(window.LMPROG||{},{
@@ -55,24 +55,23 @@ window.LMPROG=Object.assign(window.LMPROG||{},{
    {t:'Extras from the past papers',s:'only if you have time: FDI details, integration',min:30,go:'topic',k:'x'},
    {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read every line of the questions, choose Q2 or Q3 and Q4 or Q5, 3 minutes of planning per question, answer every part (a and b), label (a), (b), (c)'}]}
  ]},
- BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30. You answer any 3 of 5 questions, so the types that came back every year come first. Each round = one problem per type, highest marks first (the "Next problem" button does that). Suggestion only.',days:[
-  {date:'2026-12-12',d:'Sat 12 Dec',note:'after GBE, about 1 h',b:[
-   {t:'Round 1: first problem',s:'supply, demand, taxes and subsidies (the biggest block)',min:50,go:'drill'}]},
-  {date:'2026-12-13',d:'Sun 13 Dec',note:'after GBE, about 1.5 h',b:[
-   {t:'Round 1: next two problems',s:'perfect competition, then game theory',min:100,go:'drill'}]},
+ BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30: any 3 of 5 questions. In all 4 past papers supply and demand with government, perfect competition and game theory came back, so these three are the guaranteed three questions: lock them first (tier 1). Then monopoly and the statements (tier 2), then the rest. The loop for each type: recipe page, then one real problem, then problems with new numbers, then the explain pages. 50 minutes of work, 10 off. Suggestion only.',days:[
   {date:'2026-12-14',d:'Mon 14 Dec',note:'after the GBE exam, about 4 h',b:[
-   {t:'Round 1: monopoly, statements, monopolistic competition',s:'three problems',min:120,go:'drill'},
-   {t:'Theory pages, tier 1',s:'supply and demand, elasticity, taxes, perfect competition, game theory',min:40,go:'tier',k:'1'},
-   {t:'Costs',s:'one problem',min:40,go:'type',k:'co'}]},
-  {date:'2026-12-15',d:'Tue 15 Dec',note:'free day, about 6 h',b:[
-   {t:'Round 2: the first three types again',s:'a new problem each time, never the same one',min:150,go:'drill'},
-   {t:'Theory pages, tier 1 again',s:'blank pages, weakest first',min:40,go:'tier',k:'1'},
-   {t:'Round 2: monopoly, game theory, perfect competition',s:'two more problems on the types you scored lowest',min:100,go:'drill'},
-   {t:'Theory pages, tiers 2 and 3',s:'monopoly, costs, monopolistic competition, utility, externalities',min:40,go:'tier',k:'3'},
-   {t:'Stop at 22:00',s:'Sleep: the exam is at 09:30'}]},
+   {t:'Recipes, first pass',s:'12 pages: game plan, equilibrium, elasticity, tax, subsidy, price controls, surplus, cost table, payoff matrix, monopoly, statements',min:45,go:'topic',k:'rec'},
+   {t:'Tier 1 problems, round 1',s:'one real problem per type: supply and demand, perfect competition, game theory. Statement only, then compare with the model',min:110,go:'drill'},
+   {t:'Tier 1 theory pages',s:'blank pages on the weakest topics, 30 minutes',min:30,go:'tier',k:'1'},
+   {t:'Stop at 22:30',s:'Sleep is part of the revision: what you learn tonight is fixed at night'}]},
+  {date:'2026-12-15',d:'Tue 15 Dec',note:'full day, about 7 h',b:[
+   {t:'Recipes, from memory',s:'blank pages: write the steps before you reveal them, weakest first',min:30,go:'topic',k:'rec'},
+   {t:'Tier 1 problems, rounds 2 and 3',s:'new problems each time, never the same one; do every variant with new numbers',min:150,go:'drill'},
+   {t:'Tier 1 theory pages',s:'weakest first',min:30,go:'tier',k:'1'},
+   {t:'Tier 2 problems',s:'monopoly and the "do you agree?" statements, once tier 1 is at its goal',min:90,go:'drill'},
+   {t:'Tier 2 theory pages',s:'monopoly, utility, externalities',min:30,go:'tier',k:'2'},
+   {t:'Mock exam, 2 hours',s:'5 real problems you have not done, choose 3, 36 minutes each, on paper with a calculator. Then mark them with the model',min:120,go:'text'},
+   {t:'Stop at 22:00',s:'The exam is at 09:30'}]},
   {date:'2026-12-16',d:'Wed 16 Dec · exam 09:30',note:'early morning',b:[
-   {t:'Tier 1 theory sweep',s:'30 minutes, no new problems',min:30,go:'tier',k:'1'},
-   {t:'Formulas to re-read',s:'P = MC and shutdown at P below minimum AVC · MR = a − 2bQ · E by the midpoint · deadweight loss = half × base × height · tax: buyers and sellers share the wedge'},
+   {t:'Recipes sweep',s:'30 minutes, blank pages, no new problems',min:30,go:'topic',k:'rec'},
+   {t:'Formulas to re-read',s:'P = MC and shutdown at P below minimum AVC · MR = a − 2bQ · E by the midpoint · tax: DWL = ½ × tax × lost quantity · buyers and sellers share the wedge · CS = ½ × (choke price − P) × Q'},
    {t:'In the exam',s:'Read all 5, choose the 3 you can start at once, draw every diagram, about 36 minutes each, leave 5 minutes at the end'}]}
  ]}
 });
