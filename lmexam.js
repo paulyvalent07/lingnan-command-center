@@ -30,6 +30,8 @@ window.LMT=Object.assign(window.LMT||{},{BUS2105:{
  {id:'mc',tier:3,need:1,t:'Monopolistic competition',q:'Q',marks:'~48',like:'2 of 4 papers',why:'Differentiated product, zero profit in the long run, excess capacity, comparison with the other structures.',ids:['me-mcp1','mi14-c','mi14-d','mi14-f']},
  {id:'co',tier:3,need:2,t:'Cost tables',q:'Q1',marks:'~39',like:'2 of 4 papers',why:'AFC, AVC, ATC, MC, where ATC is at its minimum, the link with MC.',ids:['me-co1','mi11-b']}
 ]}});
+/* v198: weave the generated practice problems (bdata97.js, new numbers) between the real ones: real, practice, real, practice... */
+if(typeof MGIDS!=='undefined'&&LMT.BUS2105)Object.keys(MGIDS).forEach(k=>{const ty=LMT.BUS2105.types.find(t=>t.id===k);if(!ty)return;const re=ty.ids.slice(),va=MGIDS[k],out=[];for(let i=0;i<Math.max(re.length,va.length);i++){if(i<re.length)out.push(re[i]);if(i<va.length)out.push(va[i])}ty.ids=out});
 /* Day-by-day programmes. go: topic = one Last-resort topic, tier = a run on that tier, drill = next exam problem, type = list of one drill type, text = no button. */
 window.LMPROG=Object.assign(window.LMPROG||{},{
  BUS2108:{note:'Exam Mon 14 Dec, 14:00-16:00. Built on your own notes of the professor\'s briefing, in exam order: Q1 compulsory (a, b, c), then Q2 or Q3, then Q4 or Q5. You revise every question in order and choose the strongest on the day. 50 minutes of work, 10 off. Suggestion only.',days:[
