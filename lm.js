@@ -205,6 +205,7 @@ Object.assign(A,{lrxmock(el){const c=el.dataset.c||lmCur();if(!S.mock||S.mock.c!
  lrxdel(el){const c=el.dataset.c||lmCur(),id=LMS.lrx,n=lrxNext(c,id);lrHid()['X:'+id]={h:true,ts:Date.now()};save();if(n&&n.id!==id){LMS.lrx=n.id;LMS.lrxT0=Date.now()}else LMS.lrx=null;render();window.scrollTo(0,0)},
  lrpgo(el){const c=el.dataset.c,go=el.dataset.go,k=el.dataset.k;LMS.course=c;LMS.quiz=null;FLS.run=null;
   if(go==='drill'){A.lrxgo({dataset:{c}});return}
+  if(go==='mock'){A.lrxmock({dataset:{c}});return}
   if(go==='type'){LMS.lrx='list';LMS.lrxk=k;render();window.scrollTo(0,0);return}
   if(go==='tier'){A.lrgo({dataset:{c,k:'*t'+k}});return}
   if(go==='topic'){A.lrgo({dataset:{c,k}});return}

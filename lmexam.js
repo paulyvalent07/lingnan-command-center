@@ -69,7 +69,7 @@ window.LMPROG=Object.assign(window.LMPROG||{},{
    {t:'Tier 1 theory pages',s:'weakest first',min:30,go:'tier',k:'1'},
    {t:'Tier 2 problems',s:'monopoly and the "do you agree?" statements, once tier 1 is at its goal',min:90,go:'drill'},
    {t:'Tier 2 theory pages',s:'monopoly, utility, externalities',min:30,go:'tier',k:'2'},
-   {t:'Mock exam, 2 hours',s:'5 real problems you have not done, choose 3, 36 minutes each, on paper with a calculator. Then mark them with the model',min:120,go:'text'},
+   {t:'Mock exam, 2 hours',s:'5 real problems, choose 3, 36 minutes each, draw on paper, answer and check in the app. Do it in one go, phone in the other room',min:120,go:'mock'},
    {t:'Stop at 22:00',s:'The exam is at 09:30'}]},
   {date:'2026-12-16',d:'Wed 16 Dec · exam 09:30',note:'early morning',b:[
    {t:'Recipes sweep',s:'30 minutes, blank pages, no new problems',min:30,go:'topic',k:'rec'},
