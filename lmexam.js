@@ -57,14 +57,14 @@ window.LMPROG=Object.assign(window.LMPROG||{},{
    {t:'Extras from the past papers',s:'only if you have time: FDI details, integration',min:30,go:'topic',k:'x'},
    {t:'Stop at 12:30',s:'Eat, walk, leave early. In the room: read every line of the questions, choose Q2 or Q3 and Q4 or Q5, 3 minutes of planning per question, answer every part (a and b), label (a), (b), (c)'}]}
  ]},
- BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30: any 3 of 5 questions. Supply and demand with government, perfect competition and game theory came back in all 4 past papers: they are your three safe questions, and the only topics to work until they reach 85 %. Everything else is skipped unless there is time left. Each session mixes theory pages and problems topic by topic and ends with a score. 50 minutes of work, 10 off. Suggestion only.',days:[
+ BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30: any 3 of 5 questions. Supply and demand with government, perfect competition and game theory came back in all 4 past papers: they are your three safe questions, and the only topics to work until they reach 85 %. Everything else is skipped unless there is time left. Each session is a run of quick exercises, topic by topic: you do the calculation, if it is right it is validated and you move on; a score comes at the end. 50 minutes of work, 10 off. Suggestion only.',days:[
   {date:'2026-12-14',d:'Mon 14 Dec',note:'after the GBE exam, about 4 h',b:[
    {t:'Recipes, first pass',s:'12 pages: game plan, equilibrium, elasticity, tax, subsidy, price controls, surplus, cost table, payoff matrix, monopoly, statements',min:45,go:'topic',k:'rec'},
    {t:'Tier 1 problems, round 1',s:'one real problem per type: supply and demand, perfect competition, game theory. Statement only, then compare with the model',min:110,go:'drill'},
    {t:'Tier 1 theory pages',s:'blank pages on the weakest topics, 30 minutes',min:30,go:'tier',k:'1'},
    {t:'Stop at 22:30',s:'Sleep is part of the revision: what you learn tonight is fixed at night'}]},
   {date:'2026-12-15',d:'Tue 15 Dec',note:'evening, stop at 22:30',b:[
-   {t:'Session 1 · short problems',s:'3 topics: 3 theory pages then 1 problem each, score at the end',min:45,go:'session',k:'short'},
+   {t:'Session 1 · short problems',s:'9 quick exercises, 3 per topic: do the calculation, validated, next. Score at the end',min:45,go:'session',k:'short'},
    {t:'Session 2 · short problems',s:'starts with the weakest topic of session 1',min:45,go:'session',k:'short'},
    {t:'Session 3 · exam-type problems',s:'real exam problems, about 30 minutes each, draw on paper',min:90,go:'session',k:'real'},
    {t:'Session 4, only if the safe three are under 85 %',s:'short problems again on what is still weak',min:45,go:'session',k:'short'},

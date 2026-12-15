@@ -954,6 +954,7 @@ let rd={act:Date.now(),carry:0};
 function rdCtx(){const st=view==='study'&&STUDY&&STUDY.queue.length?cardById(STUDY.queue[0]):null,rl=rdRush();return {st,rl,on:!!(st||rl||(view==='lesson'&&param))}}
 /* the pill: Pause / Resume, only visible while review time is really counting (never in the menus) */
 function rdPill(on){let p=document.getElementById('rdpill');
+ if(on&&!rd.paused&&document.querySelector('.view [data-act="rdpause"]'))on=false;
  if(!on&&!rd.paused){if(p)p.remove();document.body.classList.remove('rdpaused');return}
  if(!p){p=document.createElement('button');p.id='rdpill';p.setAttribute('data-act','rdpause');document.body.appendChild(p)}
  const t=rd.paused?'Paused · tap to resume':'Pause';if(p.textContent!==t)p.textContent=t;p.className='rdpill'+(rd.paused?' on':'');document.body.classList.toggle('rdpaused',!!rd.paused)}
