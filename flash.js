@@ -118,8 +118,8 @@ Object.assign(A,{
  flstart(){const it=flPick(flPool(FLS.bpc,FLS.bpch),8);if(!it.length)return;FLS.run={items:it,i:0,done:false,t0:Date.now()};render();window.scrollTo(0,0)},
  flreveal(){const R=FLS.run;flKeep();R.items[R.i].open=true;const y=window.scrollY;render();window.scrollTo(0,y)},
  flgot(el){const it=FLS.run.items[FLS.run.i],i=+el.dataset.i;flKeep();it.got[i]=!it.got[i];const y=window.scrollY;render();window.scrollTo(0,y)},
- flnext(){const R=FLS.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{R.done=true;render();window.scrollTo(0,0)}},
- flquit(){const R=FLS.run;R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FLS.run=null;render();window.scrollTo(0,0)},
+ flnext(){const R=FLS.run;flSave(R);if(R.i<R.items.length-1){R.i++;render();window.scrollTo(0,0)}else{if(R.lm&&R.lm.ses&&typeof A.sesnext==='function'){A.sesnext();return}R.done=true;render();window.scrollTo(0,0)}},
+ flquit(){const R=FLS.run;if(R&&R.lm&&R.lm.ses&&typeof A.sesfinish==='function'){if(R.items[R.i]&&R.items[R.i].open)flSave(R);A.sesfinish();return}R.items=R.items.slice(0,R.i+(R.items[R.i].open?1:0)).filter(x=>x.open);if(R.items.length){R.items.forEach((x,i)=>{R.i=i;flSave(R)});R.i=0;R.done=true}else FLS.run=null;render();window.scrollTo(0,0)},
  flagain(){const L=FLS.run&&FLS.run.lm;if(L&&L.lr){A.lrgo({dataset:{c:L.c,k:L.lr}});return}if(L){A.lmbp({dataset:{c:L.c,k:L.k||''}});return}FLS.run=null;A.flstart()},
  flend(){FLS.run=null;render();window.scrollTo(0,0)}
 });
