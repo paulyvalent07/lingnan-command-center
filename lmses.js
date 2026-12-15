@@ -30,6 +30,8 @@ function skillState(cid,ty){const L=lrxList(cid).filter(x=>x.ty===ty),t=SESSK[ci
  t.order.forEach(k=>out[k]={k,name:t.names[k],best:0,tried:false,ex:[]});
  L.forEach(x=>{const sk=skillsOf(cid,ty.id,x.id),sc=lrxTried(x.id)?lrxScore(x.id):null;sk.forEach(k=>{if(!out[k])return;out[k].ex.push(x);if(sc!==null){out[k].tried=true;out[k].best=Math.max(out[k].best,sc)}})});
  Object.values(out).forEach(o=>{o.credit=Math.min(1,o.best/OK);o.done=o.best>=OK});return out}
+/* the 'how I solve…' recipe pages have no question to answer: they are out of every list, the exercises validate those skills instead */
+if(!window._lrItemsWrapped&&typeof lrItems==='function'){window._lrItemsWrapped=1;const _li=lrItems;window.lrItems=lrItems=function(cid,tid,all){const r=_li.apply(this,arguments);return cid==='BUS2105'&&!all?r.filter(x=>!/^LR:rec:(?:[1-9]|1[01])$/.test(x.id)):r}}
 function sesPages(cid,tyId){const m=SESMAP[cid]&&SESMAP[cid][tyId];return m?lrItems(cid).filter(x=>m.th.includes(x.tid)):[]}
 function sesKnow(cid){if(!sesOn(cid))return null;const K=lrxKnow(cid),T=lrxT(cid);if(!K)return null;const by={},byP={},byT={},sks={};let w=0,s=0,w1=0,s1=0;
  T.types.forEach(ty=>{const it=sesPages(cid,ty.id),th=it.length?it.reduce((a,x)=>a+lrCredit(x),0)/it.length:null,sk=skillState(cid,ty),pr=sk?Object.values(sk).reduce((a,o)=>a+o.credit,0)/Object.values(sk).length:(K.by[ty.id]||0)/100,c=th===null?pr:(pr+th)/2;sks[ty.id]=sk?{n:Object.values(sk).length,d:Object.values(sk).filter(o=>o.done).length}:null;

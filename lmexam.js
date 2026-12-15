@@ -59,7 +59,6 @@ window.LMPROG=Object.assign(window.LMPROG||{},{
  ]},
  BUS2105:{note:'Exam Wed 16 Dec, 09:30-11:30: any 3 of 5 questions. Supply and demand with government, perfect competition and game theory came back in all 4 past papers: they are your three safe questions, and the only topics to work until they reach 85 %. Everything else is skipped unless there is time left. One button runs each session: exercises and blank pages mixed, tier by tier. A skill you get right (85 %) is validated and never comes back; a score comes at the end. 50 minutes of work, 10 off. Suggestion only.',days:[
   {date:'2026-12-14',d:'Mon 14 Dec',note:'after the GBE exam, about 4 h',b:[
-   {t:'Recipes, first pass',s:'12 pages: game plan, equilibrium, elasticity, tax, subsidy, price controls, surplus, cost table, payoff matrix, monopoly, statements',min:45,go:'topic',k:'rec'},
    {t:'Tier 1 problems, round 1',s:'one real problem per type: supply and demand, perfect competition, game theory. Statement only, then compare with the model',min:110,go:'drill'},
    {t:'Tier 1 theory pages',s:'blank pages on the weakest topics, 30 minutes',min:30,go:'tier',k:'1'},
    {t:'Stop at 22:30',s:'Sleep is part of the revision: what you learn tonight is fixed at night'}]},
@@ -71,7 +70,7 @@ window.LMPROG=Object.assign(window.LMPROG||{},{
    {t:'Stop at 22:30',s:'Sleep is part of the revision: what you learn tonight is fixed at night'}]},
   {date:'2026-12-16',d:'Wed 16 Dec · exam 09:30',note:'early morning, stop at 08:45',b:[
    {t:'Session 5',s:'weakest skills first, then the score',min:45,go:'session',k:'short'},
-   {t:'Recipes sweep',s:'blank pages, no new problems',min:25,go:'topic',k:'rec'},
+   {t:'Last pass',s:'a second session on whatever is still under 85 %: no new topic',min:25,go:'session',k:'short'},
    {t:'Formulas to re-read',s:'P = MC and shutdown at P below minimum AVC · MR = a − 2bQ · E by the midpoint · tax: DWL = ½ × tax × lost quantity · buyers and sellers share the wedge · CS = ½ × (choke price − P) × Q'},
    {t:'In the exam',s:'Read all 5, choose the 3 you can start at once, draw every diagram, about 36 minutes each, leave 5 minutes at the end'}]}
  ]}

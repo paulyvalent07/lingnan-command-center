@@ -30,7 +30,8 @@
    Q('(c) Buyers pay per unit ($)',r2(bb),'Price paid with tax − price without tax = '+f2(Pb)+' − '+P0+'.',{pre:'$',tol:.01}),
    Q('(c) Sellers pay per unit ($)',r2(sb),'Price without tax − price received = '+P0+' − '+f2(Ps)+'. The two shares add up to the tax.',{pre:'$',tol:.01}),
    O('(c) Who pays more of the tax?',more,opts,'The less elastic side pays more. Here the buyers’ share is '+f2(bb)+' and the sellers’ share is '+f2(sb)+'.'),
-   Q('(d) Deadweight loss ($)',r2(dwl),'½ × tax × fall in quantity = ½ × '+t+' × ('+Q0+' − '+f2(Q1)+').',{pre:'$',tol:Math.max(.05,dwl*.01)})
+   Q('(d) Deadweight loss ($)',r2(dwl),'½ × tax × fall in quantity = ½ × '+t+' × ('+Q0+' − '+f2(Q1)+').',{pre:'$',tol:Math.max(.05,dwl*.01)}),
+   O('(e) The government says: “this tax raises revenue, so it is efficient”. Do you agree?','No: the deadweight loss is a cost that nobody receives, so total surplus falls',['No: the deadweight loss is a cost that nobody receives, so total surplus falls','Yes: the revenue is bigger than any loss','Yes: buyers and sellers share it equally'],'The revenue goes to the government, but trades that would have helped both sides disappear. This is the deadweight loss ('+f2(dwl)+'), so the tax is not efficient. Say the DWL is smaller when demand and supply are less elastic.')
   ],'Steps: equilibrium without tax; shift supply up by the tax; solve; seller price = buyer price − tax; revenue; shares; deadweight loss = ½ × tax × lost quantity.',15)}};
  /* ---------- subsidy ---------- */
  const genSub=n=>{const g=mb(2000+n);for(;;){const m=market(g),s=PK(g,[0.5,1,1.5]),{a,b,c,d,P0,Q0}=m,Pb=(a+d-c*s)/(b+c),Q1=a-b*Pb;if(Pb<=1||Q1<=Q0)continue;
