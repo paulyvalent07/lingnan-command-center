@@ -80,7 +80,7 @@
    [{h:'Quantity',g:true},{h:'Total cost ($)',g:true},{h:'Total revenue ($)'},{h:'Marginal cost ($)'},{h:'Profit ($)'}],
    [[0,50,0,null,-50],[1,66,26,16,-40],[2,80,52,14,-28],[3,96,78,16,-18],[4,116,104,20,-12],[5,140,130,24,-10],[6,170,156,30,-14]],0.01,
    'Profit is highest (least negative) at 5 units: MC = 24 is still below MR = 26 but the 6th unit has MC = 30 > 26. The firm should produce 5 units and lose $10, less than its $50 fixed cost, so it does not shut down.',6),
-  K('mi12-c','Using the table','Use your completed table (price $26).',[
+  K('mi12-c','Using the table',['A price taker faces a market price of $26 per unit, so MR = $26. Here is its table (TR = P × Q, MC = change in TC, profit = TR − TC).',{rows:[['Quantity','Total cost ($)','Total revenue ($)','Marginal cost ($)','Profit ($)'],['0','50','0','-','−50'],['1','66','26','16','−40'],['2','80','52','14','−28'],['3','96','78','16','−18'],['4','116','104','20','−12'],['5','140','130','24','−10'],['6','170','156','30','−14']]}],[
    {l:'Profit-maximizing quantity',n:5,x:'Produce while MC ≤ MR: the 5th unit costs 24, the 6th costs 30.'},
    {l:'Economic loss at that quantity ($)',n:10,pre:'$',x:'TR 130 − TC 140.'},
    {l:'Total fixed cost ($)',n:50,pre:'$',x:'Total cost at zero output.'},
