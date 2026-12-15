@@ -97,9 +97,9 @@ function flRun(R){
  <div style="margin-top:12px"><button class="btn" data-act="flnext" style="width:100%">${R.i<R.items.length-1?'Next':'Finish'}</button></div></div>`}
 function flEnd(R){
  const rs=R.items.filter(x=>x.open),avg=rs.length?rs.reduce((s,x)=>s+x.pts.filter((_,i)=>x.got[i]).length/x.pts.length,0)/rs.length:0;
- const rows=rs.map(x=>{const g=x.pts.filter((_,i)=>x.got[i]).length;return `<div class="cell"><span class="t"><b>${esc(x.w)}</b><span>${C(x.c).short} · Ch ${x.n} · ${g} of ${x.pts.length}</span></span><span class="badge ${g/x.pts.length<.6?'red':''}">${Math.round(g/x.pts.length*100)} %</span></div>`}).join('');
+ const rows=rs.map(x=>{const g=x.pts.filter((_,i)=>x.got[i]).length;return `<div class="cell"><span class="t"><b>${esc(x.w)}</b><span>${C(x.c).short}${x.n?' · Ch '+x.n:''} · ${g} of ${x.pts.length}</span></span><span class="badge ${g/x.pts.length<.6?'red':''}">${Math.round(g/x.pts.length*100)} %</span></div>`}).join('');
  return `<div class="view">${navbar('Blank page')}<div class="done-card" style="padding:22px 16px"><div class="tick">${ic('check')}</div><h1 class="lt" style="margin:0;font-size:26px">${Math.round(avg*100)} % recalled</h1><p class="mute" style="margin:6px 0 0">${rs.length} prompts · the weak ones come back first</p></div>
- <div class="grp" style="margin-top:14px">${rows}</div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn" data-act="flagain" style="flex:1">Another round</button><button class="btn gray" data-act="flend" style="flex:1">Done</button></div></div>`}
+ <div class="grp" style="margin-top:14px">${rows}</div>${(typeof sesEndBar==='function'&&sesEndBar(R))||`<div style="margin-top:14px;display:flex;gap:8px"><button class="btn" data-act="flagain" style="flex:1">Another round</button><button class="btn gray" data-act="flend" style="flex:1">Done</button></div>`}</div>`}
 function vFl(){
  const tabs=`<div class="segc" style="margin:8px 0 14px">${[['sheets','Sheets'],['bp','Blank page']].map(([k,l])=>`<button class="${FLS.tab===k?'on':''}" data-act="fltab" data-k="${k}">${l}</button>`).join('')}</div>`;
  if(FLS.run)return FLS.tab==='bp'?flBp():'';

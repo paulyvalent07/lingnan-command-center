@@ -3,7 +3,7 @@
    "Exam-style" problems use new numbers on a type that came back in the papers. Ids start with me-. */
 {
  const K=(id,title,stem,parts,expl,min)=>({id,t:'calc',min:min||parts.length,sec:'Exam problems',title,stem:Array.isArray(stem)?stem:[stem],parts,expl});
- const C=(id,title,stem,cols,items,min)=>({id,t:'cls',min:min||4,sec:'Exam problems',title,stem:[stem],cols:cols.map(([h,opts])=>({h,opts})),items:items.map(([t,a,why])=>({t,a:Array.isArray(a)?a:[a],why}))});
+ const C=(id,title,stem,cols,items,min)=>({id,t:'cls',min:min||4,sec:'Exam problems',title,stem:[].concat(stem),cols:cols.map(([h,opts])=>({h,opts})),items:items.map(([t,a,why])=>({t,a:Array.isArray(a)?a:[a],why}))});
  const T=rows=>({rows});
  const Q=(l,n,x,o)=>Object.assign({l,n,x},o||{});
  const O=(l,key,opts,x)=>({l,key,opts,x});
